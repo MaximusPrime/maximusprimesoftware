@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectIcon from "../components/ProjectIcon.astro";
 import ProductGallery from "../components/ProductGallery.astro";
+import PrimeMonitorPage from "./PrimeMonitorPage.astro";
 import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
@@ -19,6 +20,9 @@ if (!project) {
   throw new Error(`Unknown project slug: ${slug}`);
 }
 
+/** Dedicated marketing layout for flagship product (studio chrome + github.io content). */
+const usePrimeMonitorLanding = slug === "primemonitor";
+
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== project.slug).slice(0, 3);
 
 const metaRows = [
@@ -34,6 +38,10 @@ const metaRows = [
 ].filter(Boolean) as { label: string; value: string }[];
 ---
 
+{
+  usePrimeMonitorLanding ? (
+    <PrimeMonitorPage lang={lang} />
+  ) : (
 <BaseLayout
   title={project.name}
   description={project.description}
@@ -394,3 +402,5 @@ const metaRows = [
     </div>
   </section>
 </BaseLayout>
+  )
+}

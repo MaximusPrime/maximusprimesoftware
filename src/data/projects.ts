@@ -141,8 +141,7 @@ export const projects: Project[] = [
     github: "https://github.com/MaximusPrimeSoftware/PrimeMonitor",
     githubPublic: false,
     downloadUrl: "https://github.com/MaximusPrimeSoftware/PrimeMonitor/releases",
-    downloadLabel: "Releases",
-    website: "https://maximusprimesoftware.github.io/PrimeMonitor/",
+    downloadLabel: "Download for Windows",
     releaseNotes:
       "v2.0.0 delivers a full architectural overhaul, RTSS-based professional FPS analytics, redesigned widgets, built-in speed test, hardened remote dashboard, transparent game HUDs, and multi-language About branding.",
     cover: "/products/primemonitor/cover.webp",
