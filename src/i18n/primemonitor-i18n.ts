@@ -1,0 +1,659 @@
+import type { Lang } from "./config";
+
+export type PrimeMonitorCopy = {
+  navAria: string;
+  navFeatures: string;
+  navHud: string;
+  navGallery: string;
+  navStart: string;
+  navFaq: string;
+  download: string;
+  downloadWindows: string;
+  viewSource: string;
+  badge: string;
+  heroLine1: string;
+  heroLine2: string;
+  heroBody: string;
+  trustGpl: string;
+  trustPortable: string;
+  trustPlatform: string;
+  heroShotAlt: string;
+  heroCard1Title: string;
+  heroCard1Body: string;
+  heroCard2Title: string;
+  heroCard2Body: string;
+  highlightsAria: string;
+  highlights: { title: string; body: string }[];
+  featuresEyebrow: string;
+  featuresTitle: string;
+  featuresBody: string;
+  surfaces: { title: string; body: string }[];
+  hudEyebrow: string;
+  hudTitle: string;
+  hudBody: string;
+  hud1Caption: string;
+  hud2Caption: string;
+  hudPoints: { title: string; body: string }[];
+  archEyebrow: string;
+  archTitle: string;
+  archBody: string;
+  archSteps: { title: string; body: string }[];
+  galleryEyebrow: string;
+  galleryTitle: string;
+  galleryBody: string;
+  filterAll: string;
+  filterPanels: string;
+  filterWidgets: string;
+  filterSettings: string;
+  filterWeb: string;
+  galleryCaptions: Record<string, string>;
+  startEyebrow: string;
+  startTitle: string;
+  requirementsTitle: string;
+  requirements: string[];
+  requirementsNote: string;
+  quickStartTitle: string;
+  quickStart: { title: string; body: string }[];
+  latestRelease: string;
+  userGuide: string;
+  releaseNotes: string;
+  securityEyebrow: string;
+  securityTitle: string;
+  securityBody: string;
+  securityTags: string[];
+  faqEyebrow: string;
+  faqTitle: string;
+  faq: { q: string; a: string }[];
+  ctaTitle: string;
+  ctaBody: string;
+  ctaDownload: string;
+  close: string;
+};
+
+const en: PrimeMonitorCopy = {
+  navAria: "PrimeMonitor sections",
+  navFeatures: "Features",
+  navHud: "Game HUDs",
+  navGallery: "Gallery",
+  navStart: "Get started",
+  navFaq: "FAQ",
+  download: "Download",
+  downloadWindows: "Download for Windows",
+  viewSource: "View source",
+  badge: "Free & open source",
+  heroLine1: "Precision telemetry.",
+  heroLine2: "Beautifully presented.",
+  heroBody:
+    "Validated hardware readings, demand-driven polling, RTSS-powered FPS analytics, taskbar telemetry, game HUDs, widgets, history, and a secure remote dashboard — in one portable Windows application.",
+  trustGpl: "GPL v3",
+  trustPortable: "Portable",
+  trustPlatform: "Windows 10/11 x64",
+  heroShotAlt: "PrimeMonitor vertical main hardware panel",
+  heroCard1Title: "Demand-driven sensors",
+  heroCard1Body: "Poll only what active surfaces need",
+  heroCard2Title: "RTSS Shared Memory V2",
+  heroCard2Body: "No game-process code injection",
+  highlightsAria: "Key advantages",
+  highlights: [
+    {
+      title: "Validated measurements",
+      body: "Semantic sensor selection, standard units, physical-range checks, and last-known-good protection keep transient driver values from becoming misleading UI readings.",
+    },
+    {
+      title: "Serious FPS analysis",
+      body: "Read FPS and frame pacing from RTSS shared memory without injecting code into the game process. Track average, min, max, 1% low, 0.1% low, and frame time.",
+    },
+    {
+      title: "Secure remote dashboard",
+      body: "Stream selected metrics to phones, tablets, and browsers on the local network with password protection, rate limiting, CSP headers, and constant-time password comparison.",
+    },
+  ],
+  featuresEyebrow: "One app, many surfaces",
+  featuresTitle: "Built around the way you monitor",
+  featuresBody:
+    "From an always-visible taskbar strip to deep historical analysis, every surface shares the same efficient hardware producer and visual system.",
+  surfaces: [
+    {
+      title: "Main panel & taskbar",
+      body: "Vertical or horizontal panel layouts, compact taskbar-aligned telemetry, multi-monitor placement, separate label/value typography, hover details, click-through, and configurable double-click actions.",
+    },
+    {
+      title: "Desktop & game widgets",
+      body: "Responsive load, temperature, clock, power, memory, and FPS analytics — seven radial widgets, dedicated FPS displays, sparklines, saved sizing, snapping, topmost, opacity, and clickability.",
+    },
+    {
+      title: "18 themes & live editor",
+      body: "Edit colors, typography, sizing, spacing, borders, opacity, and taskbar presentation with live preview. Theme-aware panels and web surfaces stay coordinated.",
+    },
+    {
+      title: "History & diagnostics",
+      body: "Review load, temperature, power, clock, FPS, network, and storage trends over 1 hour, 24 hours, or 7 days, then export history to CSV.",
+    },
+    {
+      title: "Network tools & web UI",
+      body: "Upload/download speed tests, daily traffic, and a responsive live dashboard for another device or Lively Wallpaper.",
+    },
+    {
+      title: "Auditable data sources",
+      body: "A multilingual Data Sources page explains each metric’s source, unit, aggregation, validation, freshness, and RTSS behavior.",
+    },
+  ],
+  hudEyebrow: "Transparent HUD system",
+  hudTitle: "Game telemetry that belongs on your desktop",
+  hudBody:
+    "Two fixed-layout transparent HUDs keep performance data readable without heavy cards. Choose Emerald, Cyan, or Amber styling independently from the application theme.",
+  hud1Caption: "Game 1 Transparent",
+  hud2Caption: "Game 2 Transparent",
+  hudPoints: [
+    {
+      title: "Clean, fitted typography",
+      body: "Labels adapt to available width and stay inside the HUD at every supported scale.",
+    },
+    {
+      title: "Interaction when you want it",
+      body: "Clickable or click-through, topmost, saved positions. Always-on-top works with windowed and borderless fullscreen.",
+    },
+    {
+      title: "Independent visual identity",
+      body: "Transparent HUD palettes stay stable while the rest of the app follows your theme.",
+    },
+  ],
+  archEyebrow: "Accuracy & idle efficiency",
+  archTitle: "One validated, demand-driven pipeline",
+  archBody:
+    "Every surface consumes the same standardized measurement state instead of creating its own polling or conversion logic.",
+  archSteps: [
+    {
+      title: "Active surfaces declare demand",
+      body: "Panels, widgets, taskbar, and web sessions request their exact metric keys.",
+    },
+    {
+      title: "Select, normalize, validate",
+      body: "Trusted sensors are selected semantically, converted to standard units, range-checked, and protected from invalid transients.",
+    },
+    {
+      title: "One snapshot fans out",
+      body: "Local surfaces and authorized WebSocket clients consume the same validated state; unused source groups stay dormant.",
+    },
+  ],
+  galleryEyebrow: "Real application screenshots",
+  galleryTitle: "Explore PrimeMonitor",
+  galleryBody: "Filter the gallery and open any image for a closer look.",
+  filterAll: "All",
+  filterPanels: "Panels",
+  filterWidgets: "Widgets",
+  filterSettings: "Settings",
+  filterWeb: "Web & tools",
+  galleryCaptions: {
+    overview2: "Horizontal main panel",
+    overview3: "Taskbar-aligned telemetry",
+    DashboardWidget: "Dashboard cards",
+    GameOne: "Game 1",
+    GameTwo: "Game 2",
+    GameThree: "Game 3",
+    FPSWidget: "FPS dashboard",
+    Radialwidget1: "CPU radial",
+    Radialwidget6: "Radial overview",
+    settingsthemeeditor: "Theme editor",
+    SettingsTaskbar: "Taskbar settings",
+    settingsthresholds: "Thresholds",
+    web: "Remote dashboard",
+    overview4: "Speed test",
+    overview9: "History & trends",
+    hardwareinfo: "Hardware information",
+  },
+  startEyebrow: "Ready in minutes",
+  startTitle: "Requirements & quick start",
+  requirementsTitle: "Requirements",
+  requirements: [
+    "Windows 10 or Windows 11, 64-bit",
+    "No separate .NET install for self-contained releases",
+    "RTSS optional — only required for FPS metrics",
+    "Administrator approval may be needed for low-level sensors",
+  ],
+  requirementsNote:
+    "Core hardware monitoring, widgets, history, taskbar telemetry, and network tools work without RTSS.",
+  quickStartTitle: "Quick start",
+  quickStart: [
+    { title: "Download", body: "Get the latest package from GitHub Releases." },
+    { title: "Extract and run", body: "Portable builds need no traditional installation." },
+    { title: "Choose your surfaces", body: "Enable the panel, widgets, taskbar, or remote dashboard." },
+    { title: "Optional: connect RTSS", body: "Install RTSS when you want FPS and frame-time metrics." },
+  ],
+  latestRelease: "Latest release",
+  userGuide: "User guide",
+  releaseNotes: "Release notes",
+  securityEyebrow: "Local-first & open",
+  securityTitle: "You control what is exposed",
+  securityBody:
+    "PrimeMonitor is GPL v3 open-source software. Desktop monitoring remains local. Remote access is optional and configurable; external-interface listening requires password protection.",
+  securityTags: [
+    "Password-gated remote access",
+    "Rate limiting & CSP",
+    "Auditable source code",
+    "Local hardware telemetry",
+  ],
+  faqEyebrow: "Common questions",
+  faqTitle: "FAQ",
+  faq: [
+    {
+      q: "Is PrimeMonitor free?",
+      a: "Yes. PrimeMonitor is free and open-source software distributed under the GNU GPL v3 license.",
+    },
+    {
+      q: "Do I need RTSS?",
+      a: "Only for FPS and frame-time statistics. Hardware sensors, widgets, taskbar telemetry, history, speed test, and other tools do not depend on RTSS.",
+    },
+    {
+      q: "Does FPS monitoring inject code into games?",
+      a: "No. PrimeMonitor reads the data that RTSS publishes through Shared Memory V2. Compatibility still depends on the game, RTSS, and anti-cheat environment.",
+    },
+    {
+      q: "Can I use PrimeMonitor with MSI Afterburner?",
+      a: "Yes. Both can read the same RTSS shared-memory FPS feed. Afterburner can continue overclocking and fan control; PrimeMonitor does not modify those settings.",
+    },
+    {
+      q: "Why does a widget disappear in fullscreen games?",
+      a: "Widgets are standard Windows desktop windows. Always-on-top works in windowed and borderless fullscreen; exclusive fullscreen cannot show a standard widget above the game.",
+    },
+    {
+      q: "Can I monitor from my phone?",
+      a: "Yes. Enable the optional web server and open the local address from a phone or tablet on the network. Configure a password before exposing it beyond localhost.",
+    },
+  ],
+  ctaTitle: "See the machine behind the experience.",
+  ctaBody: "Download PrimeMonitor, choose the surfaces you need, and make the telemetry your own.",
+  ctaDownload: "Download latest release",
+  close: "Close",
+};
+
+const tr: PrimeMonitorCopy = {
+  navAria: "PrimeMonitor bölümleri",
+  navFeatures: "Özellikler",
+  navHud: "Oyun HUD",
+  navGallery: "Galeri",
+  navStart: "Başlangıç",
+  navFaq: "SSS",
+  download: "İndir",
+  downloadWindows: "Windows için indir",
+  viewSource: "Kaynağı gör",
+  badge: "Ücretsiz ve açık kaynak",
+  heroLine1: "Hassas telemetri.",
+  heroLine2: "Zarif sunum.",
+  heroBody:
+    "Doğrulanmış donanım okumaları, talep odaklı yoklama, RTSS destekli FPS analitiği, görev çubuğu telemetrisi, oyun HUD’ları, widget’lar, geçmiş ve güvenli uzak pano — tek taşınabilir Windows uygulamasında.",
+  trustGpl: "GPL v3",
+  trustPortable: "Taşınabilir",
+  trustPlatform: "Windows 10/11 x64",
+  heroShotAlt: "PrimeMonitor dikey ana donanım paneli",
+  heroCard1Title: "Talep odaklı sensörler",
+  heroCard1Body: "Yalnızca aktif yüzeylerin ihtiyacını yokla",
+  heroCard2Title: "RTSS Shared Memory V2",
+  heroCard2Body: "Oyun sürecine kod enjeksiyonu yok",
+  highlightsAria: "Öne çıkan avantajlar",
+  highlights: [
+    {
+      title: "Doğrulanmış ölçümler",
+      body: "Anlamsal sensör seçimi, standart birimler, fiziksel aralık kontrolleri ve son bilinen iyi değer koruması; geçici sürücü gürültüsünün UI’da yanıltıcı okuma olmasını engeller.",
+    },
+    {
+      title: "Ciddi FPS analizi",
+      body: "Oyun sürecine enjekte etmeden RTSS paylaşılan belleğinden FPS ve kare temposunu oku. Ortalama, min, max, %1 low, %0,1 low ve kare süresini izle.",
+    },
+    {
+      title: "Güvenli uzak pano",
+      body: "Seçili metrikleri yerel ağdaki telefon, tablet ve tarayıcılara parola koruması, hız sınırı, CSP başlıkları ve sabit süreli parola karşılaştırması ile aktar.",
+    },
+  ],
+  featuresEyebrow: "Tek uygulama, birçok yüzey",
+  featuresTitle: "İzleme biçiminize göre tasarlandı",
+  featuresBody:
+    "Her zaman görünen görev çubuğu şeridinden derin geçmiş analizine kadar her yüzey aynı verimli donanım üreticisini ve görsel sistemi paylaşır.",
+  surfaces: [
+    {
+      title: "Ana panel ve görev çubuğu",
+      body: "Dikey veya yatay panel, kompakt görev çubuğu telemetrisi, çoklu monitör yerleşimi, ayrı etiket/değer tipografisi, hover detayları, tıklama geçişi ve yapılandırılabilir çift tıklama.",
+    },
+    {
+      title: "Masaüstü ve oyun widget’ları",
+      body: "Yük, sıcaklık, frekans, güç, bellek ve FPS analitiği — yedi radyal widget, özel FPS ekranları, sparklines, kayıtlı boyut, yapışma, en üstte, opaklık ve tıklanabilirlik.",
+    },
+    {
+      title: "18 tema ve canlı editör",
+      body: "Renk, tipografi, boyut, boşluk, kenarlık, opaklık ve görev çubuğu sunumunu canlı önizlemeyle düzenle. Tema bilincine sahip paneller ve web yüzeyleri uyumlu kalır.",
+    },
+    {
+      title: "Geçmiş ve tanılama",
+      body: "Yük, sıcaklık, güç, frekans, FPS, ağ ve depolama eğilimlerini 1 saat, 24 saat veya 7 günde incele; geçmişi CSV olarak dışa aktar.",
+    },
+    {
+      title: "Ağ araçları ve web arayüzü",
+      body: "Yükleme/indirme hız testleri, günlük trafik ve başka bir cihaz veya Lively Wallpaper için canlı pano.",
+    },
+    {
+      title: "Denetlenebilir veri kaynakları",
+      body: "Çok dilli Veri Kaynakları sayfası her metriğin kaynağını, birimini, birleştirmesini, doğrulamasını, tazeliğini ve RTSS davranışını açıklar.",
+    },
+  ],
+  hudEyebrow: "Şeffaf HUD sistemi",
+  hudTitle: "Masaüstüne ait oyun telemetrisi",
+  hudBody:
+    "İki sabit düzenli şeffaf HUD, ağır kartlar olmadan performans verisini okunur tutar. Zümrüt, camgöbeği veya kehribar stillerini uygulama temasından bağımsız seçin.",
+  hud1Caption: "Oyun 1 Şeffaf",
+  hud2Caption: "Oyun 2 Şeffaf",
+  hudPoints: [
+    {
+      title: "Temiz, uyumlu tipografi",
+      body: "Etiketler mevcut genişliğe uyum sağlar ve desteklenen her ölçekte HUD içinde kalır.",
+    },
+    {
+      title: "İstediğinizde etkileşim",
+      body: "Tıklanabilir veya tıklama geçişli, en üstte, kayıtlı konumlar. Always-on-top pencereli ve sınırlı tam ekranda çalışır.",
+    },
+    {
+      title: "Bağımsız görsel kimlik",
+      body: "Şeffaf HUD paletleri sabit kalır; uygulamanın geri kalanı temanızı izler.",
+    },
+  ],
+  archEyebrow: "Doğruluk ve boşta verimlilik",
+  archTitle: "Tek doğrulanmış, talep odaklı hat",
+  archBody:
+    "Her yüzey kendi yoklama veya dönüşüm mantığını oluşturmak yerine aynı standart ölçüm durumunu tüketir.",
+  archSteps: [
+    {
+      title: "Aktif yüzeyler talep bildirir",
+      body: "Paneller, widget’lar, görev çubuğu ve web oturumları tam metrik anahtarlarını ister.",
+    },
+    {
+      title: "Seç, normalize et, doğrula",
+      body: "Güvenilir sensörler anlamsal seçilir, standart birimlere çevrilir, aralık kontrolünden geçer ve geçersiz geçişlerden korunur.",
+    },
+    {
+      title: "Tek anlık görüntü dağıtılır",
+      body: "Yerel yüzeyler ve yetkili WebSocket istemcileri aynı doğrulanmış durumu tüketir; kullanılmayan kaynak grupları uykuda kalır.",
+    },
+  ],
+  galleryEyebrow: "Gerçek uygulama ekran görüntüleri",
+  galleryTitle: "PrimeMonitor’u keşfedin",
+  galleryBody: "Galeriyi filtreleyin ve herhangi bir görseli yakından açın.",
+  filterAll: "Tümü",
+  filterPanels: "Paneller",
+  filterWidgets: "Widget’lar",
+  filterSettings: "Ayarlar",
+  filterWeb: "Web ve araçlar",
+  galleryCaptions: {
+    overview2: "Yatay ana panel",
+    overview3: "Görev çubuğu telemetrisi",
+    DashboardWidget: "Pano kartları",
+    GameOne: "Oyun 1",
+    GameTwo: "Oyun 2",
+    GameThree: "Oyun 3",
+    FPSWidget: "FPS panosu",
+    Radialwidget1: "CPU radyal",
+    Radialwidget6: "Radyal genel bakış",
+    settingsthemeeditor: "Tema editörü",
+    SettingsTaskbar: "Görev çubuğu ayarları",
+    settingsthresholds: "Eşikler",
+    web: "Uzak pano",
+    overview4: "Hız testi",
+    overview9: "Geçmiş ve eğilimler",
+    hardwareinfo: "Donanım bilgisi",
+  },
+  startEyebrow: "Dakikalar içinde hazır",
+  startTitle: "Gereksinimler ve hızlı başlangıç",
+  requirementsTitle: "Gereksinimler",
+  requirements: [
+    "Windows 10 veya Windows 11, 64-bit",
+    "Bağımsız sürümler için ayrı .NET kurulumu gerekmez",
+    "RTSS isteğe bağlı — yalnızca FPS metrikleri için gerekir",
+    "Düşük seviye sensörler için yönetici onayı gerekebilir",
+  ],
+  requirementsNote:
+    "Temel donanım izleme, widget’lar, geçmiş, görev çubuğu telemetrisi ve ağ araçları RTSS olmadan çalışır.",
+  quickStartTitle: "Hızlı başlangıç",
+  quickStart: [
+    { title: "İndir", body: "En son paketi GitHub Releases’ten alın." },
+    { title: "Çıkar ve çalıştır", body: "Taşınabilir sürümler klasik kurulum gerektirmez." },
+    { title: "Yüzeylerinizi seçin", body: "Panel, widget, görev çubuğu veya uzak panoyu etkinleştirin." },
+    { title: "İsteğe bağlı: RTSS bağla", body: "FPS ve kare süresi metrikleri için RTSS kurun." },
+  ],
+  latestRelease: "Son sürüm",
+  userGuide: "Kullanıcı kılavuzu",
+  releaseNotes: "Sürüm notları",
+  securityEyebrow: "Yerel öncelikli ve açık",
+  securityTitle: "Ne açığa çıkacağını siz kontrol edersiniz",
+  securityBody:
+    "PrimeMonitor GPL v3 açık kaynak yazılımdır. Masaüstü izleme yerel kalır. Uzak erişim isteğe bağlı ve yapılandırılabilirdir; dış arayüz dinleme parola koruması gerektirir.",
+  securityTags: [
+    "Parola korumalı uzak erişim",
+    "Hız sınırı ve CSP",
+    "Denetlenebilir kaynak kod",
+    "Yerel donanım telemetrisi",
+  ],
+  faqEyebrow: "Sık sorulanlar",
+  faqTitle: "SSS",
+  faq: [
+    {
+      q: "PrimeMonitor ücretsiz mi?",
+      a: "Evet. PrimeMonitor, GNU GPL v3 lisansı altında dağıtılan ücretsiz ve açık kaynak bir yazılımdır.",
+    },
+    {
+      q: "RTSS gerekli mi?",
+      a: "Yalnızca FPS ve kare süresi istatistikleri için. Donanım sensörleri, widget’lar, görev çubuğu, geçmiş, hız testi ve diğer araçlar RTSS’ye bağlı değildir.",
+    },
+    {
+      q: "FPS izleme oyunlara kod enjekte eder mi?",
+      a: "Hayır. PrimeMonitor, RTSS’nin Shared Memory V2 üzerinden yayınladığı veriyi okur. Uyumluluk yine de oyun, RTSS ve anti-hile ortamına bağlıdır.",
+    },
+    {
+      q: "MSI Afterburner ile birlikte kullanılabilir mi?",
+      a: "Evet. İkisi de aynı RTSS paylaşılan bellek FPS akışını okuyabilir. Afterburner overclock ve fan kontrolüne devam edebilir; PrimeMonitor bu ayarları değiştirmez.",
+    },
+    {
+      q: "Tam ekran oyunlarda widget neden kaybolur?",
+      a: "Widget’lar standart Windows masaüstü pencereleridir. Always-on-top pencereli ve sınırlı tam ekranda çalışır; özel tam ekran standart bir widget’ı oyunun üstünde gösteremez.",
+    },
+    {
+      q: "Telefondan izleyebilir miyim?",
+      a: "Evet. İsteğe bağlı web sunucusunu açın ve ağdaki telefon veya tabletle yerel adresi açın. Localhost dışına açmadan önce parola yapılandırın.",
+    },
+  ],
+  ctaTitle: "Deneyimin arkasındaki makineyi görün.",
+  ctaBody: "PrimeMonitor’u indirin, ihtiyacınız olan yüzeyleri seçin ve telemetriyi kendinize göre ayarlayın.",
+  ctaDownload: "Son sürümü indir",
+  close: "Kapat",
+};
+
+const zh: PrimeMonitorCopy = {
+  navAria: "PrimeMonitor 章节",
+  navFeatures: "功能",
+  navHud: "游戏 HUD",
+  navGallery: "图库",
+  navStart: "开始使用",
+  navFaq: "常见问题",
+  download: "下载",
+  downloadWindows: "下载 Windows 版",
+  viewSource: "查看源码",
+  badge: "免费开源",
+  heroLine1: "精密遥测。",
+  heroLine2: "优雅呈现。",
+  heroBody:
+    "经过校验的硬件读数、按需轮询、基于 RTSS 的 FPS 分析、任务栏遥测、游戏 HUD、小组件、历史记录与安全的远程面板——都在一个便携的 Windows 应用中。",
+  trustGpl: "GPL v3",
+  trustPortable: "便携",
+  trustPlatform: "Windows 10/11 x64",
+  heroShotAlt: "PrimeMonitor 纵向主硬件面板",
+  heroCard1Title: "按需传感器",
+  heroCard1Body: "仅轮询活动界面所需的指标",
+  heroCard2Title: "RTSS Shared Memory V2",
+  heroCard2Body: "不向游戏进程注入代码",
+  highlightsAria: "核心优势",
+  highlights: [
+    {
+      title: "校验过的测量",
+      body: "语义化传感器选择、标准单位、物理范围检查与最后有效值保护，避免短暂驱动噪声变成误导性界面读数。",
+    },
+    {
+      title: "专业 FPS 分析",
+      body: "从 RTSS 共享内存读取 FPS 与帧节奏，无需注入游戏进程。跟踪平均、最小、最大、1% low、0.1% low 与帧时间。",
+    },
+    {
+      title: "安全远程面板",
+      body: "在局域网将选定指标流式传输到手机、平板与浏览器，支持密码保护、限流、CSP 头与恒定时间密码比较。",
+    },
+  ],
+  featuresEyebrow: "一个应用，多种界面",
+  featuresTitle: "围绕你的监控方式构建",
+  featuresBody: "从始终可见的任务栏条带到深度历史分析，每个界面共享同一高效的硬件生产者与视觉系统。",
+  surfaces: [
+    {
+      title: "主面板与任务栏",
+      body: "纵向或横向面板、紧凑任务栏遥测、多显示器放置、独立标签/数值字体、悬停详情、点击穿透与可配置双击操作。",
+    },
+    {
+      title: "桌面与游戏小组件",
+      body: "负载、温度、频率、功耗、内存与 FPS 分析——七个径向组件、专用 FPS 显示、迷你走势、保存尺寸、吸附、置顶、透明度与可点击性。",
+    },
+    {
+      title: "18 套主题与实时编辑器",
+      body: "实时预览下编辑颜色、字体、尺寸、间距、边框、透明度与任务栏呈现。主题感知的面板与 Web 界面保持一致。",
+    },
+    {
+      title: "历史与诊断",
+      body: "查看 1 小时、24 小时或 7 天的负载、温度、功耗、频率、FPS、网络与存储趋势，并导出 CSV。",
+    },
+    {
+      title: "网络工具与 Web 界面",
+      body: "上传/下载测速、每日流量，以及供另一设备或 Lively Wallpaper 使用的实时面板。",
+    },
+    {
+      title: "可审计的数据来源",
+      body: "多语言数据来源页说明每个指标的来源、单位、聚合、校验、新鲜度与 RTSS 行为。",
+    },
+  ],
+  hudEyebrow: "透明 HUD 系统",
+  hudTitle: "属于桌面的游戏遥测",
+  hudBody: "两套固定布局透明 HUD，无需厚重卡片即可清晰显示性能数据。可独立于应用主题选择翠绿、青色或琥珀样式。",
+  hud1Caption: "游戏 1 透明",
+  hud2Caption: "游戏 2 透明",
+  hudPoints: [
+    {
+      title: "干净贴合的排版",
+      body: "标签会适应可用宽度，并在所有支持缩放级别保持在 HUD 内。",
+    },
+    {
+      title: "需要时再交互",
+      body: "可点击或点击穿透、置顶、保存位置。窗口化与无边框全屏支持 always-on-top。",
+    },
+    {
+      title: "独立视觉身份",
+      body: "透明 HUD 配色保持稳定，应用其余部分跟随你的主题。",
+    },
+  ],
+  archEyebrow: "精度与空闲效率",
+  archTitle: "一条校验过的按需流水线",
+  archBody: "每个界面消费同一套标准化测量状态，而不是各自创建轮询或换算逻辑。",
+  archSteps: [
+    {
+      title: "活动界面声明需求",
+      body: "面板、小组件、任务栏与 Web 会话请求确切的指标键。",
+    },
+    {
+      title: "选择、规范化、校验",
+      body: "按语义选择可信传感器，转换到标准单位，做范围检查，并保护免受无效瞬态影响。",
+    },
+    {
+      title: "一份快照向外分发",
+      body: "本地界面与授权 WebSocket 客户端使用同一校验状态；未使用的源组保持休眠。",
+    },
+  ],
+  galleryEyebrow: "真实应用截图",
+  galleryTitle: "探索 PrimeMonitor",
+  galleryBody: "筛选图库并打开任意图片查看细节。",
+  filterAll: "全部",
+  filterPanels: "面板",
+  filterWidgets: "小组件",
+  filterSettings: "设置",
+  filterWeb: "Web 与工具",
+  galleryCaptions: {
+    overview2: "横向主面板",
+    overview3: "任务栏遥测",
+    DashboardWidget: "仪表盘卡片",
+    GameOne: "游戏 1",
+    GameTwo: "游戏 2",
+    GameThree: "游戏 3",
+    FPSWidget: "FPS 仪表盘",
+    Radialwidget1: "CPU 径向",
+    Radialwidget6: "径向总览",
+    settingsthemeeditor: "主题编辑器",
+    SettingsTaskbar: "任务栏设置",
+    settingsthresholds: "阈值",
+    web: "远程面板",
+    overview4: "测速",
+    overview9: "历史与趋势",
+    hardwareinfo: "硬件信息",
+  },
+  startEyebrow: "几分钟即可就绪",
+  startTitle: "系统要求与快速开始",
+  requirementsTitle: "系统要求",
+  requirements: [
+    "Windows 10 或 Windows 11，64 位",
+    "自包含版本无需单独安装 .NET",
+    "RTSS 可选——仅 FPS 指标需要",
+    "底层传感器可能需要管理员授权",
+  ],
+  requirementsNote: "核心硬件监控、小组件、历史、任务栏遥测与网络工具无需 RTSS 即可工作。",
+  quickStartTitle: "快速开始",
+  quickStart: [
+    { title: "下载", body: "从 GitHub Releases 获取最新包。" },
+    { title: "解压并运行", body: "便携版无需传统安装。" },
+    { title: "选择界面", body: "启用面板、小组件、任务栏或远程面板。" },
+    { title: "可选：连接 RTSS", body: "需要 FPS 与帧时间指标时安装 RTSS。" },
+  ],
+  latestRelease: "最新版本",
+  userGuide: "用户指南",
+  releaseNotes: "发布说明",
+  securityEyebrow: "本地优先且开放",
+  securityTitle: "由你控制暴露内容",
+  securityBody:
+    "PrimeMonitor 是 GPL v3 开源软件。桌面监控保持本地。远程访问可选且可配置；监听外部接口需要密码保护。",
+  securityTags: ["密码保护的远程访问", "限流与 CSP", "可审计源码", "本地硬件遥测"],
+  faqEyebrow: "常见问题",
+  faqTitle: "FAQ",
+  faq: [
+    {
+      q: "PrimeMonitor 免费吗？",
+      a: "是。PrimeMonitor 是在 GNU GPL v3 许可下分发的免费开源软件。",
+    },
+    {
+      q: "必须安装 RTSS 吗？",
+      a: "仅 FPS 与帧时间统计需要。硬件传感器、小组件、任务栏、历史、测速等工具不依赖 RTSS。",
+    },
+    {
+      q: "FPS 监控会向游戏注入代码吗？",
+      a: "不会。PrimeMonitor 读取 RTSS 通过 Shared Memory V2 发布的数据。兼容性仍取决于游戏、RTSS 与反作弊环境。",
+    },
+    {
+      q: "能与 MSI Afterburner 一起用吗？",
+      a: "可以。两者可同时读取同一 RTSS 共享内存 FPS 流。Afterburner 可继续超频与风扇控制；PrimeMonitor 不会修改这些设置。",
+    },
+    {
+      q: "全屏游戏时小组件为什么消失？",
+      a: "小组件是标准 Windows 桌面窗口。窗口化与无边框全屏支持置顶；独占全屏无法在游戏上方显示标准小组件。",
+    },
+    {
+      q: "能用手机监控吗？",
+      a: "可以。启用可选 Web 服务器，用局域网内手机或平板打开本地地址。在暴露到 localhost 之外前请配置密码。",
+    },
+  ],
+  ctaTitle: "看见体验背后的机器。",
+  ctaBody: "下载 PrimeMonitor，选择你需要的界面，让遥测为你所用。",
+  ctaDownload: "下载最新版本",
+  close: "关闭",
+};
+
+const byLang: Record<Lang, PrimeMonitorCopy> = { en, tr, zh };
+
+export function getPrimeMonitorCopy(lang: Lang): PrimeMonitorCopy {
+  return byLang[lang] ?? en;
+}
