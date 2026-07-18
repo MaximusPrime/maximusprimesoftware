@@ -58,12 +58,12 @@ Output: `dist/`
 
 ### First deploy
 
-1. Push this folder to `https://github.com/MaximusPrime77/maximusprimesoftware.com`
+1. Repo: [`MaximusPrimeSoftware/maximusprimesoftware`](https://github.com/MaximusPrimeSoftware/maximusprimesoftware)
 2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Connect to Git**
 3. Select the repo; apply the table above
-4. Deploy → note the `*.pages.dev` URL
+4. Live site: `https://maximusprimesoftware.pages.dev/`
 5. Smoke-test: home, product detail (opens at top), gallery carousel, About, Contact, 404
-6. Later: **Custom domains** → `maximusprimesoftware.com`
+6. Optional later: **Custom domains** → your own domain
 
 ### Optional Wrangler
 

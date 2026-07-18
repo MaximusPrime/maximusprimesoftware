@@ -41,12 +41,22 @@ const t = useTranslations(lang);
       <ul class="space-y-2 text-sm">
         <li>
           <a href={site.github} target="_blank" rel="noopener noreferrer" class="text-steel-400 transition hover:text-gold-300">
-            {t("nav.github")}
+            GitHub · @{site.githubHandle}
+          </a>
+        </li>
+        <li>
+          <a href={site.repository} target="_blank" rel="noopener noreferrer" class="text-steel-400 transition hover:text-gold-300">
+            {t("site.websiteRepo")}
           </a>
         </li>
         <li>
           <a href={`mailto:${site.email}`} class="text-steel-400 transition hover:text-gold-300">
             {site.email}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.founder.email}`} class="text-steel-400 transition hover:text-gold-300">
+            {site.founder.email}
           </a>
         </li>
       </ul>

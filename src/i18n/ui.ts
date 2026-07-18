@@ -18,6 +18,7 @@ export const ui = {
       "An independent studio building premium Windows software — utilities, system tools, and creative applications defined by performance and polish.",
     "site.navigate": "Navigate",
     "site.connect": "Connect",
+    "site.websiteRepo": "Website source",
     "site.rights": "All rights reserved.",
     "site.crafted": "Crafted with precision · Deployed on Cloudflare Pages",
 
@@ -126,14 +127,19 @@ export const ui = {
     "contact.body":
       "Partnership ideas, product feedback, press, or open-source questions — we would like to hear from you.",
     "contact.email": "Email",
+    "contact.studioEmail": "Studio email",
+    "contact.studioGithub": "Studio on GitHub",
+    "contact.founder": "Founder",
+    "contact.founderEmail": "Founder email",
+    "contact.websiteRepo": "Website repository",
     "contact.emailBody": "Best for product and collaboration inquiries.",
     "contact.send": "Send email →",
-    "contact.githubBody": "Issues, stars, forks, and public repositories.",
+    "contact.githubBody": "Organization profile, studio repositories, and public work.",
     "contact.open": "Open profile →",
     "contact.note":
-      "Prefer social or issue trackers? Public product feedback is welcome on the relevant GitHub repository when available.",
+      "Studio contact: maximusprimesoftware@gmail.com. Product repositories and the studio website live under @MaximusPrimeSoftware; founder profile: @MaximusPrime.",
     "contact.metaDesc":
-      "Contact Maximus Prime Software for product inquiries, collaboration, and open-source feedback.",
+      "Contact Maximus Prime Software — maximusprimesoftware@gmail.com — for product inquiries, collaboration, and open-source feedback.",
 
     "404.title": "Page not found",
     "404.body":
@@ -160,6 +166,7 @@ export const ui = {
       "Windows için premium yazılımlar üreten bağımsız stüdyo — yardımcı programlar, sistem araçları ve yaratıcı uygulamalar; performans ve kalite ile tanımlanır.",
     "site.navigate": "Gezinme",
     "site.connect": "Bağlantı",
+    "site.websiteRepo": "Web sitesi kaynağı",
     "site.rights": "Tüm hakları saklıdır.",
     "site.crafted": "Özenle üretildi · Cloudflare Pages üzerinde yayınlanır",
 
@@ -268,14 +275,19 @@ export const ui = {
     "contact.body":
       "İş birliği fikirleri, ürün geri bildirimi, basın veya açık kaynak soruları — sizi duymak isteriz.",
     "contact.email": "E-posta",
+    "contact.studioEmail": "Stüdyo e-posta",
+    "contact.studioGithub": "Stüdyo GitHub",
+    "contact.founder": "Kurucu",
+    "contact.founderEmail": "Kurucu e-posta",
+    "contact.websiteRepo": "Web sitesi deposu",
     "contact.emailBody": "Ürün ve iş birliği talepleri için en uygun kanal.",
     "contact.send": "E-posta gönder →",
-    "contact.githubBody": "Sorunlar, yıldızlar, fork’lar ve herkese açık depolar.",
+    "contact.githubBody": "Organizasyon profili, stüdyo depoları ve herkese açık çalışmalar.",
     "contact.open": "Profili aç →",
     "contact.note":
-      "Sosyal medya veya issue tracker mı tercih edersiniz? Uygun olduğunda ilgili GitHub deposunda herkese açık geri bildirim memnuniyetle karşılanır.",
+      "Stüdyo iletişim: maximusprimesoftware@gmail.com. Ürün depoları ve web sitesi @MaximusPrimeSoftware altındadır; kurucu profili: @MaximusPrime.",
     "contact.metaDesc":
-      "Ürün soruları, iş birliği ve açık kaynak geri bildirimi için Maximus Prime Software ile iletişime geçin.",
+      "Maximus Prime Software iletişim — maximusprimesoftware@gmail.com — ürün, iş birliği ve açık kaynak.",
 
     "404.title": "Sayfa bulunamadı",
     "404.body":
@@ -302,6 +314,7 @@ export const ui = {
       "独立工作室，打造高级 Windows 软件——实用工具、系统应用与创意软件，以性能与完成度为准绳。",
     "site.navigate": "导航",
     "site.connect": "联系",
+    "site.websiteRepo": "网站源码",
     "site.rights": "保留所有权利。",
     "site.crafted": "精工打造 · 部署于 Cloudflare Pages",
 
@@ -405,13 +418,19 @@ export const ui = {
     "contact.title": "联系",
     "contact.body": "合作想法、产品反馈、媒体或开源相关问题——欢迎联系我们。",
     "contact.email": "邮箱",
+    "contact.studioEmail": "工作室邮箱",
+    "contact.studioGithub": "工作室 GitHub",
+    "contact.founder": "创始人",
+    "contact.founderEmail": "创始人邮箱",
+    "contact.websiteRepo": "网站仓库",
     "contact.emailBody": "最适合产品与合作咨询。",
     "contact.send": "发送邮件 →",
-    "contact.githubBody": "议题、Star、Fork 与公开仓库。",
+    "contact.githubBody": "组织主页、工作室仓库与公开工作。",
     "contact.open": "打开主页 →",
     "contact.note":
-      "更偏好社交或议题跟踪？在可用时，欢迎在对应的 GitHub 仓库提交公开反馈。",
-    "contact.metaDesc": "联系 Maximus Prime Software：产品咨询、合作与开源反馈。",
+      "工作室联系：maximusprimesoftware@gmail.com。产品仓库与网站位于 @MaximusPrimeSoftware；创始人主页：@MaximusPrime。",
+    "contact.metaDesc":
+      "联系 Maximus Prime Software — maximusprimesoftware@gmail.com — 产品、合作与开源反馈。",
 
     "404.title": "页面未找到",
     "404.body": "该路径不存在，或产品已移动。请返回工作室首页或浏览产品。",

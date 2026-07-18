@@ -1,7 +1,17 @@
 {
-  "name": "maximusprimesoftware.com",
+  "name": "maximusprimesoftware",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "description": "Maximus Prime Software studio website",
+  "homepage": "https://maximusprimesoftware.pages.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MaximusPrimeSoftware/maximusprimesoftware.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MaximusPrimeSoftware/maximusprimesoftware/issues"
+  },
   "engines": {
     "node": ">=22.12.0"
   },
