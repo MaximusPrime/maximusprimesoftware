@@ -1,0 +1,307 @@
+---
+import type { Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  name: string;
+  cover?: string;
+  gallery?: string[];
+  lang?: Lang;
+}
+
+const { name, cover, gallery = [], lang = "en" } = Astro.props;
+const t = useTranslations(lang);
+
+const shots = [
+  ...(cover ? [cover] : []),
+  ...gallery.filter((src) => src !== cover),
+];
+
+const viewsLabel = shots.length === 1 ? t("products.galleryView") : t("products.galleryViews");
+---
+
+{
+  shots.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" data-carousel>
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{t("products.galleryKicker")}</p>
+          <h2 class="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">{t("products.galleryTitle")}</h2>
+          <p class="mt-2 text-sm text-steel-500">
+            {shots.length} {viewsLabel} · {t("products.galleryMeta")}
+          </p>
+        </div>
+        <p class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium tabular-nums text-steel-400">
+          <span data-carousel-current>1</span>
+          <span class="text-steel-600"> / </span>
+          {shots.length}
+        </p>
+      </div>
+
+      <div class="relative">
+        <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-navy-950 shadow-[0_28px_80px_rgba(0,0,0,0.45)]">
+          <div
+            class="pointer-events-none absolute inset-0 z-[1]"
+            style="background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(212,175,55,0.06), transparent 55%);"
+            aria-hidden="true"
+          />
+
+          <div class="pointer-events-none absolute inset-y-0 left-0 z-[2] w-8 bg-gradient-to-r from-navy-950/80 to-transparent sm:w-12" aria-hidden="true" />
+          <div class="pointer-events-none absolute inset-y-0 right-0 z-[2] w-8 bg-gradient-to-l from-navy-950/80 to-transparent sm:w-12" aria-hidden="true" />
+
+          <div
+            class="relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-[8%] py-10 sm:gap-6 sm:px-[12%] sm:py-12 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            data-carousel-track
+            role="region"
+            aria-roledescription="carousel"
+            aria-label={`${name} gallery`}
+          >
+            {shots.map((src, index) => (
+              <figure
+                class="carousel-slide relative flex h-[min(58vh,520px)] w-[min(100%,860px)] shrink-0 snap-center items-center justify-center rounded-xl border border-white/10 bg-gradient-to-b from-navy-800/50 to-navy-950/90 p-4 sm:p-6"
+                data-carousel-slide
+                aria-hidden={index === 0 ? "false" : "true"}
+              >
+                <img
+                  src={src}
+                  alt={`${name} gallery image ${index + 1} of ${shots.length}`}
+                  class="max-h-full max-w-full object-contain select-none drop-shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+                  width="1200"
+                  height="800"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  draggable="false"
+                />
+              </figure>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            class="absolute left-2 top-1/2 z-[3] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-navy-950/85 text-white shadow-lg backdrop-blur transition hover:border-gold-500/50 hover:text-gold-300 sm:left-4"
+            data-carousel-prev
+            aria-label="Previous image"
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="absolute right-2 top-1/2 z-[3] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-navy-950/85 text-white shadow-lg backdrop-blur transition hover:border-gold-500/50 hover:text-gold-300 sm:right-4"
+            data-carousel-next
+            aria-label="Next image"
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2" data-carousel-dots role="tablist" aria-label="Gallery indicators">
+          {shots.map((_, index) => (
+            <button
+              type="button"
+              class:list={[
+                "h-2 rounded-full transition-all duration-300",
+                index === 0 ? "w-6 bg-gold-400" : "w-2 bg-white/20 hover:bg-white/40",
+              ]}
+              data-carousel-dot
+              data-index={index}
+              aria-label={`Go to image ${index + 1}`}
+              aria-selected={index === 0 ? "true" : "false"}
+              role="tab"
+            />
+          ))}
+        </div>
+
+        {shots.length > 1 && (
+          <div
+            class="mt-5 flex justify-center gap-2 overflow-x-auto px-1 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            data-carousel-thumbs
+          >
+            {shots.map((src, index) => (
+              <button
+                type="button"
+                class:list={[
+                  "relative h-14 w-[4.5rem] shrink-0 overflow-hidden rounded-lg border bg-navy-900/80 transition sm:h-16 sm:w-24",
+                  index === 0
+                    ? "border-gold-500/70 opacity-100 ring-1 ring-gold-500/30"
+                    : "border-white/10 opacity-55 hover:opacity-90",
+                ]}
+                data-carousel-thumb
+                data-index={index}
+                aria-label={`Image ${index + 1}`}
+              >
+                <img
+                  src={src}
+                  alt=""
+                  class="h-full w-full object-contain p-1"
+                  loading="lazy"
+                  width="96"
+                  height="64"
+                  draggable="false"
+                />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+<script>
+  function initCarousels() {
+    document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+      if (root.dataset.ready === "1") return;
+      root.dataset.ready = "1";
+
+      const track = root.querySelector<HTMLElement>("[data-carousel-track]");
+      const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-carousel-slide]"));
+      const dots = Array.from(root.querySelectorAll<HTMLElement>("[data-carousel-dot]"));
+      const thumbs = Array.from(root.querySelectorAll<HTMLElement>("[data-carousel-thumb]"));
+      const prev = root.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+      const next = root.querySelector<HTMLButtonElement>("[data-carousel-next]");
+      const currentEl = root.querySelector<HTMLElement>("[data-carousel-current]");
+      if (!track || slides.length === 0) return;
+
+      let index = 0;
+      /** Only scroll thumbs into view after the user interacts (avoids jumping page to gallery on load). */
+      let userNavigated = false;
+
+      const clamp = (i: number) => Math.max(0, Math.min(slides.length - 1, i));
+
+      const paint = (scrollThumbs: boolean) => {
+        if (currentEl) currentEl.textContent = String(index + 1);
+
+        slides.forEach((s, i) => {
+          const active = i === index;
+          s.setAttribute("aria-hidden", active ? "false" : "true");
+          s.classList.toggle("opacity-100", active);
+          s.classList.toggle("opacity-45", !active);
+          s.classList.toggle("scale-[1.0]", active);
+          s.classList.toggle("scale-[0.96]", !active);
+        });
+
+        dots.forEach((d, i) => {
+          const active = i === index;
+          d.setAttribute("aria-selected", active ? "true" : "false");
+          d.classList.toggle("w-6", active);
+          d.classList.toggle("w-2", !active);
+          d.classList.toggle("bg-gold-400", active);
+          d.classList.toggle("bg-white/20", !active);
+        });
+
+        thumbs.forEach((t, i) => {
+          const active = i === index;
+          t.classList.toggle("border-gold-500/70", active);
+          t.classList.toggle("ring-1", active);
+          t.classList.toggle("ring-gold-500/30", active);
+          t.classList.toggle("opacity-100", active);
+          t.classList.toggle("opacity-55", !active);
+          t.classList.toggle("border-white/10", !active);
+          if (active && scrollThumbs && userNavigated) {
+            t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+        });
+
+        if (prev) {
+          prev.disabled = index <= 0;
+          prev.classList.toggle("opacity-35", index <= 0);
+        }
+        if (next) {
+          next.disabled = index >= slides.length - 1;
+          next.classList.toggle("opacity-35", index >= slides.length - 1);
+        }
+      };
+
+      const goTo = (i: number, smooth = true, fromUser = false) => {
+        if (fromUser) userNavigated = true;
+        index = clamp(i);
+        const slide = slides[index];
+        const left = slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
+        track.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "auto" });
+        paint(fromUser);
+      };
+
+      const nearestIndex = () => {
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let best = 0;
+        let dist = Infinity;
+        slides.forEach((s, i) => {
+          const c = s.offsetLeft + s.clientWidth / 2;
+          const d = Math.abs(c - mid);
+          if (d < dist) {
+            dist = d;
+            best = i;
+          }
+        });
+        return best;
+      };
+
+      prev?.addEventListener("click", () => goTo(index - 1, true, true));
+      next?.addEventListener("click", () => goTo(index + 1, true, true));
+      dots.forEach((d) =>
+        d.addEventListener("click", () => goTo(Number(d.dataset.index ?? 0), true, true)),
+      );
+      thumbs.forEach((t) =>
+        t.addEventListener("click", () => goTo(Number(t.dataset.index ?? 0), true, true)),
+      );
+
+      track.addEventListener(
+        "scroll",
+        () => {
+          const n = nearestIndex();
+          if (n !== index) {
+            index = n;
+            // User is scrolling the track — allow thumb strip sync without page jump
+            userNavigated = true;
+            paint(true);
+          }
+        },
+        { passive: true },
+      );
+
+      // Drag to scroll (desktop)
+      let dragging = false;
+      let startX = 0;
+      let startScroll = 0;
+
+      track.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse") {
+          dragging = true;
+          startX = e.clientX;
+          startScroll = track.scrollLeft;
+          track.setPointerCapture(e.pointerId);
+          track.classList.add("cursor-grabbing");
+        }
+      });
+      track.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        track.scrollLeft = startScroll - (e.clientX - startX);
+      });
+      const endDrag = (e: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        track.classList.remove("cursor-grabbing");
+        try {
+          track.releasePointerCapture(e.pointerId);
+        } catch {
+          /* ignore */
+        }
+        goTo(nearestIndex(), true, true);
+      };
+      track.addEventListener("pointerup", endDrag);
+      track.addEventListener("pointercancel", endDrag);
+
+      slides.forEach((s) => s.classList.add("transition", "duration-300", "ease-out"));
+      track.classList.add("cursor-grab");
+
+      // Init without scrolling the page
+      goTo(0, false, false);
+    });
+  }
+
+  initCarousels();
+  document.addEventListener("astro:page-load", initCarousels);
+</script>

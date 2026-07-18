@@ -1,0 +1,396 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectIcon from "../components/ProjectIcon.astro";
+import ProductGallery from "../components/ProductGallery.astro";
+import { site } from "../data/site";
+import type { Lang } from "../i18n/config";
+import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
+import { localePath, useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const t = useTranslations(lang);
+const project = getLocalizedProject(slug, lang);
+if (!project) {
+  throw new Error(`Unknown project slug: ${slug}`);
+}
+
+const others = getLocalizedProjects(lang).filter((p) => p.slug !== project.slug).slice(0, 3);
+
+const metaRows = [
+  project.version ? { label: t("products.version"), value: project.version } : null,
+  project.platform ? { label: t("products.platform"), value: project.platform } : null,
+  project.license ? { label: t("products.license"), value: project.license } : null,
+  project.publisher ? { label: t("products.publisher"), value: project.publisher } : null,
+  project.category ? { label: t("products.category"), value: project.category } : null,
+  {
+    label: t("products.status"),
+    value: project.status === "available" ? t("products.available") : t("products.comingSoon"),
+  },
+].filter(Boolean) as { label: string; value: string }[];
+---
+
+<BaseLayout
+  title={project.name}
+  description={project.description}
+  image={project.cover ?? project.logo ?? site.ogImage}
+  lang={lang}
+>
+  <section id="product-top" class="mx-auto max-w-6xl px-4 pb-4 pt-14 sm:px-6">
+    <a href={localePath("/projects", lang)} class="text-sm font-medium text-steel-500 transition hover:text-gold-300">
+      {t("products.back")}
+    </a>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+      <div>
+        <div class="mb-5 flex flex-wrap items-center gap-2">
+          <span class="rounded-full border border-gold-500/25 bg-gold-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold-300">
+            {project.category}
+          </span>
+          {
+            project.version && (
+              <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-steel-300">
+                v{project.version}
+              </span>
+            )
+          }
+          <span
+            class:list={[
+              "rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider",
+              project.status === "available"
+                ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30"
+                : "bg-white/5 text-steel-400 ring-1 ring-white/10",
+            ]}
+          >
+            {project.status === "available" ? t("products.available") : t("products.comingSoon")}
+          </span>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-navy-900 text-gold-400 shadow-[0_0_30px_rgba(212,175,55,0.12)]">
+            {
+              project.logo ? (
+                <img src={project.logo} alt="" class="h-full w-full object-cover" width="64" height="64" />
+              ) : (
+                <ProjectIcon name={project.icon} class="h-8 w-8" />
+              )
+            }
+          </div>
+          <div>
+            <h1 class="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">{project.name}</h1>
+            <p class="mt-2 text-lg text-steel-400">{project.tagline}</p>
+          </div>
+        </div>
+
+        <p class="mt-8 max-w-2xl text-base leading-relaxed text-steel-400">{project.longDescription}</p>
+
+        {
+          project.highlights && project.highlights.length > 0 && (
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {project.highlights.map((h) => (
+                <li class="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-steel-300">
+                  {h}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          {
+            project.downloadUrl && (
+              <a
+                href={project.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 px-5 py-3 text-sm font-semibold text-navy-950 shadow-[0_8px_30px_rgba(212,175,55,0.25)] transition hover:brightness-110"
+              >
+                {project.downloadLabel ?? t("products.download")}
+                <span aria-hidden="true">→</span>
+              </a>
+            )
+          }
+          {
+            project.github && project.githubPublic && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[
+                  "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition",
+                  project.downloadUrl
+                    ? "border border-white/15 bg-white/5 text-white hover:border-gold-500/30"
+                    : "bg-gradient-to-r from-gold-400 to-gold-600 text-navy-950 shadow-[0_8px_30px_rgba(212,175,55,0.25)] hover:brightness-110",
+                ]}
+              >
+                {t("products.github")}
+                <span aria-hidden="true">→</span>
+              </a>
+            )
+          }
+          {
+            project.website && (
+              <a
+                href={project.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold-500/30"
+              >
+                {t("products.website")}
+              </a>
+            )
+          }
+          {
+            project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold-500/30"
+              >
+                {t("products.demo")}
+              </a>
+            )
+          }
+          {
+            !project.downloadUrl && !project.githubPublic && (
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold-500/30"
+              >
+                {t("products.studioGithub")}
+                <span aria-hidden="true">→</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <aside class="relative overflow-hidden rounded-3xl border border-white/10 bg-navy-900/60 p-6 glass">
+        <div class={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.accent}`} aria-hidden="true"></div>
+        <div class="relative">
+          <h2 class="font-display text-lg font-semibold text-white">{t("products.specs")}</h2>
+          <dl class="mt-5 space-y-3">
+            {
+              metaRows.map((row) => (
+                <div class="flex items-start justify-between gap-4 border-b border-white/5 pb-3 last:border-0 last:pb-0">
+                  <dt class="text-xs font-medium uppercase tracking-wider text-steel-500">{row.label}</dt>
+                  <dd class="text-right text-sm font-medium text-steel-200">{row.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <div class="mt-6">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-steel-500">{t("products.stack")}</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {
+                project.stack.map((tech) => (
+                  <span class="rounded-lg border border-white/10 bg-navy-950/50 px-2.5 py-1 text-xs text-steel-300">
+                    {tech}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <ProductGallery name={project.name} cover={project.cover} gallery={project.gallery} lang={lang} />
+
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{t("products.capabilities")}</p>
+        <h2 class="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">{t("products.features")}</h2>
+      </div>
+      <span class="hidden text-xs text-steel-600 sm:inline">{project.features.length}</span>
+    </div>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {
+        project.features.map((feature) => (
+          <li class="flex gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3.5 text-sm leading-relaxed text-steel-300">
+            <span class="mt-0.5 shrink-0 font-semibold text-gold-400" aria-hidden="true">
+              ✓
+            </span>
+            <span>{feature}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    project.capabilities && project.capabilities.length > 0 && (
+      <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{t("products.architecture")}</p>
+        <h2 class="mt-2 font-display text-2xl font-semibold text-white">{t("products.howBuilt")}</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          {project.capabilities.map((cap) => (
+            <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+              <h3 class="font-display text-base font-semibold text-white">{cap.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-steel-400">{cap.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="grid gap-6 lg:grid-cols-2">
+      {
+        project.techTable && project.techTable.length > 0 && (
+          <div class="rounded-2xl border border-white/10 bg-navy-900/40 p-6">
+            <h2 class="font-display text-xl font-semibold text-white">{t("products.tech")}</h2>
+            <dl class="mt-5 divide-y divide-white/5">
+              {project.techTable.map((row) => (
+                <div class="grid gap-1 py-3 sm:grid-cols-[140px_1fr] sm:gap-4">
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-steel-500">{row.label}</dt>
+                  <dd class="text-sm text-steel-300">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )
+      }
+      {
+        project.requirements && project.requirements.length > 0 && (
+          <div class="rounded-2xl border border-white/10 bg-navy-900/40 p-6">
+            <h2 class="font-display text-xl font-semibold text-white">{t("products.requirements")}</h2>
+            <ul class="mt-5 space-y-3">
+              {project.requirements.map((req) => (
+                <li class="flex gap-3 text-sm text-steel-300">
+                  <span class="text-gold-500" aria-hidden="true">
+                    ▪
+                  </span>
+                  <span>{req}</span>
+                </li>
+              ))}
+            </ul>
+            {project.languages && project.languages.length > 0 && (
+              <div class="mt-8 border-t border-white/5 pt-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-steel-500">{t("products.langs")}</h3>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {project.languages.map((l) => (
+                    <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-steel-300">
+                      {l}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+    <div class="grid gap-6 lg:grid-cols-2">
+      {
+        project.distribution && project.distribution.length > 0 && (
+          <div class="rounded-2xl glass gold-border p-6">
+            <h2 class="font-display text-xl font-semibold text-white">{t("products.distribution")}</h2>
+            <ul class="mt-4 space-y-3">
+              {project.distribution.map((item) => (
+                <li class="flex gap-3 text-sm text-steel-300">
+                  <span class="text-gold-400" aria-hidden="true">
+                    →
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        project.controls && project.controls.length > 0 && (
+          <div class="rounded-2xl glass gold-border p-6">
+            <h2 class="font-display text-xl font-semibold text-white">{t("products.controls")}</h2>
+            <dl class="mt-4 divide-y divide-white/5">
+              {project.controls.map((row) => (
+                <div class="grid gap-1 py-3 sm:grid-cols-[120px_1fr]">
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-gold-500/90">{row.label}</dt>
+                  <dd class="text-sm text-steel-300">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )
+      }
+      {
+        project.releaseNotes && (
+          <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+            <h2 class="font-display text-xl font-semibold text-white">{t("products.releaseNotes")}</h2>
+            <p class="mt-3 text-sm leading-relaxed text-steel-400">{project.releaseNotes}</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    others.length > 0 && (
+      <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <h2 class="font-display text-2xl font-semibold text-white">{t("products.more")}</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          {others.map((item) => (
+            <a
+              href={localePath(`/projects/${item.slug}`, lang)}
+              class="rounded-xl border border-white/10 bg-white/[0.02] p-5 transition hover:border-gold-500/30 hover:bg-white/[0.04]"
+            >
+              <div class="flex items-center gap-3">
+                {item.logo ? (
+                  <img src={item.logo} alt="" class="h-10 w-10 rounded-lg object-cover ring-1 ring-white/10" width="40" height="40" loading="lazy" />
+                ) : null}
+                <div class="min-w-0">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-500/80">{item.category}</p>
+                  <p class="font-display text-lg font-semibold text-white">{item.name}</p>
+                </div>
+              </div>
+              <p class="mt-2 line-clamp-2 text-sm text-steel-500">{item.tagline}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <div class="rounded-2xl border border-white/10 bg-navy-900/40 px-6 py-8 text-center">
+      <p class="text-sm text-steel-400">
+        {t("products.questions")} {project.name}? {t("products.reach")}{" "}
+        <a href={`mailto:${site.email}`} class="text-gold-400 hover:text-gold-300">{site.email}</a>
+        {
+          project.github && project.githubPublic ? (
+            <>
+              {" "}
+              {t("products.orIssue")}{" "}
+              <a href={project.github} target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:text-gold-300">
+                GitHub
+              </a>
+            </>
+          ) : (
+            <>
+              {" "}
+              {t("products.orVisit")}{" "}
+              <a href={site.github} target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:text-gold-300">
+                {t("products.studioOnGithub")}
+              </a>
+            </>
+          )
+        }
+        .
+      </p>
+    </div>
+  </section>
+</BaseLayout>
