@@ -20,7 +20,7 @@ if (!project) {
   throw new Error(`Unknown project slug: ${slug}`);
 }
 
-/** Dedicated marketing layout for flagship product (studio chrome + github.io content). */
+/** Dedicated marketing layout for flagship product (studio chrome). */
 const usePrimeMonitorLanding = slug === "primemonitor";
 
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== project.slug).slice(0, 3);
