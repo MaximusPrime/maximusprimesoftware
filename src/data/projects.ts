@@ -55,7 +55,7 @@ export const projects: Project[] = [
     name: "PrimeMonitor",
     tagline: "High-performance hardware monitoring for Windows.",
     description:
-      "Glassmorphic desktop telemetry with professional FPS analytics, game overlays, remote web dashboard, speed test, and a visual theme editor — engineered for precision and efficiency.",
+      "Glassmorphic desktop monitoring with professional FPS analytics, game overlays, remote web dashboard, speed test, and a visual theme editor — engineered for precision and efficiency.",
     longDescription:
       "PrimeMonitor is a high-performance hardware monitoring tool for Windows 10/11. Unlike generic monitors that rely on intrusive hooks or sluggish polling, it combines Ring-0 sensor access via LibreHardwareMonitorLib, RTSS Shared Memory V2 FPS analytics (without injecting into game processes), demand-driven multi-consumer architecture, and a hardened embedded HTTP/WebSocket server for remote dashboards. Desktop widgets, taskbar overlay, game HUDs, Lively Wallpaper integration, and 18 premium themes ship in a self-contained .NET 8 build.",
     features: [
@@ -63,7 +63,7 @@ export const projects: Project[] = [
       "Professional FPS analytics via RTSS Shared Memory V2 (FPS, frame time, 1% / 0.1% lows)",
       "Game overlays: Game One, Two, Three + transparent Emerald / Cyan / Amber HUDs",
       "7 radial widgets + dashboard and FPS dashboard widgets with sparklines",
-      "Taskbar-aligned telemetry with multi-monitor placement and click-through",
+      "Taskbar-aligned metrics with multi-monitor placement and click-through",
       "Built-in internet speed test (MB/s and Mbps)",
       "Remote web dashboard with WebSocket live stream and password protection",
       "Lively Wallpaper integration for an animated desktop dashboard",

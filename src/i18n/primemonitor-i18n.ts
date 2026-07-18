@@ -81,10 +81,10 @@ const en: PrimeMonitorCopy = {
   downloadWindows: "Download for Windows",
   viewSource: "View source",
   badge: "Free & open source",
-  heroLine1: "Precision telemetry.",
+  heroLine1: "Precision monitoring.",
   heroLine2: "Beautifully presented.",
   heroBody:
-    "Validated hardware readings, demand-driven polling, RTSS-powered FPS analytics, taskbar telemetry, game HUDs, widgets, history, and a secure remote dashboard — in one portable Windows application.",
+    "Validated hardware readings, demand-driven polling, RTSS-powered FPS analytics, taskbar metrics, game HUDs, widgets, history, and a secure remote dashboard — in one portable Windows application.",
   trustGpl: "GPL v3",
   trustPortable: "Portable",
   trustPlatform: "Windows 10/11 x64",
@@ -115,7 +115,7 @@ const en: PrimeMonitorCopy = {
   surfaces: [
     {
       title: "Main panel & taskbar",
-      body: "Vertical or horizontal panel layouts, compact taskbar-aligned telemetry, multi-monitor placement, separate label/value typography, hover details, click-through, and configurable double-click actions.",
+      body: "Vertical or horizontal panel layouts, compact taskbar-aligned metrics, multi-monitor placement, separate label/value typography, hover details, click-through, and configurable double-click actions.",
     },
     {
       title: "Desktop & game widgets",
@@ -139,7 +139,7 @@ const en: PrimeMonitorCopy = {
     },
   ],
   hudEyebrow: "Transparent HUD system",
-  hudTitle: "Game telemetry that belongs on your desktop",
+  hudTitle: "Game metrics that belong on your desktop",
   hudBody:
     "Two fixed-layout transparent HUDs keep performance data readable without heavy cards. Choose Emerald, Cyan, or Amber styling independently from the application theme.",
   hud1Caption: "Game 1 Transparent",
@@ -186,7 +186,7 @@ const en: PrimeMonitorCopy = {
   filterWeb: "Web & tools",
   galleryCaptions: {
     overview2: "Horizontal main panel",
-    overview3: "Taskbar-aligned telemetry",
+    overview3: "Taskbar-aligned metrics",
     DashboardWidget: "Dashboard cards",
     GameOne: "Game 1",
     GameTwo: "Game 2",
@@ -212,7 +212,7 @@ const en: PrimeMonitorCopy = {
     "Administrator approval may be needed for low-level sensors",
   ],
   requirementsNote:
-    "Core hardware monitoring, widgets, history, taskbar telemetry, and network tools work without RTSS.",
+    "Core hardware monitoring, widgets, history, taskbar metrics, and network tools work without RTSS.",
   quickStartTitle: "Quick start",
   quickStart: [
     { title: "Download", body: "Get the latest package from GitHub Releases." },
@@ -231,7 +231,7 @@ const en: PrimeMonitorCopy = {
     "Password-gated remote access",
     "Rate limiting & CSP",
     "Auditable source code",
-    "Local hardware telemetry",
+    "Local hardware monitoring",
   ],
   faqEyebrow: "Common questions",
   faqTitle: "FAQ",
@@ -242,7 +242,7 @@ const en: PrimeMonitorCopy = {
     },
     {
       q: "Do I need RTSS?",
-      a: "Only for FPS and frame-time statistics. Hardware sensors, widgets, taskbar telemetry, history, speed test, and other tools do not depend on RTSS.",
+      a: "Only for FPS and frame-time statistics. Hardware sensors, widgets, taskbar metrics, history, speed test, and other tools do not depend on RTSS.",
     },
     {
       q: "Does FPS monitoring inject code into games?",
@@ -262,7 +262,7 @@ const en: PrimeMonitorCopy = {
     },
   ],
   ctaTitle: "See the machine behind the experience.",
-  ctaBody: "Download PrimeMonitor, choose the surfaces you need, and make the telemetry your own.",
+  ctaBody: "Download PrimeMonitor, choose the surfaces you need, and make the monitoring your own.",
   ctaDownload: "Download latest release",
   close: "Close",
 };
@@ -278,10 +278,10 @@ const tr: PrimeMonitorCopy = {
   downloadWindows: "Windows için indir",
   viewSource: "Kaynağı gör",
   badge: "Ücretsiz ve açık kaynak",
-  heroLine1: "Hassas telemetri.",
+  heroLine1: "Hassas izleme.",
   heroLine2: "Zarif sunum.",
   heroBody:
-    "Doğrulanmış donanım okumaları, talep odaklı yoklama, RTSS destekli FPS analitiği, görev çubuğu telemetrisi, oyun HUD’ları, widget’lar, geçmiş ve güvenli uzak pano — tek taşınabilir Windows uygulamasında.",
+    "Doğrulanmış donanım okumaları, talep odaklı yoklama, RTSS destekli FPS analitiği, görev çubuğu ölçümleri, oyun HUD’ları, widget’lar, geçmiş ve güvenli uzak pano — tek taşınabilir Windows uygulamasında.",
   trustGpl: "GPL v3",
   trustPortable: "Taşınabilir",
   trustPlatform: "Windows 10/11 x64",
@@ -312,7 +312,7 @@ const tr: PrimeMonitorCopy = {
   surfaces: [
     {
       title: "Ana panel ve görev çubuğu",
-      body: "Dikey veya yatay panel, kompakt görev çubuğu telemetrisi, çoklu monitör yerleşimi, ayrı etiket/değer tipografisi, hover detayları, tıklama geçişi ve yapılandırılabilir çift tıklama.",
+      body: "Dikey veya yatay panel, kompakt görev çubuğu ölçümleri, çoklu monitör yerleşimi, ayrı etiket/değer tipografisi, hover detayları, tıklama geçişi ve yapılandırılabilir çift tıklama.",
     },
     {
       title: "Masaüstü ve oyun widget’ları",
@@ -336,7 +336,7 @@ const tr: PrimeMonitorCopy = {
     },
   ],
   hudEyebrow: "Şeffaf HUD sistemi",
-  hudTitle: "Masaüstüne ait oyun telemetrisi",
+  hudTitle: "Masaüstüne ait oyun metrikleri",
   hudBody:
     "İki sabit düzenli şeffaf HUD, ağır kartlar olmadan performans verisini okunur tutar. Zümrüt, camgöbeği veya kehribar stillerini uygulama temasından bağımsız seçin.",
   hud1Caption: "Oyun 1 Şeffaf",
@@ -383,7 +383,7 @@ const tr: PrimeMonitorCopy = {
   filterWeb: "Web ve araçlar",
   galleryCaptions: {
     overview2: "Yatay ana panel",
-    overview3: "Görev çubuğu telemetrisi",
+    overview3: "Görev çubuğu ölçümleri",
     DashboardWidget: "Pano kartları",
     GameOne: "Oyun 1",
     GameTwo: "Oyun 2",
@@ -409,7 +409,7 @@ const tr: PrimeMonitorCopy = {
     "Düşük seviye sensörler için yönetici onayı gerekebilir",
   ],
   requirementsNote:
-    "Temel donanım izleme, widget’lar, geçmiş, görev çubuğu telemetrisi ve ağ araçları RTSS olmadan çalışır.",
+    "Temel donanım izleme, widget’lar, geçmiş, görev çubuğu ölçümleri ve ağ araçları RTSS olmadan çalışır.",
   quickStartTitle: "Hızlı başlangıç",
   quickStart: [
     { title: "İndir", body: "En son paketi GitHub Releases’ten alın." },
@@ -428,7 +428,7 @@ const tr: PrimeMonitorCopy = {
     "Parola korumalı uzak erişim",
     "Hız sınırı ve CSP",
     "Denetlenebilir kaynak kod",
-    "Yerel donanım telemetrisi",
+    "Yerel donanım izleme",
   ],
   faqEyebrow: "Sık sorulanlar",
   faqTitle: "SSS",
@@ -459,7 +459,7 @@ const tr: PrimeMonitorCopy = {
     },
   ],
   ctaTitle: "Deneyimin arkasındaki makineyi görün.",
-  ctaBody: "PrimeMonitor’u indirin, ihtiyacınız olan yüzeyleri seçin ve telemetriyi kendinize göre ayarlayın.",
+  ctaBody: "PrimeMonitor’u indirin, ihtiyacınız olan yüzeyleri seçin ve izlemeyi kendinize göre ayarlayın.",
   ctaDownload: "Son sürümü indir",
   close: "Kapat",
 };
@@ -475,10 +475,10 @@ const zh: PrimeMonitorCopy = {
   downloadWindows: "下载 Windows 版",
   viewSource: "查看源码",
   badge: "免费开源",
-  heroLine1: "精密遥测。",
+  heroLine1: "精密监控。",
   heroLine2: "优雅呈现。",
   heroBody:
-    "经过校验的硬件读数、按需轮询、基于 RTSS 的 FPS 分析、任务栏遥测、游戏 HUD、小组件、历史记录与安全的远程面板——都在一个便携的 Windows 应用中。",
+    "经过校验的硬件读数、按需轮询、基于 RTSS 的 FPS 分析、任务栏指标、游戏 HUD、小组件、历史记录与安全的远程面板——都在一个便携的 Windows 应用中。",
   trustGpl: "GPL v3",
   trustPortable: "便携",
   trustPlatform: "Windows 10/11 x64",
@@ -508,7 +508,7 @@ const zh: PrimeMonitorCopy = {
   surfaces: [
     {
       title: "主面板与任务栏",
-      body: "纵向或横向面板、紧凑任务栏遥测、多显示器放置、独立标签/数值字体、悬停详情、点击穿透与可配置双击操作。",
+      body: "纵向或横向面板、紧凑任务栏指标、多显示器放置、独立标签/数值字体、悬停详情、点击穿透与可配置双击操作。",
     },
     {
       title: "桌面与游戏小组件",
@@ -532,7 +532,7 @@ const zh: PrimeMonitorCopy = {
     },
   ],
   hudEyebrow: "透明 HUD 系统",
-  hudTitle: "属于桌面的游戏遥测",
+  hudTitle: "属于桌面的游戏指标",
   hudBody: "两套固定布局透明 HUD，无需厚重卡片即可清晰显示性能数据。可独立于应用主题选择翠绿、青色或琥珀样式。",
   hud1Caption: "游戏 1 透明",
   hud2Caption: "游戏 2 透明",
@@ -577,7 +577,7 @@ const zh: PrimeMonitorCopy = {
   filterWeb: "Web 与工具",
   galleryCaptions: {
     overview2: "横向主面板",
-    overview3: "任务栏遥测",
+    overview3: "任务栏指标",
     DashboardWidget: "仪表盘卡片",
     GameOne: "游戏 1",
     GameTwo: "游戏 2",
@@ -602,7 +602,7 @@ const zh: PrimeMonitorCopy = {
     "RTSS 可选——仅 FPS 指标需要",
     "底层传感器可能需要管理员授权",
   ],
-  requirementsNote: "核心硬件监控、小组件、历史、任务栏遥测与网络工具无需 RTSS 即可工作。",
+  requirementsNote: "核心硬件监控、小组件、历史、任务栏指标与网络工具无需 RTSS 即可工作。",
   quickStartTitle: "快速开始",
   quickStart: [
     { title: "下载", body: "从 GitHub Releases 获取最新包。" },
@@ -617,7 +617,7 @@ const zh: PrimeMonitorCopy = {
   securityTitle: "由你控制暴露内容",
   securityBody:
     "PrimeMonitor 是 GPL v3 开源软件。桌面监控保持本地。远程访问可选且可配置；监听外部接口需要密码保护。",
-  securityTags: ["密码保护的远程访问", "限流与 CSP", "可审计源码", "本地硬件遥测"],
+  securityTags: ["密码保护的远程访问", "限流与 CSP", "可审计源码", "本地硬件监控"],
   faqEyebrow: "常见问题",
   faqTitle: "FAQ",
   faq: [
@@ -647,7 +647,7 @@ const zh: PrimeMonitorCopy = {
     },
   ],
   ctaTitle: "看见体验背后的机器。",
-  ctaBody: "下载 PrimeMonitor，选择你需要的界面，让遥测为你所用。",
+  ctaBody: "下载 PrimeMonitor，选择你需要的界面，让监控为你所用。",
   ctaDownload: "下载最新版本",
   close: "关闭",
 };

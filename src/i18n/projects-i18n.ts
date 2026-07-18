@@ -15,7 +15,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "Sistem",
       tagline: "Windows için yüksek performanslı donanım izleme.",
       description:
-        "Profesyonel FPS analitiği, oyun kaplamaları, uzak web panosu, hız testi ve görsel tema editörü ile cam efektli masaüstü telemetrisi — hassasiyet ve verimlilik için tasarlandı.",
+        "Profesyonel FPS analitiği, oyun kaplamaları, uzak web panosu, hız testi ve görsel tema editörü ile cam efektli masaüstü izleme — hassasiyet ve verimlilik için tasarlandı.",
       longDescription:
         "PrimeMonitor, Windows 10/11 için yüksek performanslı bir donanım izleme aracıdır. LibreHardwareMonitorLib ile Ring-0 sensör erişimi, oyun süreçlerine enjekte etmeden RTSS Shared Memory V2 FPS analitiği, talep odaklı çok tüketicili mimari ve uzak panolar için güçlendirilmiş gömülü HTTP/WebSocket sunucusu sunar. Masaüstü widget’ları, görev çubuğu katmanı, oyun HUD’ları, Lively Wallpaper entegrasyonu ve 18 premium tema, bağımsız .NET 8 derlemesinde bir arada gelir.",
     },
@@ -23,7 +23,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "系统",
       tagline: "面向 Windows 的高性能硬件监控。",
       description:
-        "玻璃拟态桌面遥测，专业 FPS 分析、游戏覆盖层、远程 Web 面板、测速与可视化主题编辑器——为精度与效率而设计。",
+        "玻璃拟态桌面监控，专业 FPS 分析、游戏覆盖层、远程 Web 面板、测速与可视化主题编辑器——为精度与效率而设计。",
       longDescription:
         "PrimeMonitor 是面向 Windows 10/11 的高性能硬件监控工具。它结合 LibreHardwareMonitorLib 的 Ring-0 传感器访问、无需注入游戏进程的 RTSS Shared Memory V2 FPS 分析、按需驱动的多消费者架构，以及用于远程面板的加固嵌入式 HTTP/WebSocket 服务器。桌面小组件、任务栏叠加、游戏 HUD、Lively Wallpaper 集成与 18 套高级主题，以自包含 .NET 8 构建交付。",
     },
