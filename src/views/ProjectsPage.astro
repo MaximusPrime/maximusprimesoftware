@@ -11,7 +11,11 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const list = getLocalizedProjects(lang);
+const list = getLocalizedProjects(lang).sort((a, b) => {
+  if (a.slug === "primevault") return -1;
+  if (b.slug === "primevault") return 1;
+  return 0;
+});
 ---
 
 <BaseLayout title={t("products.title")} description={t("products.body")} lang={lang}>
