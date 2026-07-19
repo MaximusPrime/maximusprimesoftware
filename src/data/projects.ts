@@ -609,7 +609,7 @@ export const projects: Project[] = [
     gallery: Array.from({ length: 3 }, (_, i) => `/products/primetetris/gallery-${String(i + 1).padStart(2, "0")}.webp`),
     accent: "from-fuchsia-400/20 to-violet-600/5",
     icon: "tetris",
-    featured: true,
+    featured: false,
   },
   {
     slug: "primevault",
