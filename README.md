@@ -2,6 +2,20 @@
 
 Professional English marketing site for **Maximus Prime Software**. Built for **Cloudflare Pages**.
 
+<p align="center">
+  <a href="https://maximusprimesoftware.pages.dev/projects/primevault/">
+    <img src="public/products/primevault/mockup_windows_panel.png" alt="Prime Vault for Windows" width="760">
+  </a>
+</p>
+
+## Flagship product — Prime Vault
+
+Prime Vault is a local-first encrypted personal finance vault for Windows. It combines double-entry bookkeeping, multi-currency accounts, debt and recurring-payment tracking, rich reports, encrypted local storage, and optional client-side encrypted synchronization.
+
+- [Product page](https://maximusprimesoftware.pages.dev/projects/primevault/)
+- [Source code](https://github.com/MaximusPrime/PrimeVault)
+- [Releases](https://github.com/MaximusPrime/PrimeVault/releases)
+
 ## Stack
 
 - [Astro](https://astro.build) 7
@@ -11,12 +25,13 @@ Professional English marketing site for **Maximus Prime Software**. Built for **
 
 ## Products (flagship order)
 
-1. PrimeMonitor  
-2. ClipBoardPrime  
-3. PrimeTranslate  
-4. PrimeLens  
-5. PrimeMix  
-6. PrimeTetris  
+1. Prime Vault
+2. PrimeMonitor  
+3. ClipBoardPrime  
+4. PrimeTranslate  
+5. PrimeLens  
+6. PrimeMix  
+7. PrimeTetris  
 
 Copy and links live in `src/data/projects.ts`.
 

@@ -1,0 +1,487 @@
+---
+/**
+ * PrimeVault product landing page
+ * Copy is fully localized via primevault-i18n (en / tr / zh).
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+import type { Lang } from "../i18n/config";
+import { getPrimeVaultCopy } from "../i18n/primevault-i18n";
+import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
+import { localePath, useTranslations } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const pv = getPrimeVaultCopy(lang);
+const project = getLocalizedProject("primevault", lang)!;
+const others = getLocalizedProjects(lang).filter((p) => p.slug !== "primevault").slice(0, 3);
+
+const ASSET = "/products/primevault";
+const downloadUrl = "https://github.com/MaximusPrime/PrimeVault/releases";
+const repositoryUrl = "https://github.com/MaximusPrime/PrimeVault";
+
+const highlightAccents = [
+  "text-gold-300 bg-gold-500/10 ring-gold-500/25",
+  "text-emerald-300 bg-emerald-500/10 ring-emerald-500/25",
+  "text-sky-300 bg-sky-500/10 ring-sky-500/25",
+  "text-violet-300 bg-violet-500/10 ring-violet-500/25",
+  "text-pink-300 bg-pink-500/10 ring-pink-500/25",
+  "text-amber-300 bg-amber-500/10 ring-amber-500/25",
+];
+
+const gallery = [
+  { src: `${ASSET}/gallery-01.png`, key: "g1" },
+  { src: `${ASSET}/gallery-02.png`, key: "g2" },
+  { src: `${ASSET}/gallery-03.png`, key: "g3" },
+  { src: `${ASSET}/gallery-04.png`, key: "g4" },
+  { src: `${ASSET}/gallery-05.png`, key: "g5" },
+];
+---
+
+<BaseLayout
+  title={project.name}
+  description={project.description}
+  image={`${ASSET}/mockup_windows_panel.png`}
+  lang={lang}
+>
+  <!-- Sticky Bar -->
+  <div class="sticky top-[3.65rem] z-40 border-b border-white/5 bg-navy-950/85 backdrop-blur-xl sm:top-[3.75rem]">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <a href={localePath("/projects", lang)} class="text-xs font-medium text-steel-500 transition hover:text-gold-300">
+        {t("products.back")}
+      </a>
+      <nav class="flex flex-wrap items-center gap-1 text-xs font-medium text-steel-400 sm:gap-2" aria-label="PrimeVault navigation">
+        <a href="#features" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Özellikler" : lang === "zh" ? "功能" : "Features"}</a>
+        <a href="#platforms" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Windows" : lang === "zh" ? "Windows" : "Windows"}</a>
+        <a href="#infra" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Altyapı" : lang === "zh" ? "架构" : "Infrastructure"}</a>
+        <a href="#sync" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Senkronizasyon" : lang === "zh" ? "同步" : "Synchronization"}</a>
+        <a href="#gallery" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Ekran Görüntüleri" : lang === "zh" ? "大图" : "Gallery"}</a>
+        <a href="#what-not" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Ne Değildir?" : lang === "zh" ? "非承诺" : "What is NOT"}</a>
+      </nav>
+      <a
+        href={repositoryUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 px-3 py-1.5 text-xs font-semibold text-navy-950 transition hover:brightness-110"
+      >
+        {lang === "tr" ? "İndir" : lang === "zh" ? "下载" : "Download"}
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Header -->
+  <section class="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24 text-center">
+    <div class="relative inline-block">
+      <div class="absolute -inset-6 rounded-full bg-gold-500/10 blur-2xl" aria-hidden="true"></div>
+      <img
+        src={`${ASSET}/logo.png`}
+        alt="PrimeVault Logo"
+        class="relative mx-auto h-24 w-auto object-contain"
+        width="113"
+        height="58"
+        loading="eager"
+      />
+    </div>
+
+    <h1 class="mt-6 font-display text-4xl font-semibold tracking-tight text-white sm:text-6xl uppercase">
+      <span class="gold-text">PRIME VAULT</span>
+    </h1>
+    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-steel-400 mt-2">
+      Personal Safe
+    </p>
+    
+    <h2 class="mt-8 font-display text-2xl font-medium text-white sm:text-3xl max-w-xl mx-auto">
+      {pv.heroKicker}
+    </h2>
+    <p class="mt-4 max-w-xl text-base leading-relaxed text-steel-400 mx-auto sm:text-lg">
+      {pv.heroSub}
+    </p>
+
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <a
+        href={downloadUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 px-6 py-3.5 text-sm font-semibold text-navy-950 shadow-[0_8px_30px_rgba(212,175,55,0.25)] transition hover:brightness-110"
+      >
+        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.75 3.75a.75.75 0 00-1.5 0v11.28l-3.22-3.22a.75.75 0 10-1.06 1.06l4.5 4.5a.75.75 0 001.06 0l4.5-4.5a.75.75 0 10-1.06-1.06l-3.22 3.22V3.75z" />
+          <path d="M3.75 16.5a.75.75 0 00-1.5 0v3A2.25 2.25 0 004.5 21.75h15a2.25 2.25 0 002.25-2.25v-3a.75.75 0 00-1.5 0v3a.75.75 0 01-.75.75H4.5a.75.75 0 01-.75-.75v-3z" />
+        </svg>
+        {pv.windowsBtn}
+      </a>
+      <a
+        href={downloadUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-gold-500/30"
+      >
+        <svg class="h-4 w-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17.525 10.025l.487-1.125a.3.3 0 00-.55-.238l-.488 1.125h-9.948L6.538 8.662a.3.3 0 00-.55.238l.487 1.125H1.5a.75.75 0 000 1.5h21a.75.75 0 000-1.5h-4.975zM19.5 13H4.5v5.25c0 .966.784 1.75 1.75 1.75h11.5a1.75 1.75 0 001.75-1.75V13z" />
+          <path d="M7.854 4.354a.5.5 0 00-.708-.708L5.75 4.938 4.354 3.546a.5.5 0 00-.708.708l1.75 1.75a.5.5 0 00.708 0l1.75-1.75zm8.292-.708a.5.5 0 00-.708.708l1.396 1.396-1.396 1.396a.5.5 0 00.708.708l1.75-1.75a.5.5 0 000-.708l-1.75-1.75z" />
+        </svg>
+        {lang === "tr" ? "Kaynak kodu" : lang === "zh" ? "源代码" : "Source code"}
+      </a>
+    </div>
+
+    <div class="mt-6 flex justify-center">
+      <a
+        href={`${ASSET}/PRIME.VAULT_Banking_Engine.pdf`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg border border-gold-500/20 bg-gold-500/5 px-4 py-2 text-xs font-semibold text-gold-400 hover:text-gold-300 hover:border-gold-500/40 hover:bg-gold-500/10 transition"
+      >
+        <svg class="h-4 w-4 text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        {pv.bankingEnginePdfLabel}
+      </a>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pv.heroKicker}</p>
+      <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.sectionTitle}</h2>
+      <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.sectionSub}</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+      {
+        pv.cards.map((card, i) => (
+          <article class="rounded-2xl border border-white/10 bg-navy-900/40 p-6 glass hover:border-gold-500/30 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <h3 class="font-display text-xl font-semibold text-white">{card.title}</h3>
+                <span class="rounded-full border border-gold-500/25 bg-gold-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-300">
+                  {card.badge}
+                </span>
+              </div>
+              <p class="text-sm leading-relaxed text-steel-400 mb-6">{card.desc}</p>
+            </div>
+            
+            <dl class="space-y-3.5 border-t border-white/5 pt-5">
+              {card.details.map((detail) => (
+                <div class="grid grid-cols-[140px_1fr] gap-3">
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-gold-500/90">{detail.label}</dt>
+                  <dd class="text-xs text-steel-300 leading-normal">{detail.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Windows application -->
+  <section id="platforms" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
+    <div class="mx-auto max-w-2xl text-center mb-16">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">WINDOWS · OPEN SOURCE</p>
+      <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.devicesTitle}</h2>
+      <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.devicesSub}</p>
+    </div>
+
+    <!-- Windows Section -->
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-gold-500/25 bg-gold-500/10 px-3 py-1 text-xs font-semibold text-gold-300">
+          {pv.windowsBtn} Edition
+        </div>
+        <h3 class="font-display text-3xl font-semibold text-white">{pv.winTitle}</h3>
+        <p class="text-base text-steel-400 leading-relaxed">{pv.winDesc}</p>
+        <ul class="space-y-3.5 pt-4">
+          {
+            pv.winFeatures.map((feat) => {
+              const [title, body] = feat.split(":");
+              return (
+                <li class="flex items-start gap-3 text-sm leading-normal">
+                  <span class="mt-1 shrink-0 font-semibold text-gold-400">✓</span>
+                  <span class="text-steel-300">
+                    <strong class="text-white">{title}:</strong>{body}
+                  </span>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+
+      <div class="relative overflow-hidden rounded-2xl border border-white/10 border-dashed bg-navy-900/30 min-h-[300px] flex items-center justify-center p-6 shadow-2xl glass">
+        <div class="text-center text-steel-500">
+          <svg class="mx-auto h-8 w-8 mb-2 opacity-50 text-gold-500/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="text-xs uppercase tracking-wider font-semibold text-steel-400">{lang === "tr" ? "Masaüstü Görseli Yakında" : lang === "zh" ? "桌面版截图稍后" : "Desktop View Coming Soon"}</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Infrastructure (Profesyonel Altyapı) -->
+  <section id="infra" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
+    <div class="mx-auto max-w-2xl text-center mb-12">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{lang === "tr" ? "MİMARİ" : lang === "zh" ? "系统架构" : "ARCHITECTURE"}</p>
+      <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.infraTitle}</h2>
+      <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.infraSub}</p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        pv.infraGrid.map((item) => (
+          <div class="rounded-2xl border border-white/5 bg-white/[0.01] p-5 glass flex flex-col justify-between hover:border-gold-500/15 transition">
+            <div>
+              <h3 class="font-display text-base font-semibold text-white flex items-center gap-2">
+                <span class="text-gold-400">▪</span> {item.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-steel-400">{item.desc}</p>
+            </div>
+            {
+              (item.example || item.why) && (
+                <div class="mt-5 rounded-xl border border-white/5 bg-navy-950/60 p-3">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-300 mb-1">
+                    {item.example ? (lang === "tr" ? "Örnek" : lang === "zh" ? "实例" : "Example") : (lang === "tr" ? "Neden?" : lang === "zh" ? "原因" : "Why?")}
+                  </p>
+                  <p class="text-[11px] text-steel-500 leading-normal">{item.example || item.why}</p>
+                </div>
+              )
+            }
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Cross-Device Sync -->
+  <section id="sync" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
+    <div class="rounded-3xl border border-gold-500/20 bg-gradient-to-br from-navy-900 to-navy-950 p-8 sm:p-12 glass">
+      <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-gold-500/25 bg-gold-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-300 mb-4">
+            {pv.syncBadge}
+          </span>
+          <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">{pv.syncTitle}</h2>
+          <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.syncSub}</p>
+          
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            {
+              pv.syncPoints.map((pt) => (
+                <div class="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                  <h4 class="text-sm font-semibold text-gold-300 mb-1.5">{pt.title}</h4>
+                  <p class="text-xs leading-relaxed text-steel-500">{pt.desc}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center p-6 border border-white/5 bg-navy-900/60 rounded-2xl glass-strong text-center">
+          <img
+            src={`${ASSET}/sync_diagram.png`}
+            alt="Sync Diagram"
+            class="max-w-full h-auto object-contain max-h-[300px]"
+            width="440"
+            height="706"
+            loading="lazy"
+          />
+          <div class="mt-6 flex items-center justify-center gap-2 text-xs font-semibold text-gold-400 bg-gold-500/5 border border-gold-500/10 rounded-xl px-4 py-2.5">
+            <svg class="h-4 w-4 shrink-0 text-gold-400 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>{pv.syncFooterNote}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Views (Uygulama Görünümü) -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center mb-12">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{lang === "tr" ? "ARAYÜZ" : lang === "zh" ? "界面展示" : "INTERFACE"}</p>
+      <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.viewTitle}</h2>
+      <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.viewSub}</p>
+    </div>
+
+    <div class="grid gap-8 sm:grid-cols-2">
+      <figure class="rounded-2xl border border-white/10 border-dashed bg-navy-900/30 p-8 glass min-h-[260px] flex flex-col items-center justify-center text-center">
+        <svg class="h-8 w-8 text-steel-500 opacity-50 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <figcaption class="text-xs font-semibold text-steel-400 uppercase tracking-wider">{lang === "tr" ? "Genel Bakış Paneli · Yakında" : lang === "zh" ? "总览面板 · 即将上线" : "Overview Dashboard · Coming soon"}</figcaption>
+      </figure>
+
+      <figure class="rounded-2xl border border-white/10 border-dashed bg-navy-900/30 p-8 glass min-h-[260px] flex flex-col items-center justify-center text-center">
+        <svg class="h-8 w-8 text-steel-500 opacity-50 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <figcaption class="text-xs font-semibold text-steel-400 uppercase tracking-wider">{lang === "tr" ? "İşlem Yönetimi · Yakında" : lang === "zh" ? "交易管理 · 即将上线" : "Transaction Management · Coming soon"}</figcaption>
+      </figure>
+
+      <figure class="rounded-2xl border border-white/10 border-dashed bg-navy-900/30 p-8 glass min-h-[260px] flex flex-col items-center justify-center text-center">
+        <svg class="h-8 w-8 text-steel-500 opacity-50 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <figcaption class="text-xs font-semibold text-steel-400 uppercase tracking-wider">{lang === "tr" ? "Borç ve Alacaklar · Yakında" : lang === "zh" ? "债务管理 · 即将上线" : "Debt & Receivables · Coming soon"}</figcaption>
+      </figure>
+
+      <figure class="rounded-2xl border border-white/10 border-dashed bg-navy-900/30 p-8 glass min-h-[260px] flex flex-col items-center justify-center text-center">
+        <svg class="h-8 w-8 text-steel-500 opacity-50 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 009 11V9a5 5 0 00-9.794-1.412c.135.027.273.041.414.041a9 9 0 018.59 12.43M17 11a7 7 0 014 6v3a1 1 0 01-1 1H11" />
+        </svg>
+        <figcaption class="text-xs font-semibold text-steel-400 uppercase tracking-wider">{lang === "tr" ? "Raporlar ve Analiz · Yakında" : lang === "zh" ? "报告与分析 · 即将上线" : "Reports & Analytics · Coming soon"}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Screenshots Gallery (Thumbnails) -->
+  <section id="gallery" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14" data-pv-gallery>
+    <div class="mx-auto max-w-2xl text-center mb-12">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{lang === "tr" ? "GALERİ" : lang === "zh" ? "画廊" : "GALLERY"}</p>
+      <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.galleryTitle}</h2>
+      <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.gallerySub}</p>
+    </div>
+
+    <div class="flex justify-center">
+      <div class="rounded-2xl border border-white/10 border-dashed bg-navy-900/20 px-12 py-10 text-center max-w-md glass">
+        <svg class="mx-auto h-8 w-8 text-steel-500 opacity-50 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <p class="text-sm font-medium text-steel-300">{lang === "tr" ? "Uygulama ekran görüntüleri yakında eklenecektir." : lang === "zh" ? "应用截图画廊稍后添加。" : "Application screenshots will be added soon."}</p>
+        <p class="mt-1 text-xs text-steel-500">{lang === "tr" ? "Yeni tasarımlar bittiğinde burası güncellenecektir." : lang === "zh" ? "新版设计完成后这里将被更新。" : "This section will be updated once new designs are ready."}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it is NOT (Ne Değildir) -->
+  <section id="what-not" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
+    <div class="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
+      <div>
+        <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">{pv.notTitle}</h2>
+        <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.notSub}</p>
+        
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            pv.notPoints.map((pt) => (
+              <div class="flex gap-3 rounded-xl border border-white/5 bg-white/[0.01] p-4">
+                <span class="text-red-500 font-bold shrink-0 mt-0.5" aria-hidden="true">✕</span>
+                <div>
+                  <h4 class="text-sm font-semibold text-white mb-1">{pt.title}</h4>
+                  <p class="text-xs leading-relaxed text-steel-500">{pt.desc}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-gold-500/15 bg-gradient-to-b from-gold-500/5 to-transparent p-6 flex flex-col justify-between relative overflow-hidden glass">
+        <div class="absolute -right-16 -top-16 opacity-5 pointer-events-none">
+          <svg class="h-48 w-48 text-gold-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.75a9.75 9.75 0 01-6.75-2.75L3.5 17.25a2.25 2.25 0 010-3.18L10.5 7.1a2.25 2.25 0 013.18 0l6.97 6.97a2.25 2.25 0 010 3.18l-1.75 1.75a9.75 9.75 0 01-6.9 2.75z" />
+          </svg>
+        </div>
+        <div>
+          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gold-500/10 ring-1 ring-gold-500/25 text-gold-400">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-white">{pv.philTitle}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.philDesc}</p>
+        </div>
+        <div class="mt-6 border-t border-gold-500/10 pt-4 flex items-center justify-between">
+          <span class="text-xs font-semibold text-gold-400/90 tracking-wider uppercase">{pv.philFooter}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Dedicated Product Footer -->
+  <section class="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
+    <div class="rounded-3xl border border-white/10 bg-navy-900/60 p-8 sm:p-12 text-center glass flex flex-col items-center">
+      <img
+        src={`${ASSET}/logo.png`}
+        alt="Logo"
+        class="h-14 w-auto object-contain mb-4"
+        width="65"
+        height="33"
+        loading="lazy"
+      />
+      <h3 class="font-display text-lg font-semibold text-white tracking-widest uppercase mb-1">{pv.footerTitle}</h3>
+      <p class="text-xs text-steel-500 mb-6">{pv.footerVersion} · {pv.footerPower}</p>
+
+      <div class="mb-8 flex items-center justify-center gap-2 text-xs font-semibold text-emerald-400 bg-emerald-500/5 border border-emerald-500/10 rounded-xl px-4 py-2.5">
+        <svg class="h-4 w-4 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span>{pv.footerSecurityBadge}</span>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 text-sm font-semibold mb-6">
+        <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:text-gold-300 underline underline-offset-4">GitHub</a>
+        <span class="text-steel-600">·</span>
+        <a href={localePath("/projects/primevault/privacy", lang)} class="text-gold-400 hover:text-gold-300 underline underline-offset-4">{pv.footerLinks.privacy}</a>
+        <span class="text-steel-600">·</span>
+        <a href={localePath("/projects/primevault/terms", lang)} class="text-gold-400 hover:text-gold-300 underline underline-offset-4">{pv.footerLinks.terms}</a>
+      </div>
+
+      <p class="text-xs text-steel-600 leading-relaxed max-w-md">
+        {pv.footerSubtext}
+      </p>
+    </div>
+  </section>
+
+  <!-- Lightbox Dialog -->
+  <dialog
+    id="pv-lightbox"
+    class="fixed inset-0 z-50 m-0 h-full max-h-none w-full max-w-none bg-navy-950/95 p-4 backdrop:bg-transparent open:flex open:items-center open:justify-center"
+  >
+    <div class="relative max-h-[90vh] max-w-5xl rounded-2xl border border-white/10 bg-navy-900 p-3 shadow-2xl">
+      <button
+        type="button"
+        id="pv-lightbox-close"
+        class="absolute -right-2 -top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-navy-950 text-white hover:text-gold-300 font-bold"
+        aria-label="Close"
+      >
+        ×
+      </button>
+      <img id="pv-lightbox-img" src="" alt="" class="max-h-[80vh] max-w-full object-contain" />
+      <p id="pv-lightbox-caption" class="mt-2 text-center text-sm text-steel-400"></p>
+    </div>
+  </dialog>
+
+  <!-- Lightbox Script -->
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", () => {
+      const root = document.querySelector("[data-pv-gallery]");
+      if (!root) return;
+      const items = root.querySelectorAll("[data-pv-item]");
+
+      const lb = document.getElementById("pv-lightbox");
+      const lbImg = document.getElementById("pv-lightbox-img");
+      const lbCap = document.getElementById("pv-lightbox-caption");
+      const lbClose = document.getElementById("pv-lightbox-close");
+      
+      items.forEach((item) => {
+        item.addEventListener("click", () => {
+          if (!lb || !lbImg || !lbCap) return;
+          lbImg.src = item.getAttribute("data-full") || "";
+          lbImg.alt = item.getAttribute("data-caption") || "PrimeVault";
+          lbCap.textContent = item.getAttribute("data-caption") || "";
+          if (typeof lb.showModal === "function") lb.showModal();
+        });
+      });
+      lbClose?.addEventListener("click", () => lb?.close());
+      lb?.addEventListener("click", (e) => {
+        if (e.target === lb) lb.close();
+      });
+    });
+  </script>
+</BaseLayout>

@@ -611,6 +611,104 @@ export const projects: Project[] = [
     icon: "tetris",
     featured: true,
   },
+  {
+    slug: "primevault",
+    name: "PrimeVault",
+    tagline: "Your Personal Safe for Double-Entry Bookkeeping and Privacy.",
+    description:
+      "A local-first encrypted personal finance vault for Windows with double-entry accounting, multi-currency support, debt tracking, recurring transactions, and rich reports.",
+    longDescription:
+      "PrimeVault is a local-first personal finance ledger built around double-entry bookkeeping and client-side encryption. It tracks income, expenses, bank accounts, cash, credit cards, investments, debts, installments, and recurring transactions across multiple currencies. Optional Supabase synchronization stores encrypted entity payloads protected by row-level access controls, while the local encrypted database remains the primary workspace.",
+    features: [
+      "Double-entry bookkeeping automatically mapping every transaction",
+      "Multi-account management: cash, bank, credit cards, investments, and debts",
+      "Multi-currency support for TL, USD, and EUR with daily exchange rates",
+      "Debt and credit tracking with interest, partial payments, and FX conversion",
+      "Advanced visual reports: monthly summaries, category analysis, and trend charts",
+      "Recurring transaction scheduling with smart alerts and offline execution",
+      "PDF and Excel reporting for portable personal records",
+      "Optional encrypted multi-device synchronization through Supabase",
+      "Zero-knowledge security: client-side AES-256 encryption & offline-first data",
+      "Clean UI: elegant gold and navy dark mode optimized for readability",
+      "Export reports to professional PDF and Excel formats",
+      "Digital receipt archive backing up raw receipt images with transactions"
+    ],
+    capabilities: [
+      {
+        title: "Double-Entry Accounting",
+        description:
+          "Enforces accounting standards where every transaction affects both an account and a category (e.g., spending 100 TL decreases Cash and increases Food category)."
+      },
+      {
+        title: "Zero-Knowledge Encryption",
+        description:
+          "Encrypts all financial data client-side using AES-256 before synchronization. Server only acts as a carrier without knowledge of keys or data."
+      },
+      {
+        title: "Local-First Data Model",
+        description:
+          "Keeps the encrypted local database as the primary workspace while making cloud synchronization an optional user-controlled capability."
+      },
+      {
+        title: "Immutable History Logs",
+        description:
+          "Stores records without destructive edits; mistakes are corrected via reversal/adjustment entries, preserving audit trails and financial truth."
+      }
+    ],
+    highlights: [
+      "Version 2.5.0 Platinum",
+      "Zero Telemetry & Cloud Silos",
+      "End-to-End Encryption",
+      "Double-Entry Architecture"
+    ],
+    stack: ["Electron", "React", "TypeScript", "Supabase", "SQLite / SQLCipher", "AES-256-GCM", "Zod"],
+    techTable: [
+      { label: "Client Engine", value: "React, TypeScript & Electron Desktop" },
+      { label: "Local Database", value: "SQLite with SQLCipher encryption" },
+      { label: "Cloud Synchronization", value: "Supabase PostgreSQL with Row Level Security (RLS)" },
+      { label: "Cryptography", value: "AES-256-GCM client-side, PBKDF2 key derivation" },
+      { label: "Validation", value: "Zod-validated IPC boundaries" },
+      { label: "License", value: "GPL-3.0-or-later" }
+    ],
+    requirements: [
+      "Windows 10 / 11 (64-bit)",
+      "Active internet connection only for real-time cloud sync",
+      "Standard user account (no admin elevation required)"
+    ],
+    languages: ["Turkish", "English"],
+    distribution: [
+      "Windows Portable Edition & Setup Installer",
+      "Source code and release artifacts through GitHub",
+      "Encrypted Sync via Supabase EU Infrastructure"
+    ],
+    controls: [
+      { label: "Main Navigation", value: "Sidebar click / Tab switcher" },
+      { label: "Quick Entry", value: "Double tap / Keyboard shortcut" },
+      { label: "Sync Trigger", value: "Automatic on app launch / pull to refresh" }
+    ],
+    category: "Finance",
+    status: "available",
+    version: "2.5.0",
+    license: "GPL-3.0-or-later",
+    platform: "Windows 10 / 11 (x64)",
+    publisher: "Maximus Prime Software",
+    github: "https://github.com/MaximusPrime/PrimeVault",
+    githubPublic: true,
+    downloadUrl: "https://github.com/MaximusPrime/PrimeVault/releases",
+    downloadLabel: "Releases",
+    cover: "/products/primevault/mockup_windows_panel.png",
+    logo: "/products/primevault/logo.png",
+    gallery: [
+      "/products/primevault/gallery-01.png",
+      "/products/primevault/gallery-02.png",
+      "/products/primevault/gallery-03.png",
+      "/products/primevault/gallery-04.png",
+      "/products/primevault/gallery-05.png"
+    ],
+    accent: "from-gold-500/20 to-gold-600/5",
+    icon: "vault",
+    featured: true,
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {

@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectIcon from "../components/ProjectIcon.astro";
 import ProductGallery from "../components/ProductGallery.astro";
 import PrimeMonitorPage from "./PrimeMonitorPage.astro";
+import PrimeVaultPage from "./PrimeVaultPage.astro";
 import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
@@ -22,6 +23,7 @@ if (!project) {
 
 /** Dedicated marketing layout for flagship product (studio chrome). */
 const usePrimeMonitorLanding = slug === "primemonitor";
+const usePrimeVaultLanding = slug === "primevault";
 
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== project.slug).slice(0, 3);
 
@@ -41,6 +43,8 @@ const metaRows = [
 {
   usePrimeMonitorLanding ? (
     <PrimeMonitorPage lang={lang} />
+  ) : usePrimeVaultLanding ? (
+    <PrimeVaultPage lang={lang} />
   ) : (
 <BaseLayout
   title={project.name}
