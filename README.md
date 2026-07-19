@@ -2,12 +2,6 @@
 
 Professional English marketing site for **Maximus Prime Software**. Built for **Cloudflare Pages**.
 
-<p align="center">
-  <a href="https://maximusprimesoftware.pages.dev/projects/primevault/">
-    <img src="public/products/primevault/mockup_windows_panel.png" alt="Prime Vault for Windows" width="760">
-  </a>
-</p>
-
 ## Flagship product — Prime Vault
 
 Prime Vault is a local-first encrypted personal finance vault for Windows. It combines double-entry bookkeeping, multi-currency accounts, debt and recurring-payment tracking, rich reports, encrypted local storage, and optional client-side encrypted synchronization.
