@@ -143,7 +143,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         {
           title: "系统级加密外壳",
           description:
-            "使用 AES-256-GCM 算法保护本地剪贴板数据，并使用 Windows DPAPI 通过 Electron safeStorage 加密包装密钥。",
+            "使用 AES-256-GCM 算法保护本地剪贴板 data，并使用 Windows DPAPI 通过 Electron safeStorage 加密包装密钥。",
         },
         {
           title: "智能笔记工作区",
@@ -199,14 +199,134 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "React ve Rust (Tauri) tabanlı hafif çeviri yardımcısı. Global kısayollar, gerçek zamanlı pano izleme, yerel Windows Media OCR ve gelişmiş OpenAI / Gemini API desteği.",
       longDescription:
         "PrimeTranslate, hibrit Rust/Tauri mimarisi ve şık React arayüzü ile güçlendirilmiş, yüksek performanslı ve hafif bir masaüstü çeviri ve ekran araç setidir. Çeviri, ekran üzerinden OCR (metin okuma) ve QR kod tarama özelliklerini masaüstünüzde yer kaplamayan tek bir çalışma alanında birleştirir. Sistem tepsisinde arka planda çalışarak özelleştirilebilir kısayollarla anında çağrılabilir. Ücretsiz ve kayıt gerektirmeyen çeviri servislerinin yanı sıra, bağlama duyarlı profesyonel çeviriler için OpenAI ve Google Gemini API anahtarlarınızı da doğrudan destekler.",
+      features: [
+        "Özelleştirilebilir global kısayollarla anında çağrılan çeviri paneli",
+        "Gerçek zamanlı pano izleme: kopyalanan metinleri otomatik olarak çeviriye yönlendirir",
+        "Yüksek hassasiyetli ekran OCR: herhangi bir ekran bölgesindeki metni saniyeler içinde çıkarır",
+        "Yerel Windows Media OCR ve WebAssembly tabanlı yerel yedek motorları destekler",
+        "Yerleşik akıllı QR kod tarayıcı: ekrandaki QR kodlarını tarar, çözer ve kopyalar",
+        "Yapay zeka tabanlı çeviriler: özelleştirilebilir model adları ve promptlar ile OpenAI ve Gemini entegrasyonu",
+        "Kayıt gerektirmeyen ücretsiz motorlar: Google, Bing, Yandex ve DeepL Free desteği",
+        "Yerel veritabanında saklanan kalıcı çeviri günlükleri ve anlık geçmiş araması",
+        "Hafif masaüstü mimarisi: Rust ve Tauri sayesinde son derece düşük RAM kullanımı ve anında açılış",
+        "Odak kaybında otomatik gizleme: panel dışına tıklandığında ekranı otomatik kapatma seçeneği",
+      ],
+      capabilities: [
+        {
+          title: "Tauri ve Rust Çalışma Zamanı",
+          description:
+            "İşletim sistemi düzeyinde kısayollar ve hızlı ekran görüntüsü yakalama için Rust arka ucunu kullanırken, arayüzü hafif bir React webview'e bırakır.",
+        },
+        {
+          title: "Hibrit OCR Motoru",
+          description:
+            "Çok dilli metin çıkarmayı sorunsuz yönetmek için Windows Media OCR API'leri ile WebAssembly tabanlı görüntü işlemeyi birleştirir.",
+        },
+        {
+          title: "Yapay Zeka API Yönetimi",
+          description:
+            "Bağlama duyarlı çeviriler için OpenAI uyumlu ve Gemini uç noktalarını, özel sıcaklık (temperature) ayarlarını ve promptları destekler.",
+        },
+        {
+          title: "Sistem Tepsisi Odaklı Akış",
+          description:
+            "Sistem tepsisinde sessizce çalışır ve sadece çağrıldığında ortaya çıkan odak kaybında kapanma akışıyla güç kullanıcılarının verimliliğini artırır.",
+        },
+      ],
+      highlights: [
+        "Sürüm 3.1.0 Kararlı",
+        "React + Rust (Tauri) Çekirdeği",
+        "Çift OCR (Yerel ve WASM)",
+        "OpenAI ve Gemini Entegrasyonları",
+      ],
+      techTable: [
+        { label: "Ana Çalışma Zamanı", value: "Tauri (Rust / HTML5 Webview)" },
+        { label: "Arayüz Kütüphanesi", value: "React with NextUI & Tailwind CSS" },
+        { label: "Durum Yönetimi", value: "Jotai atom tabanlı durum modeli" },
+        { label: "OCR Teknolojisi", value: "Windows.Media.Ocr API & WebAssembly fallback" },
+        { label: "Kalıcılık", value: "Tauri Store plugin for localized settings and history logs" },
+        { label: "Çeviri Motorları", value: "Google, Bing, Yandex, DeepL, OpenAI (GPT-4), Gemini" },
+      ],
+      requirements: [
+        "Windows 10 / 11 (64-bit)",
+        "Standart kullanıcı yetkileri (Yönetici izni gerektirmez)",
+        "Çevrimdışı OCR doğruluğu için Windows dil paketleri önerilir",
+      ],
+      distribution: [
+        "Kurulum gerektirmeyen bağımsız yürütülebilir dosya (.exe)",
+        "Sistem tepsisi yerleşik iş akışı",
+      ],
+      controls: [
+        { label: "Paneli Göster / Gizle", value: "Özelleştirilebilir Global Kısayol" },
+        { label: "Ekran OCR / Çeviri", value: "Arayüz butonu veya kısayol" },
+        { label: "QR Kod Tara", value: "Arayüz butonu" },
+        { label: "Odak Kapatma", value: "Panel dışına tıklama (Ayarlanabilir)" },
+      ],
     },
     zh: {
       category: "效率",
       tagline: "高性能桌面翻译、高精度屏幕 OCR 与智能 QR 码解码工具。",
       description:
-        "基于 React 和 Rust (Tauri) 的轻量级桌面翻译助手。集成了全局快捷键、实时剪贴板监控、本地 Windows Media OCR 以及先进 of OpenAI / Gemini API 访问支持。",
+        "基于 React 和 Rust (Tauri) 的轻量级桌面翻译助手。集成了全局快捷键、实时剪贴板监控、本地 Windows Media OCR 以及先进的 OpenAI / Gemini API 访问支持。",
       longDescription:
         "PrimeTranslate 是一款结合了 Rust/Tauri 高性能后端与 React 精致前端的轻量级桌面翻译与屏幕工具包。它将翻译、屏幕 OCR 文本提取与 QR 码扫描无缝融合在免打扰的统一工作区中。应用常驻系统托盘，支持通过自定义全局快捷键瞬间呼出。它不仅支持快速免注册的免费翻译服务（如 Google、Bing、DeepL），还支持配置您自己的 OpenAI 和 Google Gemini API 凭据，以实现高度可定制的、结合上下文的智能翻译。",
+      features: [
+        "通过自定义全局快捷键瞬间开启翻译面板",
+        "实时剪贴板监控：自动将复制的内容导入翻译管道",
+        "高精度屏幕 OCR：几秒钟内提取任意屏幕区域的文本",
+        "支持原生 Windows Media OCR 和本地 WebAssembly 备用引擎",
+        "内置智能 QR 码扫描器：扫描、解码并复制屏幕上的二维码",
+        "AI 驱动翻译：支持配置 OpenAI 和 Google Gemini，具有自定义模型名和 Prompt",
+        "开箱即用免注册引擎：支持 Google、Bing、Yandex 和 DeepL Free",
+        "本地数据库存储的持久翻译日志和即时历史查询",
+        "轻量级桌面占用：Rust 和 Tauri 运行时确保极低内存占用与瞬间加载",
+        "失去焦点自动隐藏：点击面板外区域时自动关闭面板",
+      ],
+      capabilities: [
+        {
+          title: "Tauri 和 Rust 运行时",
+          description:
+            "利用原生 Rust 后端处理底层 OS 钩子、全局快捷键绑定和快速图像捕获，将 UI 留给轻量级 React webview。",
+        },
+        {
+          title: "混合 OCR 引擎",
+          description:
+            "结合 Windows Media OCR API 的性能与基于 WebAssembly 的图像处理，无缝处理多语言文本提取。",
+        },
+        {
+          title: "AI API 编排",
+          description:
+            "支持 OpenAI 兼容和 Gemini 端点，允许自定义温度设置、自定义 prompt 和模型选择以实现上下文翻译。",
+        },
+        {
+          title: "托盘优先 UX 工作流",
+          description:
+            "常驻系统托盘，并支持“失去焦点关闭”工作流，在需要前保持免打扰，非常适合高效工作。",
+        },
+      ],
+      highlights: [
+        "版本 3.1.0 稳定版",
+        "React + Rust (Tauri) 核心",
+        "双 OCR（原生与 WASM）",
+        "OpenAI 和 Gemini 集成",
+      ],
+      techTable: [
+        { label: "核心运行时", value: "Tauri (Rust / HTML5 Webview)" },
+        { label: "前端库", value: "React 结合 NextUI & Tailwind CSS" },
+        { label: "状态管理", value: "Jotai 原子状态模型" },
+        { label: "OCR 技术", value: "Windows.Media.Ocr API 与 WebAssembly 备用" },
+        { label: "数据持久化", value: "Tauri Store 插件用于本地设置和历史日志" },
+        { label: "翻译引擎", value: "Google, Bing, Yandex, DeepL, OpenAI (GPT-4), Gemini" },
+      ],
+      requirements: [
+        "Windows 10 / 11 (64位)",
+        "标准用户权限（不需要管理员权限）",
+        "建议安装系统语言包以提高离线 OCR 准确度",
+      ],
+      distribution: [
+        "独立可执行文件（无需安装即可立即运行）",
+        "系统托盘常驻工作流",
+      ],
     },
   },
   primelens: {
@@ -217,6 +337,70 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "DPI uyumlu ekran çevirisi ve kaplama aracı. Yerel OCR çalıştırır, metni yerinde çevirir ve ücretsiz web servisleri veya tamamen çevrimdışı yapay zeka modelleriyle orijinal arayüzün üzerine yerleştirir.",
       longDescription:
         "PrimeLens, gizlilik ve kullanım hızını ön planda tutan profesyonel bir Windows ekran çevirisi aracıdır. Ekran görüntülerini uzak bulut sunucularına yüklemek yerine, seçilen monitör veya aktif pencereyi yakalar, metni Windows OCR ile yerel olarak işler ve çeviri sonuçlarını doğrudan orijinal ekran düzeninin üzerine çizer. Sistem tepsisi ve global kısayollarla desteklenen uygulama, ücretsiz web servislerinin (Google GTX / MyMemory) yanı sıra Bergamot yapay zeka motoru ile tamamen çevrimdışı (İngilizce ↔ Türkçe) çeviri desteği de sunar.",
+      features: [
+        "Metni doğrudan ekranınızda çevirir ve sonuçları orijinal düzenin üzerine yerleştirir",
+        "Otomatik çoklu alfabe algılama özelliğiyle yüksek hızlı yerel OCR gerçekleştirir",
+        "Yerleşik Bergamot yapay zeka çeviri motoruyla çalışan tamamen çevrimdışı çeviri modu",
+        "Kurulum sırasında SHA-256 bütünlük doğrulaması yapılan İngilizce ↔ Türkçe çevrimdışı çeviri paketleri",
+        "Google GTX ve MyMemory API köprülerini kullanan ücretsiz web çevirisi (API anahtarı gerektirmez)",
+        "Ekran yakalama esnekliği: tam monitörü yakalama veya hedef aktif pencereyi seçme",
+        "DPI uyumlu, çoklu monitör desteği: yüksek çözünürlüklü ekranlarda kaplama mükemmel şekilde konumlanır",
+        "Önce gizlilik: web modunda yalnızca ayıklanan metni gönderir, asla ekran görüntüsü veya telemetri yüklemez",
+        "Sistem tepsisi deneyimi: tek tıklamayla menüler, çift tıklamayla yakalama tetikleyicileri ve arka planda çalışma",
+        "Aktif ekranın üst-ortasında yer alan, ölçeklendirme ve yazı tipi ayarlarını barındıran görsel araç çtoolbarı",
+      ],
+      capabilities: [
+        {
+          title: "Yerinde Kaplama Çizimi",
+          description:
+            "Ekran koordinat sistemi üzerinde çeviri metin bloklarını doğrudan çizer; yazı boyutu, hizalama ve sınırları ekran DPI değerine göre ayarlar.",
+        },
+        {
+          title: "Yerel Yapay Zeka Süreç Sunucusu",
+          description:
+            "Bergamot çevirmen motorunu arka planda yerel bir işlem olarak çalıştırarak yapay zeka çevirisini tamamen çevrimdışı gerçekleştirir.",
+        },
+        {
+          title: "Gizlilik Odaklı Yönlendirme",
+          description:
+            "Ekran görüntüsü yüklemelerini tamamen dışlar. Çıkarılan metin ya cihaz üzerinde çevrilir (çevrimdışı mod) ya da HTTPS üzerinden gönderilir (web modu).",
+        },
+        {
+          title: "Çoklu Alfabe OCR Desteği",
+          description:
+            "Karmaşık arayüz düzenlerinde farklı yazı sistemlerine sahip metin bloklarını tanımlamak ve birleştirmek için yerleşik Windows OCR API'lerini kullanır.",
+        },
+      ],
+      highlights: [
+        "Sürüm 1.3.0 Kararlı",
+        "WPF / .NET 10.0 Çekirdeği",
+        "Yerel Bergamot Yapay Zeka Motoru",
+        "DPI Uyumlu Yerinde Kaplama",
+      ],
+      techTable: [
+        { label: "Uygulama Çekirdeği", value: ".NET 10.0 (C# / WPF)" },
+        { label: "OCR Teknolojisi", value: "Yerel Windows OCR (WinRT API'leri)" },
+        { label: "Çevrimdışı Çeviri", value: "Bergamot Yerel Yapay Zeka Çeviri Motoru (Local Process)" },
+        { label: "Çevrimiçi Çeviri", value: "Google GTX (Web çeviri API'si) / MyMemory API" },
+        { label: "Pencere Yönetimi", value: "DPI uyumlu kaplama pencereleri, ham ekran yakalama kancası" },
+        { label: "Lisans", value: "GPL-3.0" },
+      ],
+      requirements: [
+        "Windows 10 (Derleme 19041+) / 11",
+        "Algılamak istediğiniz diller için Windows OCR dil paketleri",
+        "Yerel yapay zeka modelleri için %LOCALAPPDATA% altında disk alanı",
+      ],
+      distribution: [
+        "Bağımsız çalıştırılabilir dosya (PrimeLens.exe'yi doğrudan çalıştırın)",
+        "Taşınabilir yayın (kendi kendini açan yerel kütüphane paketlerini içerir)",
+      ],
+      controls: [
+        { label: "Alan / Ekran Yakala", value: "Ctrl + Alt + T (Özelleştirilebilir)" },
+        { label: "Aktif Pencereyi Yakala", value: "Ctrl + Alt + W (Özelleştirilebilir)" },
+        { label: "Kaplamayı Kapat", value: "Escape" },
+        { label: "Tepsi Sol Tıklama", value: "Tepsi menüsünü aç / kapat" },
+        { label: "Tepsi Çift Tıklama", value: "Ekran yakalamayı başlat" },
+      ],
     },
     zh: {
       category: "实用工具",
@@ -225,6 +409,70 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "DPI 敏感的屏幕翻译覆盖工具。在本地执行 OCR，将翻译结果直接原位覆盖在原始屏幕布局上，支持免费 Web 服务或完全离线的神经网络模型。",
       longDescription:
         "PrimeLens 是一款将隐私与效率放在首位的专业 Windows 屏幕翻译工具。无需将屏幕截图上传到远程云端，它能够捕获指定监视器或活动窗口，通过本地 Windows OCR 提取文本，并使用 DPI 自适应层将翻译结果直接原位绘制覆盖在屏幕原始版式上。它不仅支持免 API 密钥的 Web 翻译（Google GTX / MyMemory），还支持通过 Bergamot 神经网络翻译引擎进行完全离线的本地翻译（目前支持英土互译），全部由系统托盘与全局快捷键静默驱动。",
+      features: [
+        "直接在屏幕上翻译文本，并将结果原位覆盖在原始布局之上",
+        "执行高速度本地 OCR，并具备自动多脚本字符识别功能",
+        "基于嵌入式 Bergamot 神经网络翻译引擎的完全离线翻译模式",
+        "英土互译离线包，安装时通过 SHA-256 算法进行完整性校验",
+        "使用 Google GTX 和 MyMemory API 的免费 Web 翻译（无需 API 密钥）",
+        "灵活的屏幕捕获：捕获完整监视器或聚焦于当前前台窗口",
+        "DPI 自适应、多显示器支持：覆盖层完美契合高分辨率显示器布局",
+        "隐私首选：Web 模式下仅发送提取出的文本，从不上传截图或遥测数据",
+        "系统托盘体验：单键托盘菜单、双击捕获触发器以及后台运行",
+        "视觉工具栏停靠于活动屏幕顶部中央，提供缩放和字体样式控制",
+      ],
+      capabilities: [
+        {
+          title: "原位覆盖渲染",
+          description:
+            "直接在原始屏幕坐标系上绘制翻译文本块，根据显示器 DPI 自动调整比例、对齐方式和边界。",
+        },
+        {
+          title: "本地神经网络进程托管",
+          description:
+            "在本地作为专用后端进程运行 Bergamot 翻译器引擎，完全离线执行神经网络翻译。",
+        },
+        {
+          title: "以隐私为中心的路由",
+          description:
+            "排除截图上传。提取的文本要么在设备上本地翻译（离线模式），要么通过 HTTPS 发送（免费模式）。",
+        },
+        {
+          title: "多脚本 OCR",
+          description:
+            "利用原生 Windows OCR 语言包来识别和合并复杂 UI 布局中的多脚本文本块。",
+        },
+      ],
+      highlights: [
+        "版本 1.3.0 稳定版",
+        "WPF / .NET 10.0 核心",
+        "本地 Bergamot 神经网络引擎",
+        "DPI 自适应原位覆盖",
+      ],
+      techTable: [
+        { label: "应用核心", value: ".NET 10.0 (C# / WPF)" },
+        { label: "OCR 技术", value: "原生 Windows OCR (WinRT API)" },
+        { label: "离线翻译", value: "Bergamot 神经网络机器翻译引擎（本地托管）" },
+        { label: "在线翻译", value: "Google GTX 接口 / MyMemory API" },
+        { label: "窗口管理", value: "DPI 自适应覆盖窗口，原生屏幕截图钩子" },
+        { label: "开源协议", value: "GPL-3.0" },
+      ],
+      requirements: [
+        "Windows 10 (Build 19041+) / 11",
+        "安装对应的 Windows OCR 语言包",
+        "磁盘空间用于存放 %LOCALAPPDATA% 下的离线神经网络模型",
+      ],
+      distribution: [
+        "自包含可执行文件（直接运行 PrimeLens.exe）",
+        "便携式发布（包含自解压的原生库文件）",
+      ],
+      controls: [
+        { label: "区域/屏幕捕获", value: "Ctrl + Alt + T（可自定义）" },
+        { label: "活动窗口捕获", value: "Ctrl + Alt + W（可自定义）" },
+        { label: "关闭覆盖层", value: "Escape" },
+        { label: "托盘单键", value: "打开 / 关闭托盘菜单" },
+        { label: "托盘双击", value: "开始屏幕捕获" },
+      ],
     },
   },
   primemix: {
@@ -234,7 +482,70 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       description:
         "Yerel çalışan, dikkat dağıtmayan ses stüdyosu. Doğal sesleri, beyaz gürültüyü ve müzikleri karıştırın, kendi ses dosyalarınızı ekleyin ve Pomodoro & uyku zamanlayıcılarıyla odaklanın.",
       longDescription:
-        "PrimeMix, odaklanma, rahatlama ve uyku süreçlerinizi desteklemek için tasarlanmış premium bir Windows ambient ses karıştırıcı uygulamasıdır. Çevrimiçi ses akış servislerinin aksine tamamen yerel (on-device) çalışır; veri takibi yapmaz ve internet gerektirmez. Kendi ses dosyalarınızı (MP3, WAV, OGG, FLAC, M4A) uygulamaya aktararak kişisel kütüphanenizi oluşturabilir, aynı anda üç farklı sesi bağımsız ses düzeyleriyle karıştırebilirsiniz. Focus Pomodoro (25/5 odaklanma), uyku zamanlayıcısı, mini oynatıcı modu ve sistem tepsisi entegrasyonu ile kusursuz bir ses deneyimi sunar.",
+        "PrimeMix, odaklanma, rahatlama ve uyku süreçlerinizi desteklemek için tasarlanmış premium bir Windows ambient ses karıştırıcı uygulamasıdır. Çevrimiçi ses akış servislerinin aksine tamamen yerel (on-device) çalışır; veri takibi yapmaz ve internet gerektirmez. Kendi ses dosyalarınızı (MP3, WAV, OGG, FLAC, M4A) uygulamaya aktararak kişisel kütüphanenizi oluşturabilir, aynı anda üç farklı sesi bağımsız ses düzeyleriyle karıştırabilirsiniz. Focus Pomodoro (25/5 odaklanma), uyku zamanlayıcısı, mini oynatıcı modu ve sistem tepsisi entegrasyonu ile kusursuz bir ses deneyimi sunar.",
+      features: [
+        "Kendi Sesini Getir: uygulamaya doğrudan kendi MP3, WAV, OGG, FLAC veya M4A dosyalarınızı aktarın",
+        "Gerçek zamanlı miksajla aynı anda en fazla üç ambient sesi çalın",
+        "Yumuşak geçiş otomasyonu: bağımsız parça ses seviyesi kontrolleri ve fade-in/fade-out",
+        "Esnek oynatma listesi iş akışları: ses listelerinde kategoriye göre filtreleyin veya canlı arama yapın",
+        "Özel miks yönetimi: favori ambient kombinasyonlarınızı kaydedin, yükleyin ve kataloglayın",
+        "JSON kütüphane taşınabilirliği: kaydedilen miksleri standart konfigürasyonlar olarak dışa/içe aktarın",
+        "Entegre verimlilik zamanlayıcıları: özelleştirilebilir 25/5 Pomodoro ve 15 dakikadan 2 saate kadar uyku zamanlayıcıları",
+        "Kompakt masaüstü alanı: her zaman en üstte duran mini oynatıcı moduna geçiş",
+        "Meta veri kişiselleştirme: parça başlıklarını, kategori atamalarını ve kapak resimlerini düzenleyin",
+        "Tepsi odaklı masaüstü kancaları: sistem tepsisine küçülme, başlangıçta çalışma ve global medya tuşları entegrasyonu",
+        "Güvenlik odaklı sandboks: katı bağlam izolasyonu, renderer sürecinde devre dışı bırakılmış Node ve yerel medya yolları",
+      ],
+      capabilities: [
+        {
+          title: "Web Audio Ses Motoru",
+          description:
+            "Düşük gecikmeli miksaj, ses kod çözme ve gerçek zamanlı kazanç/geçiş eğrileri için Electron içinde Web Audio API'sini kullanır.",
+        },
+        {
+          title: "Sıfır Telemetri Gizliliği",
+          description:
+            "Tamamen yerel çalışır. Kayıt, bulut bağlantısı veya harici ses akışı gerektirmez — dosyalarınız tamamen cihazınızda kalır.",
+        },
+        {
+          title: "Kesintisiz Disk Senkronizasyonu",
+          description:
+            "Ses dizininizdeki değişiklikleri gerçek zamanlı olarak senkronize ederek yerel klasörleri dinamik arayüz kartlarıyla eşleştirir.",
+        },
+        {
+          title: "Electron Güvenlik Modeli",
+          description:
+            "İzole edilmiş renderers, CSP başlıkları, yalnızca IPC köprüleri ve yerel dosya sorguları için doğrulanmış yol sınırlarını uygular.",
+        },
+      ],
+      highlights: [
+        "Sürüm 1.0.0 Kararlı",
+        "MIT Lisansı",
+        "Çevrimdışı Ambient Karıştırıcı",
+        "Yerel Ses Motoru",
+      ],
+      techTable: [
+        { label: "Çalışma Zamanı", value: "Electron Masaüstü Kabuğu" },
+        { label: "Ses Çekirdeği", value: "HTML5 Web Audio API (kazanç düğümleri, konumlandırma, ses bağlamı)" },
+        { label: "Ses Çözme", value: "Yerleşik tarayıcı kod çözücüleri (MP3, WAV, Ogg, FLAC, M4A)" },
+        { label: "Durum ve IPC", value: "İzin verilmiş IPC kanallarıyla ContextIsolated preload köprüsü" },
+        { label: "Lisans", value: "MIT Lisansı" },
+      ],
+      requirements: [
+        "Windows 10 / 11 (64-bit)",
+        "Ses çıkış cihazı (kulaklık veya hoparlör)",
+        "Kişisel ses kütüphanesi dosyaları için boş disk alanı",
+      ],
+      distribution: [
+        "Taşınabilir Windows Klasörü (ZIP arşivi, çıkarın ve çalıştırın)",
+        "Tek dosyalı taşınabilir yürütülebilir dosya (.exe)",
+      ],
+      controls: [
+        { label: "Mini Oynatıcı", value: "Özel arayüz butonu" },
+        { label: "Tepsi Tıklama", value: "Tepsi menüsünü aç / kapat" },
+        { label: "Tepsi Çift Tıklama", value: "Ses oynatmayı başlat / durdur" },
+        { label: "Medya Tuşları", value: "Windows multimedya tuşları entegrasyonu" },
+      ],
     },
     zh: {
       category: "音频",
@@ -243,6 +554,63 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "本地运行、免打扰的个人环境音工作室。混合自然、白噪音与音乐，支持自动提取元数据导入自定义曲目，并通过集成的 Pomodoro 和睡眠定时器优化工作效率。",
       longDescription:
         "PrimeMix 是一款旨在提高专注力、放松身心和改善睡眠的 premium Windows 桌面环境音混音器。与在线流媒体服务不同，它完全在本地运行，零数据采集且完全保护隐私。它允许您导入并分类您自己的音频文件（支持 MP3, WAV, OGG, FLAC, M4A），混合多达三路环境声音并进行独立音量与渐入渐出控制。集成了迷你播放器模式、自定义封面图设计、25/5 番茄工作法专注钟 and 系统托盘深度联动，为您构建纯净的工作环境。",
+      features: [
+        "自带音频导入：直接从界面添加个人录音、授权音乐或环境音",
+        "支持同时播放和混合最多三路环境声音",
+        "平滑淡入淡出自动化：独立的轨道音量控制和淡入淡出效果",
+        "灵活的播放列表工作流：按类别筛选或在声音列表中运行实时文本搜索",
+        "自定义混音管理：保存、加载和编目自定义环境音效组合",
+        "JSON 库便携性：将保存的混音导出和导入为标准化的配置文件",
+        "集成效率计时器：可自定义的 25/5 番茄钟和 15 分钟至 2 小时睡眠定时器预设",
+        "紧凑的桌面空间：切换到持久、置顶的迷你播放器模式",
+        "元数据个性化：编辑音轨标题、类别分配和封面艺术图",
+        "托盘制造者桌面钩子：最小化到系统托盘、开机启动并与全局媒体键集成",
+        "安全沙盒架构：严格的上下文隔离、渲染器中禁用 Node 整合以及局部媒体路径验证",
+      ],
+      capabilities: [
+        {
+          title: "Web Audio 音频引擎",
+          description:
+            "在 Electron 中利用浏览器原生的 Web Audio API 进行低延迟混音、音频解码和实时增益/淡入淡出曲线控制。",
+        },
+        {
+          title: "零遥测隐私",
+          description:
+            "完全本地运行。不需要登录、云端连接或外部资源流式传输——您的文件完全保留在您自己的设备上。",
+        },
+        {
+          title: "无阻塞磁盘同步",
+          description:
+            "实时同步声音目录的变化，动态将本地文件夹文件与 UI 编目卡片匹配。",
+        },
+        {
+          title: "Electron 安全模型",
+          description:
+            "实施隔离渲染器、严格的 CSP 标头、仅限 IPC 边界以及验证的本地文件查询路径限制。",
+        },
+      ],
+      highlights: [
+        "版本 1.0.0 稳定版",
+        "MIT 开源许可",
+        "离线环境音混音",
+        "本地音频引擎",
+      ],
+      techTable: [
+        { label: "核心运行时", value: "Electron 桌面外壳" },
+        { label: "音频核心", value: "HTML5 Web Audio API（增益节点、声像、音频上下文）" },
+        { label: "音频解码", value: "原生浏览器解码器（MP3、WAV、Ogg、FLAC、M4A）" },
+        { label: "状态与 IPC", value: "具有允许 IPC 通道的 ContextIsolated 预加载桥接" },
+        { label: "开源许可", value: "MIT License" },
+      ],
+      requirements: [
+        "Windows 10 / 11 (64位)",
+        "音频输出设备（耳机或扬声器）",
+        "用于存放个人音频文件所需的本地磁盘空间",
+      ],
+      distribution: [
+        "Windows 便携文件夹（ZIP 归档，解压即用）",
+        "单文件便携式可执行文件 (.exe)",
+      ],
     },
   },
   primetetris: {
@@ -253,6 +621,66 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Klasik Tetris'in yüksek performanslı ve modern yorumu. Prosedürel Web Audio API ses sentezleyici, dinamik siber-neon arayüz ve tak-çalıştır gamepad desteği.",
       longDescription:
         "PrimeTetris, klasik arcade bulmaca deneyimini modern teknolojilerle yeniden yorumlayan retro-fütüristik bir Tetris oyunudur. Masaüstü performansı için Electron çekirdeğiyle veya doğrudan tarayıcı üzerinden oynanabilen statik web uygulaması olarak derlenir. Siber-retro neon cam arayüzü, procedürel Web Audio API ses sentezleyici (ses dosyası gerektirmeden kodla üretilen efektler), tak-çalıştır gamepad otomatik algılama sistemi (Xbox, PlayStation ve genel kontrolcüler) ve anlık skor tablosu barındırır.",
+      features: [
+        "Dinamik parlayan kenarlıklar ve neon-arcade tipografisi ile neon cam arayüzü",
+        "Xbox ve PlayStation kontrolcüleri için çalışma zamanı otomatik algılamalı tak-çalıştır gamepad desteği",
+        "Retro drop, line-clear ve level-up efektlerini sentezleyen düşük gecikmeli Web Audio API ses üreteci",
+        "Oyuncunun açıkça başlatma eylemini bekleyen, cilalanmış karşılama ve geçiş ekranları",
+        "Gerçek zamanlı izleme ve tek tıklamayla sıfırlama seçeneğine sahip dinamik yüksek skor paneli",
+        "Geniş ekran ile kompakt pencere boyutları arasında anında ayarlanan duyarlı düzen",
+        "Doğrudan duraklatma ekranı üzerinden erişilebilen entegre stüdyo iletişim detayları",
+        "Klavye (WASD ve Yön Tuşları) ile analog gamepad arayüzleri arasında sorunsuz giriş ölçeklendirmesi",
+        "Güçlü durum kontrolü: anlık yeniden başlatma ile temiz duraklatma, devam etme ve oyun bitti ekranları",
+        "Çevrimiçi kontrol kılavuzlarıyla anında güncellenen çift dilli arayüz (İngilizce ve Türkçe)",
+      ],
+      capabilities: [
+        {
+          title: "Web Audio Ses Sentezleme",
+          description:
+            "Büyük ses dosyalarına ihtiyaç duymadan, osilatörler ve kazanç düğümleri kullanarak ses efektlerini çalışma zamanında prosedürel olarak üretir.",
+        },
+        {
+          title: "Gamepad API Eşleşmesi",
+          description:
+            "Gamepad girişlerini dinamik olarak tarar; D-Pad, Sol Analog, face butonları (A/X), Start ve Select düğmelerini otomatik bağlar.",
+        },
+        {
+          title: "Üçlü Dağıtım Hedefi",
+          description:
+            "Derleme boru hattı tek bir taşınabilir EXE (yerel veri klasörü), Windows Kurulum Sihirbazı veya localStorage kullanan statik bir SPA çıktısı verir.",
+        },
+      ],
+      highlights: [
+        "Sürüm 1.0.0 Kararlı",
+        "MIT Lisansı",
+        "Üçlü Dağıtım Modu",
+        "Prosedürel Ses Sentezleme",
+      ],
+      techTable: [
+        { label: "Oyun Motoru Çekirdeği", value: "HTML5 Canvas 2D / ES6 Oyun Döngüsü" },
+        { label: "Masaüstü Kabuğu", value: "Electron Masaüstü Uygulama sarmalayıcısı" },
+        { label: "Ses Motoru", value: "Web Audio API prosedürel ses sentezleme" },
+        { label: "Giriş Eşleme", value: "W3C Gamepad API (Xbox / DualShock / Genel)" },
+        { label: "Skor Depolama", value: "localStorage (Web) & JSON Dosyası (Taşınabilir/Kurulum)" },
+        { label: "Lisans", value: "MIT Lisansı" },
+      ],
+      requirements: [
+        "Masaüstü sürümleri için Windows 10 / 11",
+        "Web sürümü için modern bir web tarayıcısı",
+        "İsteğe bağlı kablolu veya Bluetooth gamepad denetleyicisi",
+      ],
+      distribution: [
+        "Taşınabilir Windows Çalıştırılabilir Dosyası (skorları yerel ./data/ klasöründe saklar)",
+        "Masaüstü kısayollarıyla Windows Kurulum Sihirbazı (Setup.exe)",
+        "Statik Web Uygulaması (pure client-side, tarayıcıdan yüklenir)",
+      ],
+      controls: [
+        { label: "Bloğu Taşı", value: "Yön Tuşları / WASD · D-Pad / Sol stick" },
+        { label: "Bloğu Döndür", value: "Yukarı / W · A / X butonları" },
+        { label: "Hızlı Düşüş", value: "Aşağı / S · D-Pad aşağı / Analog aşağı" },
+        { label: "Duraklat / Devam Et", value: "Space / P / Esc · Start butonu" },
+        { label: "Yeniden Başlat", value: "F · Select butonu" },
+      ],
     },
     zh: {
       category: "游戏",
@@ -261,6 +689,59 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "经典俄罗斯方块的高性能现代重塑。具备由 Web Audio API 驱动的程序化声音合成效果、动态赛博霓虹玻璃拟态 UI 以及即插即用手柄自动识别支持。",
       longDescription:
         "PrimeTetris 是一款融合了复古街机风格与现代前端技术的俄罗斯方块游戏。为流畅的帧率和极低的输入延迟而设计，采用 Electron 桌面外壳与浏览器 Canvas 2D 渲染引擎。游戏配备了霓虹偏好的玻璃拟态艺术界面、高保真 Web Audio API 声音合成（无音频文件，纯代码实时计算生成音效）、即插即用手柄识别（Xbox、PlayStation 及通用 USB/蓝牙手柄）和实时高分持久化存储，支持英土双语一键切换。",
+      features: [
+        "带有动态发光边框和复古街机排版的现代霓虹玻璃拟态艺术界面",
+        "即插即用手柄支持，运行自动检测 Xbox 和 PlayStation 控制器",
+        "低延迟 Web Audio API 声音生成器，实时合成复古下落、消行与升级音效",
+        "精致的欢迎和过渡覆盖层，等待玩家显式的开始操作",
+        "动态高分计分板，支持实时跟踪与一键本地重置选项",
+        "自适应布局，可在宽屏和紧凑窗口大小之间瞬间调节",
+        "集成“关于”细节和本地化控制，可直接从暂停覆盖层呼出",
+        "键盘（WASD & 方向键）与模拟手柄摇杆之间的无缝输入映射",
+        "稳健的状态控制：清晰的暂停、继续和游戏结束覆盖层，支持即时重新开始",
+        "支持双语界面（英文和土耳其文），带有实时控制指南更新",
+      ],
+      capabilities: [
+        {
+          title: "Web Audio 声音合成",
+          description:
+            "在浏览器/Electron 运行时中使用振荡器和增益节点以程序化方式合成音效——无需庞大的静态音频文件。",
+        },
+        {
+          title: "Gamepad API 映射",
+          description:
+            "动态轮询和映射标准手柄输入，自动绑定方向键、左模拟摇杆、操作键 (A/X)、Start 和 Select 按钮。",
+        },
+        {
+          title: "三重分发目标",
+          description:
+            "构建管道可输出单文件便携式 EXE（本地数据文件夹）、Windows 安装向导程序或使用 localStorage 的静态网页版。",
+        },
+      ],
+      highlights: [
+        "版本 1.0.0 稳定版",
+        "MIT 开源许可",
+        "三重分发模式",
+        "程序化音频合成",
+      ],
+      techTable: [
+        { label: "游戏引擎核心", value: "HTML5 Canvas 2D / ES6 游戏循环" },
+        { label: "桌面外壳", value: "Electron 桌面应用包装器" },
+        { label: "音频引擎", value: "Web Audio API 程序化声音合成" },
+        { label: "输入映射", value: "W3C Gamepad API (Xbox / DualShock / 通用)" },
+        { label: "分数存储", value: "localStorage（网页版）或 JSON 文件（便携版/安装版）" },
+        { label: "开源许可", value: "MIT License" },
+      ],
+      requirements: [
+        "Windows 10 / 11 操作系统（用于桌面版）",
+        "现代网页浏览器（Chrome, Edge, Firefox, Safari 等，用于网页版）",
+        "可选的有线或蓝牙手柄控制器",
+      ],
+      distribution: [
+        "便携式 Windows 可执行程序（本地 ./data/ 目录中存储高分）",
+        "带桌面快捷方式的 Windows 安装程序 (Setup.exe)",
+        "静态 Web 应用程序（纯客户端，从浏览器加载）",
+      ],
     },
   },
 };
