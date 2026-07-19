@@ -7,10 +7,10 @@
   "homepage": "https://maximusprimesoftware.pages.dev/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MaximusPrimeSoftware/maximusprimesoftware.git"
+    "url": "git+https://github.com/MaximusPrime/maximusprimesoftware.git"
   },
   "bugs": {
-    "url": "https://github.com/MaximusPrimeSoftware/maximusprimesoftware/issues"
+    "url": "https://github.com/MaximusPrime/maximusprimesoftware/issues"
   },
   "engines": {
     "node": ">=22.12.0"

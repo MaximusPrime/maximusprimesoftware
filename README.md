@@ -58,7 +58,7 @@ Output: `dist/`
 
 ### First deploy
 
-1. Repo: [`MaximusPrimeSoftware/maximusprimesoftware`](https://github.com/MaximusPrimeSoftware/maximusprimesoftware)
+1. Repo: [`MaximusPrime/maximusprimesoftware`](https://github.com/MaximusPrime/maximusprimesoftware)
 2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Connect to Git**
 3. Select the repo; apply the table above
 4. Live site: `https://maximusprimesoftware.pages.dev/`

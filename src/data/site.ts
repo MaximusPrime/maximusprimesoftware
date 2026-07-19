@@ -6,8 +6,8 @@ export const site = {
     "Maximus Prime Software is an independent studio that designs and builds Windows applications — productivity tools, system utilities, and creative software focused on performance and usability.",
   url: "https://maximusprimesoftware.pages.dev",
   /** Studio organization on GitHub */
-  github: "https://github.com/MaximusPrimeSoftware",
-  githubHandle: "MaximusPrimeSoftware",
+  github: "https://github.com/MaximusPrime",
+  githubHandle: "MaximusPrime",
   /** Official studio contact */
   email: "maximusprimesoftware@gmail.com",
   /** Founder public profile (no personal email on the public site) */

@@ -74,7 +74,7 @@ export const ui = {
     "products.status": "Status",
     "products.download": "Download",
     "products.github": "View on GitHub",
-    "products.website": "Official website",
+    "products.website": "Website",
     "products.demo": "Live demo",
     "products.studioGithub": "GitHub",
     "products.capabilities": "Capabilities",
@@ -132,7 +132,7 @@ export const ui = {
     "contact.githubBody": "Public repositories, releases, and studio projects.",
     "contact.open": "Open GitHub →",
     "contact.note":
-      "Official contact: maximusprimesoftware@gmail.com. Repositories are published under @MaximusPrimeSoftware.",
+      "Official contact: maximusprimesoftware@gmail.com. Repositories are published under @MaximusPrime.",
     "contact.metaDesc":
       "Contact Maximus Prime Software at maximusprimesoftware@gmail.com for product and collaboration inquiries.",
 
@@ -217,7 +217,7 @@ export const ui = {
     "products.status": "Durum",
     "products.download": "İndir",
     "products.github": "GitHub’da gör",
-    "products.website": "Resmi site",
+    "products.website": "Web sitesi",
     "products.demo": "Canlı demo",
     "products.studioGithub": "GitHub",
     "products.capabilities": "Yetenekler",
@@ -275,7 +275,7 @@ export const ui = {
     "contact.githubBody": "Herkese açık depolar, sürümler ve stüdyo projeleri.",
     "contact.open": "GitHub’ı aç →",
     "contact.note":
-      "Resmi iletişim: maximusprimesoftware@gmail.com. Depolar @MaximusPrimeSoftware altında yayınlanır.",
+      "Resmi iletişim: maximusprimesoftware@gmail.com. Depolar @MaximusPrime altında yayınlanır.",
     "contact.metaDesc":
       "Maximus Prime Software iletişim — maximusprimesoftware@gmail.com — ürün ve iş birliği.",
 
@@ -413,7 +413,7 @@ export const ui = {
     "contact.githubBody": "公开仓库、发布版本与工作室项目。",
     "contact.open": "打开 GitHub →",
     "contact.note":
-      "官方联系：maximusprimesoftware@gmail.com。仓库发布于 @MaximusPrimeSoftware。",
+      "官方联系：maximusprimesoftware@gmail.com。仓库发布于 @MaximusPrime。",
     "contact.metaDesc":
       "联系 Maximus Prime Software — maximusprimesoftware@gmail.com — 产品与合作咨询。",
 
