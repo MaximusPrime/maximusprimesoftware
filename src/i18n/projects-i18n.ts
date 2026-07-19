@@ -13,108 +13,109 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
   primemonitor: {
     tr: {
       category: "Sistem",
-      tagline: "Windows için yüksek performanslı donanım izleme.",
+      tagline: "Windows için yüksek performanslı donanım izleme ve profesyonel FPS analitiği.",
       description:
-        "Profesyonel FPS analitiği, oyun kaplamaları, uzak web panosu, hız testi ve görsel tema editörü ile cam efektli masaüstü izleme — hassasiyet ve verimlilik için tasarlandı.",
+        "Cam efektli masaüstü panelleri, sıfır enjeksiyonlu oyun içi FPS HUD'ları, güvenli uzak web arayüzü, yerleşik internet hız testi ve tema editörü ile zenginleştirilmiş donanım izleme aracı.",
       longDescription:
-        "PrimeMonitor, Windows 10/11 için yüksek performanslı bir donanım izleme aracıdır. LibreHardwareMonitorLib ile Ring-0 sensör erişimi, oyun süreçlerine enjekte etmeden RTSS Shared Memory V2 FPS analitiği, talep odaklı çok tüketicili mimari ve uzak panolar için güçlendirilmiş gömülü HTTP/WebSocket sunucusu sunar. Masaüstü widget’ları, görev çubuğu katmanı, oyun HUD’ları, Lively Wallpaper entegrasyonu ve 18 premium tema, bağımsız .NET 8 derlemesinde bir arada gelir.",
+        "PrimeMonitor, Windows 10/11 için geliştirilmiş, yüksek performanslı ve güç tüketimi duyarlı bir donanım izleme aracıdır. LibreHardwareMonitorLib ile Ring-0 düzeyinde kernel sensör erişimi, oyun süreçlerine müdahale etmeyen RTSS Shared Memory V2 FPS analitiği, talep odaklı çoklu tüketici mimarisi ve gömülü, güvenliği artırılmış HTTP/WebSocket sunucusu sunar. Bellek stutters'larını engelleyen ArrayPool ve GPU'ların D3 uyku moduna geçmesini sağlayan dinamik sürücü yönetimi gibi gelişmiş bellek ve güç optimizasyonlarına sahiptir.",
     },
     zh: {
       category: "系统",
-      tagline: "面向 Windows 的高性能硬件监控。",
+      tagline: "面向 Windows 的高性能硬件监控与专业 FPS 分析。",
       description:
-        "玻璃拟态桌面监控，专业 FPS 分析、游戏覆盖层、远程 Web 面板、测速与可视化主题编辑器——为精度与效率而设计。",
+        "玻璃拟态桌面监控，配备零注入游戏 FPS HUD、安全远程 Web 面板、内置测速工具与可视化主题编辑器。",
       longDescription:
-        "PrimeMonitor 是面向 Windows 10/11 的高性能硬件监控工具。它结合 LibreHardwareMonitorLib 的 Ring-0 传感器访问、无需注入游戏进程的 RTSS Shared Memory V2 FPS 分析、按需驱动的多消费者架构，以及用于远程面板的加固嵌入式 HTTP/WebSocket 服务器。桌面小组件、任务栏叠加、游戏 HUD、Lively Wallpaper 集成与 18 套高级主题，以自包含 .NET 8 构建交付。",
+        "PrimeMonitor 是一款专为 Windows 10/11 设计的高性能、功耗感知型硬件监控工具。通过 LibreHardwareMonitorLib 实现 Ring-0 级内核传感器访问，集成不注入游戏进程的 RTSS Shared Memory V2 FPS 分析，采用按需驱动的多消费者架构以及加固的嵌入式 HTTP/WebSocket 服务器。具备创新的内存优化（ArrayPool）以消除垃圾回收卡顿，以及动态驱动管理以允许 GPU 进入低功耗 D3 睡眠状态。",
     },
   },
   clipboardprime: {
     tr: {
       category: "Verimlilik",
-      tagline: "Pano geçmişi ve notlar — tek çalışma alanında.",
+      tagline: "Windows için yüksek performanslı, güvenli ve klavye odaklı pano yöneticisi.",
       description:
-        "Tam geçmiş, akıllı filtreler, sabit favoriler, entegre not paneli, yerel SQLite depolama ve EN / TR / ZH yerelleştirme sunan profesyonel bir Windows pano yöneticisi.",
+        "Yerel depolamalı, korumalı pano yöneticisi ve not çalışma alanı. Kalıcı pano geçmişini, akıllı kategorizasyonu, şifreli veri güvenliğini ve yerel Windows yapıştırma otomasyonunu bir araya getirir.",
       longDescription:
-        "ClipBoardPrime, Maximus Prime Software tarafından yayınlanan profesyonel bir Windows pano yöneticisi ve not çalışma alanıdır. Kopyaladıklarınızı yakalar; metin, görsel, URL, e-posta ve kod türlerine göre düzenler; kategoriler, favoriler, sabitleme, arama, içe/dışa aktarma ve taşınabilir veri düzeni ile tam bir not paneli sunar. Electron, better-sqlite3 ve koffi ile sistem tepsisinde çalışır.",
+        "ClipBoardPrime, Windows iş akışları için özel olarak tasarlanmış, profesyonel düzeyde bir pano yöneticisi ve not çalışma alanıdır. Kopyalanan metinleri, zengin HTML içeriklerini, URL'leri, e-posta adreslerini, kod bloklarını ve görselleri yerel bir veritabanında güvenle saklar. Klavye kısayolları, Space tuşuyla hızlı önizleme ve yerel Win32 SendInput API entegrasyonu sayesinde arayüzler arası geçiş yapmadan verilerinizi doğrudan hedef uygulamaya yapıştırabilirsiniz. Tüm veriler donanım destekli işletim sistemi kimlik doğrulaması (safeStorage) ile AES-256-GCM algoritması kullanılarak yerel olarak şifrelenir ve korunur.",
     },
     zh: {
       category: "效率",
-      tagline: "剪贴板历史与笔记——同一精致工作区。",
+      tagline: "面向 Windows 的高性能、安全且键盘驱动的剪贴板管理器。",
       description:
-        "专业 Windows 剪贴板管理器：完整历史、智能筛选、固定收藏、集成笔记面板、本地 SQLite 存储，以及 EN / TR / ZH 本地化。",
+        "本地优先、沙盒安全的剪贴板管理器与个人笔记空间。集成了历史持久化、智能分类、加密数据安全保护以及原生 Windows 粘贴自动化。",
       longDescription:
-        "ClipBoardPrime 是 Maximus Prime Software 出品的专业 Windows 剪贴板与笔记工作区。自动捕获复制内容，按文本、图片、URL、邮箱与代码分类，并提供分类、收藏、固定、搜索、导入/导出与便携数据布局。基于 Electron、better-sqlite3 与 koffi，驻留系统托盘，界面支持多语言。",
+        "ClipBoardPrime 是一款专为 Windows 工作流设计的专业级剪贴板管理器和笔记工作区。它在本地安全数据库中默默监控并记录文本、富 HTML、URL、邮箱地址、代码片段和图像。借助悬停聚焦卡片、丰富的键盘快捷键、空格键快速预览以及原生 Win32 SendInput 粘贴自动化，您无需切换窗口即可立即捕获和粘贴内容。所有数据均经过沙盒隔离与上下文保护，并使用硬件支持的操作系统凭据（safeStorage DPAPI）在本地进行 AES-256-GCM 加密。",
     },
   },
   primetranslate: {
     tr: {
       category: "Verimlilik",
-      tagline: "OCR, pano izleme ve tepsi hızıyla masaüstü çeviri.",
+      tagline: "Yüksek performanslı masaüstü çeviri, hassas ekran OCR ve QR kod çözme.",
       description:
-        "Odaklı bir Windows çeviri yardımcısı — girdi çevirisi, pano izleme, OCR tanı/çevir, eklentiler ve akışı bozmayan global kısayollar.",
+        "React ve Rust (Tauri) tabanlı hafif çeviri yardımcısı. Global kısayollar, gerçek zamanlı pano izleme, yerel Windows Media OCR ve gelişmiş OpenAI / Gemini API desteği.",
       longDescription:
-        "PrimeTranslate, Maximus Prime Software’in masaüstü çeviri aracıdır (v3.1.0, GPLv3). Sistem tepsisi, global kısayollar ve pano farkındalığı ile girdi çevirisi, pano izleme, Windows Media OCR ile tanı/çevir, yerel geçmiş ve eklenti yüzeyi sunar. İki dilli günlük iş için: metni yakala, çevir, kopyala, devam et.",
+        "PrimeTranslate, hibrit Rust/Tauri mimarisi ve şık React arayüzü ile güçlendirilmiş, yüksek performanslı ve hafif bir masaüstü çeviri ve ekran araç setidir. Çeviri, ekran üzerinden OCR (metin okuma) ve QR kod tarama özelliklerini masaüstünüzde yer kaplamayan tek bir çalışma alanında birleştirir. Sistem tepsisinde arka planda çalışarak özelleştirilebilir kısayollarla anında çağrılabilir. Ücretsiz ve kayıt gerektirmeyen çeviri servislerinin yanı sıra, bağlama duyarlı profesyonel çeviriler için OpenAI ve Google Gemini API anahtarlarınızı da doğrudan destekler.",
     },
     zh: {
       category: "效率",
-      tagline: "带 OCR、剪贴板监控与托盘效率的桌面翻译。",
+      tagline: "高性能桌面翻译、高精度屏幕 OCR 与智能 QR 码解码工具。",
       description:
-        "专注的 Windows 翻译伴侣——输入翻译、剪贴板监控、OCR 识别/翻译、插件与不打断节奏的全局快捷键。",
+        "基于 React 和 Rust (Tauri) 的轻量级桌面翻译助手。集成了全局快捷键、实时剪贴板监控、本地 Windows Media OCR 以及先进的 OpenAI / Gemini API 访问支持。",
       longDescription:
-        "PrimeTranslate 是 Maximus Prime Software 的桌面翻译工具（v3.1.0，GPLv3）。具备系统托盘、全局快捷键与剪贴板感知，支持输入翻译、剪贴板监控、Windows Media OCR 识别与翻译、本地历史与插件扩展。适合双语日常工作：捕获文本、翻译、复制、继续。",
+        "PrimeTranslate 是一款结合了 Rust/Tauri 高性能后端与 React 精致前端的轻量级桌面翻译与屏幕工具包。它将翻译、屏幕 OCR 文本提取与 QR 码扫描无缝融合在免打扰的统一工作区中。应用常驻系统托盘，支持通过自定义全局快捷键瞬间呼出。它不仅支持快速免注册的免费翻译服务（如 Google、Bing、DeepL），还支持配置您自己的 OpenAI 和 Google Gemini API 凭据，以实现高度可定制的、结合上下文的智能翻译。",
     },
   },
   primelens: {
     tr: {
-      category: "Yardımcı araçlar",
-      tagline: "Yakalama, inceleme ve netlik için hassas ekran araç seti.",
+      category: "Yardımcı Araçlar",
+      tagline: "Ekran üzerinde yerinde çeviri sunan gizlilik odaklı Windows ekran çevirmeni.",
       description:
-        "Büyüteç, inceleme ve temiz yakalama iş akışları sunan sade bir Windows yardımcısı.",
+        "DPI uyumlu ekran çevirisi ve kaplama aracı. Yerel OCR çalıştırır, metni yerinde çevirir ve ücretsiz web servisleri veya tamamen çevrimdışı yapay zeka modelleriyle orijinal arayüzün üzerine yerleştirir.",
       longDescription:
-        "PrimeLens (v1.3.0), ekrandaki netliğe odaklanan Maximus Prime Software masaüstü aracıdır: büyüt, incele ve ekranı premium, dikkat dağıtmayan bir arayüzle yakala. Piksel inceleyen tasarımcılar, arayüz hata ayıklayan geliştiriciler ve destek ekipleri için.",
+        "PrimeLens, gizlilik ve kullanım hızını ön planda tutan profesyonel bir Windows ekran çevirisi aracıdır. Ekran görüntülerini uzak bulut sunucularına yüklemek yerine, seçilen monitör veya aktif pencereyi yakalar, metni Windows OCR ile yerel olarak işler ve çeviri sonuçlarını doğrudan orijinal ekran düzeninin üzerine çizer. Sistem tepsisi ve global kısayollarla desteklenen uygulama, ücretsiz web servislerinin (Google GTX / MyMemory) yanı sıra Bergamot yapay zeka motoru ile tamamen çevrimdışı (İngilizce ↔ Türkçe) çeviri desteği de sunar.",
     },
     zh: {
       category: "实用工具",
-      tagline: "面向捕获、检视与清晰度的精密屏幕工具包。",
-      description: "精致的 Windows 工具：放大、检视与干净的截取流程，无臃肿。",
+      tagline: "支持屏幕原位覆盖和离线模型的隐私首选 Windows 屏幕翻译器。",
+      description:
+        "DPI 敏感的屏幕翻译覆盖工具。在本地执行 OCR，将翻译结果直接原位覆盖在原始屏幕布局上，支持免费 Web 服务或完全离线的神经网络模型。",
       longDescription:
-        "PrimeLens（v1.3.0）是 Maximus Prime Software 的桌面视觉清晰度工具：以高级、无干扰界面放大、检视并捕获屏幕。适合像素审阅的设计师、调试 UI 的开发者与需要快速光学工具的支持团队。",
+        "PrimeLens 是一款将隐私与效率放在首位的专业 Windows 屏幕翻译工具。无需将屏幕截图上传到远程云端，它能够捕获指定监视器或活动窗口，通过本地 Windows OCR 提取文本，并使用 DPI 自适应层将翻译结果直接原位绘制覆盖在屏幕原始版式上。它不仅支持免 API 密钥的 Web 翻译（Google GTX / MyMemory），还支持通过 Bergamot 神经网络翻译引擎进行完全离线的本地翻译（目前支持英土互译），全部由系统托盘与全局快捷键静默驱动。",
     },
   },
   primemix: {
     tr: {
       category: "Ses",
-      tagline: "Tepsi, uyku zamanlayıcısı ve Pomodoro’lu premium ambient karıştırıcı.",
+      tagline: "Gelişmiş ambient ses karıştırıcı, özel ses kitaplığı ve odak zamanlayıcıları.",
       description:
-        "Ambient katmanları karıştırın, mix kaydedin, kapak özelleştirin, uyku zamanlayıcısı veya odak Pomodoro çalıştırın — Windows için sakin bir ses stüdyosu.",
+        "Yerel çalışan, dikkat dağıtmayan ses stüdyosu. Doğal sesleri, beyaz gürültüyü ve müzikleri karıştırın, kendi ses dosyalarınızı ekleyin ve Pomodoro & uyku zamanlayıcılarıyla odaklanın.",
       longDescription:
-        "PrimeMix, Windows için premium ambient ses karıştırıcısıdır (v1.0.0, MIT). Doğa, şehir, hayvanlar, müzik ve daha fazlasını karıştırın; en fazla üç sesi aynı anda çalın; özel mix’leri kaydedin; kapak sanatı ekleyin; uyku zamanlayıcısı veya Focus Pomodoro kullanın. Electron tabanlı, sistem tepsisi, başlangıçta çalıştırma ve EN/TR yerelleştirme ile gelir.",
+        "PrimeMix, odaklanma, rahatlama ve uyku süreçlerinizi desteklemek için tasarlanmış premium bir Windows ambient ses karıştırıcı uygulamasıdır. Çevrimiçi ses akış servislerinin aksine tamamen yerel (on-device) çalışır; veri takibi yapmaz ve internet gerektirmez. Kendi ses dosyalarınızı (MP3, WAV, OGG, FLAC, M4A) uygulamaya aktararak kişisel kütüphanenizi oluşturabilir, aynı anda üç farklı sesi bağımsız ses düzeyleriyle karıştırebilirsiniz. Focus Pomodoro (25/5 odaklanma), uyku zamanlayıcısı, mini oynatıcı modu ve sistem tepsisi entegrasyonu ile kusursuz bir ses deneyimi sunar.",
     },
     zh: {
       category: "音频",
-      tagline: "带托盘、睡眠定时与番茄钟的高级环境音混音器。",
+      tagline: "高级环境音混音器、自定义音频导入器与专注时间管理器。",
       description:
-        "叠加环境音、保存混音、自定义封面，使用睡眠定时或专注番茄钟——Windows 上的安静音频工作室。",
+        "本地运行、免打扰的个人环境音工作室。混合自然、白噪音与音乐，支持自动提取元数据导入自定义曲目，并通过集成的 Pomodoro 和睡眠定时器优化工作效率。",
       longDescription:
-        "PrimeMix 是面向 Windows 的高级环境音混音器（v1.0.0，MIT）。混合自然、城市、动物、音乐等类别；最多同时播放三路声音；保存/加载混音；自定义封面；睡眠定时与专注番茄钟。基于 Electron，支持系统托盘、开机启动与 EN/TR 本地化。",
+        "PrimeMix 是一款旨在提高专注力、放松身心和改善睡眠的 premium Windows 桌面环境音混音器。与在线流媒体服务不同，它完全在本地运行，零数据采集且完全保护隐私。它允许您导入并分类您自己的音频文件（支持 MP3, WAV, OGG, FLAC, M4A），混合多达三路环境声音并进行独立音量与渐入渐出控制。集成了迷你播放器模式、自定义封面图设计、25/5 番茄工作法专注钟和系统托盘深度联动，为您构建纯净的工作环境。",
     },
   },
   primetetris: {
     tr: {
       category: "Oyunlar",
-      tagline: "Neon arayüzlü modern Tetris, tam gamepad desteğiyle.",
+      tagline: "Neon görseller ve tam gamepad desteğine sahip retro-fütüristik Tetris.",
       description:
-        "Electron ve Web Audio API ile modern Tetris — gamepad desteği, iki dilli arayüz ve üç dağıtım seçeneği (taşınabilir, kurulum, web).",
+        "Klasik Tetris'in yüksek performanslı ve modern yorumu. Prosedürel Web Audio API ses sentezleyici, dinamik siber-neon arayüz ve tak-çalıştır gamepad desteği.",
       longDescription:
-        "PrimeTetris, Maximus Prime Software’in modern Tetris oyunudur. Neon arayüz, Web Audio API ses efektleri, gamepad tak-çalıştır (Xbox, PlayStation ve genel kontrolcüler), İngilizce ve Türkçe yerelleştirme, yüksek skor takibi ve net duraklatma / oyun bitti ekranları sunar. Taşınabilir .exe, Windows kurulum programı veya statik web uygulaması olarak kullanılabilir.",
+        "PrimeTetris, klasik arcade bulmaca deneyimini modern teknolojilerle yeniden yorumlayan retro-fütüristik bir Tetris oyunudur. Masaüstü performansı için Electron çekirdeğiyle veya doğrudan tarayıcı üzerinden oynanabilen statik web uygulaması olarak derlenir. Siber-retro neon cam arayüzü, procedürel Web Audio API ses sentezleyici (ses dosyası gerektirmeden kodla üretilen efektler), tak-çalıştır gamepad otomatik algılama sistemi (Xbox, PlayStation ve genel kontrolcüler) ve anlık skor tablosu barındırır.",
     },
     zh: {
       category: "游戏",
-      tagline: "霓虹界面的现代俄罗斯方块，完整手柄支持。",
+      tagline: "具有霓虹拟态视觉和手柄支持的复古未来风街机俄罗斯方块。",
       description:
-        "基于 Electron 与 Web Audio API 的现代俄罗斯方块——手柄支持、双语界面与三种分发（便携、安装包、网页）。",
+        "经典俄罗斯方块的高性能现代重塑。具备由 Web Audio API 驱动的程序化声音合成效果、动态赛博霓虹玻璃拟态 UI 以及即插即用手柄自动识别支持。",
       longDescription:
-        "PrimeTetris 是 Maximus Prime Software 的现代俄罗斯方块游戏。霓虹界面、Web Audio API 音效、手柄即插即用（Xbox、PlayStation 与通用手柄）、英/土本地化、高分记录以及清晰的暂停与结束界面。支持便携 exe、Windows 安装包或静态网页版。",
+        "PrimeTetris 是一款融合了复古街机风格与现代前端技术的俄罗斯方块游戏。为流畅的帧率和极低的输入延迟而设计，采用 Electron 桌面外壳与浏览器 Canvas 2D 渲染引擎。游戏配备了霓虹偏好的玻璃拟态艺术界面、高保真 Web Audio API 声音合成（无音频文件，纯代码实时计算生成音效）、即插即用手柄识别（Xbox、PlayStation 及通用 USB/蓝牙手柄）和实时高分持久化存储，支持英土双语一键切换。",
     },
   },
 };
