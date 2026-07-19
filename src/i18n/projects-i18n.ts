@@ -1,5 +1,5 @@
 import type { Lang } from "./config";
-import type { Project } from "../data/projects";
+import type { Project, SpecRow } from "../data/projects";
 import { projects } from "../data/projects";
 
 type ProjectCopy = {
@@ -7,6 +7,13 @@ type ProjectCopy = {
   description: string;
   longDescription: string;
   category: string;
+  features?: string[];
+  capabilities?: { title: string; description: string }[];
+  highlights?: string[];
+  techTable?: SpecRow[];
+  requirements?: string[];
+  distribution?: string[];
+  controls?: SpecRow[];
 };
 
 const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
@@ -36,6 +43,75 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Yerel depolamalı, korumalı pano yöneticisi ve not çalışma alanı. Kalıcı pano geçmişini, akıllı kategorizasyonu, şifreli veri güvenliğini ve yerel Windows yapıştırma otomasyonunu bir araya getirir.",
       longDescription:
         "ClipBoardPrime, Windows iş akışları için özel olarak tasarlanmış, profesyonel düzeyde bir pano yöneticisi ve not çalışma alanıdır. Kopyalanan metinleri, zengin HTML içeriklerini, URL'leri, e-posta adreslerini, kod bloklarını ve görselleri yerel bir veritabanında güvenle saklar. Klavye kısayolları, Space tuşuyla hızlı önizleme ve yerel Win32 SendInput API entegrasyonu sayesinde arayüzler arası geçiş yapmadan verilerinizi doğrudan hedef uygulamaya yapıştırabilirsiniz. Tüm veriler donanım destekli işletim sistemi kimlik doğrulaması (safeStorage) ile AES-256-GCM algoritması kullanılarak yerel olarak şifrelenir ve korunur.",
+      features: [
+        "Metin, zengin HTML, URL'ler, e-postalar, kod parçacıkları ve görselleri izler",
+        "Akıllı kopya algılama: yığın şişmesini önlemek için yinelenen öğeleri en üste taşır",
+        "Win32 SendInput API'sini kullanarak aktif pencereye yerel yapıştırma otomasyonu",
+        "Özel renk kodlu kategorilere ve ikon atamalarına sahip entegre not çalışma alanı",
+        "Tam uzunluktaki metinleri ve görselleri seçmek, kopyalamak veya düzenlemek için Space tuşuyla hızlı önizleme",
+        "Güvenlik öncelikli mimari: Electron sandboksu, katı bağlam izolasyonu (context isolation) ve izin verilmiş IPC preload sınırları",
+        "Hassas veri maskeleme: ödeme kartlarını, API anahtarlarını, JWT'leri ve TC Kimlik Numaralarını otomatik olarak algılar ve maskeler",
+        "Electron safeStorage API'si aracılığıyla AES-256-GCM kullanan işletim sistemi düzeyinde yerel veritabanı şifrelemesi",
+        "scrypt anahtar türetme ve AES-256-GCM kullanan şifre korumalı yedekler (.cpbackup)",
+        "Aktif monitörün içinde konumunu güvenli bir şekilde hatırlayan ve geri yükleyen duyarlı, cam efektli arayüz",
+        "Özelleştirilebilir global kısayol (varsayılan Ctrl+Shift+V) ve derin klavye navigasyon desteği",
+        "54 adet birim ve E2E otomasyon testiyle doğrulanmış, kalite garantili kod tabanı",
+      ],
+      capabilities: [
+        {
+          title: "Yerel Win32 Entegrasyonu",
+          description:
+            "Hedef pencerelere doğrudan yapıştırmayı otomatikleştirmek için koffi aracılığıyla Win32 SendInput API'sini kullanır ve kilitli değiştirici tuşları güvenle yönetir.",
+        },
+        {
+          title: "İşletim Sistemi Seviyesinde Şifreleme",
+          description:
+            "Yerel pano verilerini AES-256-GCM ile korur ve şifreleme anahtarlarını Electron safeStorage (Windows DPAPI) aracılığıyla işletim sistemi kimlik bilgileriyle sarar.",
+        },
+        {
+          title: "Akıllı Not Çalışma Alanı",
+          description:
+            "Pano öğelerini kalıcı notlara dönüştürün; bunları tek bir birleşik görünümde yeniden sıralanabilir kategoriler, renkler ve arama ile düzenleyin.",
+        },
+        {
+          title: "Hassas Veri Maskeleme",
+          description:
+            "Yerleşik ayrıştırıcılar özel anahtarları, kart numaralarını ve tokenları tanımlayarak omuz dikizlemeyi (shoulder-surfing) önlemek için geçmiş listelerinde otomatik olarak maskeler.",
+        },
+      ],
+      highlights: [
+        "Sürüm 1.0.1 Kararlı",
+        "GPL-3.0 Lisansı",
+        "Sıfır Telemetri ve Bulut Bağımlılığı",
+        "Sandboks Masaüstü Çalışma Zamanı",
+      ],
+      techTable: [
+        { label: "Uygulama Çekirdeği", value: "Electron Masaüstü Kabuğu" },
+        { label: "Veritabanı Motoru", value: "Parametrelendirilmiş sorgularla better-sqlite3 üzerinden SQLite" },
+        { label: "Yerel Köprü", value: "koffi (Win32 SendInput API için FFI bağlamaları)" },
+        { label: "Kriptografi", value: "AES-256-GCM, safeStorage API (DPAPI), scrypt KDF" },
+        { label: "Arayüz Tasarımı", value: "Vanilla HTML5 / CSS3 / ES6, duyarlı CSS değişkenleri" },
+        { label: "Kalite Güvencesi", value: "54 regresyon testi, Electron E2E test çalıştırıcısı" },
+      ],
+      requirements: [
+        "Windows 10 / 11 (64-bit)",
+        "Standart kullanıcı hesabı (Yönetici yetkisi gerektirmez)",
+        "Yerel geçmiş günlükleri ve görsel varlıklar için disk alanı",
+      ],
+      distribution: [
+        "Windows Kurulum Sihirbazı (.exe)",
+        "Taşınabilir Sürüm (veritabanını ve görselleri yerel /data klasöründe saklar)",
+        "GitHub sürümleri entegrasyonu ile otomatik güncellemeler",
+      ],
+      controls: [
+        { label: "Global Pencere", value: "Ctrl + Shift + V (Özelleştirilebilir)" },
+        { label: "Görünüm Değiştir", value: "Ctrl + 1 (Pano) / Ctrl + 2 (Notlar) / Ctrl+Shift+M (Geçiş)" },
+        { label: "Hızlı Arama", value: "Ctrl + F" },
+        { label: "Navigasyon", value: "Yukarı / Aşağı / Home / End" },
+        { label: "Hızlı Önizleme", value: "Space" },
+        { label: "Eylemler", value: "C (Kopyala) / P (Sabitle) / F (Favori) / Delete (Sil) / N (Nota Kaydet)" },
+        { label: "Metin Yapıştır", value: "Enter / Çift Tıklama" },
+      ],
     },
     zh: {
       category: "效率",
@@ -44,6 +120,75 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "本地优先、沙盒安全的剪贴板管理器与个人笔记空间。集成了历史持久化、智能分类、加密数据安全保护以及原生 Windows 粘贴自动化。",
       longDescription:
         "ClipBoardPrime 是一款专为 Windows 工作流设计的专业级剪贴板管理器和笔记工作区。它在本地安全数据库中默默监控并记录文本、富 HTML、URL、邮箱地址、代码片段和图像。借助悬停聚焦卡片、丰富的键盘快捷键、空格键快速预览以及原生 Win32 SendInput 粘贴自动化，您无需切换窗口即可立即捕获和粘贴内容。所有数据均经过沙盒隔离与上下文保护，并使用硬件支持的操作系统凭据（safeStorage DPAPI）在本地进行 AES-256-GCM 加密。",
+      features: [
+        "监控文本、富 HTML、URL、邮箱地址、代码片段和图像",
+        "智能重复检测：将常用项目移至顶部以防止堆内存膨胀",
+        "使用 Win32 SendInput API 自动安全粘贴到前台活动窗口",
+        "集成的个人笔记空间，支持自定义颜色分类和图标分配",
+        "使用空格键快速预览以选择、复制或编辑全文文本和图像条目",
+        "安全优先架构：Electron 沙盒、严格的上下文隔离以及白名单 IPC 预加载边界",
+        "敏感数据防护：自动检测并遮蔽信用卡号、API 密钥、JWT 和土耳其身份证号",
+        "使用 Electron safeStorage API 通过 AES-256-GCM 算法进行操作系统级本地数据库加密",
+        "使用 scrypt 密钥派生和 AES-256-GCM 的受密码保护加密备份 (.cpbackup)",
+        "自适应、响应式的玻璃拟态界面，可安全地在活动显示器内恢复其位置与大小",
+        "自定义全局快捷键（默认 Ctrl+Shift+V）与深度键盘驱动导航支持",
+        "通过 54 个单元和端到端自动测试套件验证的、质量保证的代码库",
+      ],
+      capabilities: [
+        {
+          title: "原生 Win32 集成",
+          description:
+            "通过 koffi 调用 Win32 SendInput API 自动直接粘贴到目标窗口，并优雅地释放卡住的修饰键。",
+        },
+        {
+          title: "系统级加密外壳",
+          description:
+            "使用 AES-256-GCM 算法保护本地剪贴板数据，并使用 Windows DPAPI 通过 Electron safeStorage 加密包装密钥。",
+        },
+        {
+          title: "智能笔记工作区",
+          description:
+            "将剪贴板历史快速转换为永久笔记，并在单个视图中使用可重排的分类、自定义色彩和全文搜索进行管理。",
+        },
+        {
+          title: "敏感数据遮蔽",
+          description:
+            "内置的分词器识别私钥、卡号和访问令牌，并在历史列表中自动遮蔽它们，以防止旁观窥视。",
+        },
+      ],
+      highlights: [
+        "版本 1.0.1 稳定版",
+        "GPL-3.0 开源许可",
+        "零遥测与云端依赖",
+        "沙盒桌面运行环境",
+      ],
+      techTable: [
+        { label: "应用核心", value: "Electron 桌面外壳" },
+        { label: "存储引擎", value: "基于 better-sqlite3 的 SQLite（参数化预处理查询）" },
+        { label: "原生网桥", value: "koffi（用于 Win32 SendInput API 的 FFI 绑定）" },
+        { label: "密码学", value: "AES-256-GCM、safeStorage API (DPAPI)、scrypt KDF" },
+        { label: "界面布局", value: "原生 HTML5 / CSS3 / ES6，响应式 CSS 变量" },
+        { label: "质量保证", value: "54 个回归测试，Electron E2E 测试运行器" },
+      ],
+      requirements: [
+        "Windows 10 / 11 (64位)",
+        "标准用户账户（无需管理员权限）",
+        "用于存储历史日志和图像资源的本地磁盘空间",
+      ],
+      distribution: [
+        "Windows 安装向导 (.exe)",
+        "便携版（在本地 /data 文件夹中存储数据库和图像）",
+        "通过 GitHub Releases 集成的自动更新",
+      ],
+      controls: [
+        { label: "全局切换", value: "Ctrl + Shift + V（可自定义）" },
+        { label: "视图切换", value: "Ctrl + 1（剪贴板）/ Ctrl + 2（笔记）/ Ctrl+Shift+M（切换）" },
+        { label: "快速搜索", value: "Ctrl + F" },
+        { label: "列表导航", value: "Up / Down / Home / End" },
+        { label: "快速预览", value: "空格键 (Space)" },
+        { label: "快捷操作", value: "C (复制) / P (固定) / F (收藏) / Delete (删除) / N (保存为笔记)" },
+        { label: "粘贴文本", value: "Enter / 双击" },
+      ],
     },
   },
   primetranslate: {
@@ -59,7 +204,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "效率",
       tagline: "高性能桌面翻译、高精度屏幕 OCR 与智能 QR 码解码工具。",
       description:
-        "基于 React 和 Rust (Tauri) 的轻量级桌面翻译助手。集成了全局快捷键、实时剪贴板监控、本地 Windows Media OCR 以及先进的 OpenAI / Gemini API 访问支持。",
+        "基于 React 和 Rust (Tauri) 的轻量级桌面翻译助手。集成了全局快捷键、实时剪贴板监控、本地 Windows Media OCR 以及先进 of OpenAI / Gemini API 访问支持。",
       longDescription:
         "PrimeTranslate 是一款结合了 Rust/Tauri 高性能后端与 React 精致前端的轻量级桌面翻译与屏幕工具包。它将翻译、屏幕 OCR 文本提取与 QR 码扫描无缝融合在免打扰的统一工作区中。应用常驻系统托盘，支持通过自定义全局快捷键瞬间呼出。它不仅支持快速免注册的免费翻译服务（如 Google、Bing、DeepL），还支持配置您自己的 OpenAI 和 Google Gemini API 凭据，以实现高度可定制的、结合上下文的智能翻译。",
     },
@@ -97,7 +242,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       description:
         "本地运行、免打扰的个人环境音工作室。混合自然、白噪音与音乐，支持自动提取元数据导入自定义曲目，并通过集成的 Pomodoro 和睡眠定时器优化工作效率。",
       longDescription:
-        "PrimeMix 是一款旨在提高专注力、放松身心和改善睡眠的 premium Windows 桌面环境音混音器。与在线流媒体服务不同，它完全在本地运行，零数据采集且完全保护隐私。它允许您导入并分类您自己的音频文件（支持 MP3, WAV, OGG, FLAC, M4A），混合多达三路环境声音并进行独立音量与渐入渐出控制。集成了迷你播放器模式、自定义封面图设计、25/5 番茄工作法专注钟和系统托盘深度联动，为您构建纯净的工作环境。",
+        "PrimeMix 是一款旨在提高专注力、放松身心和改善睡眠的 premium Windows 桌面环境音混音器。与在线流媒体服务不同，它完全在本地运行，零数据采集且完全保护隐私。它允许您导入并分类您自己的音频文件（支持 MP3, WAV, OGG, FLAC, M4A），混合多达三路环境声音并进行独立音量与渐入渐出控制。集成了迷你播放器模式、自定义封面图设计、25/5 番茄工作法专注钟 and 系统托盘深度联动，为您构建纯净的工作环境。",
     },
   },
   primetetris: {
@@ -130,6 +275,13 @@ export function localizeProject(project: Project, lang: Lang): Project {
     description: localized.description,
     longDescription: localized.longDescription,
     category: localized.category,
+    features: localized.features ?? project.features,
+    capabilities: localized.capabilities ?? project.capabilities,
+    highlights: localized.highlights ?? project.highlights,
+    techTable: localized.techTable ?? project.techTable,
+    requirements: localized.requirements ?? project.requirements,
+    distribution: localized.distribution ?? project.distribution,
+    controls: localized.controls ?? project.controls,
   };
 }
 
