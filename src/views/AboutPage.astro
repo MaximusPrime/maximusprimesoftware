@@ -37,17 +37,14 @@ const t = useTranslations(lang);
           <p class="mt-1 text-base font-medium text-gold-300">{t("about.role")}</p>
           <p class="mt-4 max-w-2xl text-sm leading-relaxed text-steel-400 sm:text-base">{t("about.founderBody")}</p>
           <div class="mt-5 flex flex-wrap gap-3 text-sm">
-            <a href={site.founder.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-semibold text-gold-400 transition hover:text-gold-300">
-              GitHub · @{site.founder.githubHandle} →
-            </a>
-            <a href={site.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-steel-400 transition hover:text-gold-300">
-              Studio · @{site.githubHandle}
-            </a>
             <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 font-semibold text-gold-400 transition hover:text-gold-300">
               {site.email}
             </a>
-            <a href={`mailto:${site.founder.email}`} class="inline-flex items-center gap-2 text-steel-400 transition hover:text-gold-300">
-              {site.founder.email}
+            <a href={site.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-steel-400 transition hover:text-gold-300">
+              GitHub · @{site.githubHandle}
+            </a>
+            <a href={site.founder.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-steel-400 transition hover:text-gold-300">
+              {site.founder.name}
             </a>
           </div>
         </div>

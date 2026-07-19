@@ -31,7 +31,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
   clipboardprime: {
     tr: {
       category: "Verimlilik",
-      tagline: "Pano geçmişi ve notlar — tek cilalı çalışma alanında.",
+      tagline: "Pano geçmişi ve notlar — tek çalışma alanında.",
       description:
         "Tam geçmiş, akıllı filtreler, sabit favoriler, entegre not paneli, yerel SQLite depolama ve EN / TR / ZH yerelleştirme sunan profesyonel bir Windows pano yöneticisi.",
       longDescription:
@@ -69,7 +69,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "Yardımcı araçlar",
       tagline: "Yakalama, inceleme ve netlik için hassas ekran araç seti.",
       description:
-        "Şişirmeden büyüteç, inceleme ve temiz yakalama iş akışları sunan cilalı bir Windows yardımcısı.",
+        "Büyüteç, inceleme ve temiz yakalama iş akışları sunan sade bir Windows yardımcısı.",
       longDescription:
         "PrimeLens (v1.3.0), ekrandaki netliğe odaklanan Maximus Prime Software masaüstü aracıdır: büyüt, incele ve ekranı premium, dikkat dağıtmayan bir arayüzle yakala. Piksel inceleyen tasarımcılar, arayüz hata ayıklayan geliştiriciler ve destek ekipleri için.",
     },
@@ -102,19 +102,19 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
   primetetris: {
     tr: {
       category: "Oyunlar",
-      tagline: "Neon cam efektiyle retro-fütüristik Tetris.",
+      tagline: "Neon arayüzlü modern Tetris, tam gamepad desteğiyle.",
       description:
-        "Electron ve Web Audio API ile modern Tetris — gamepad desteği, iki dilli arayüz ve üçlü dağıtım (taşınabilir, kurulum, web).",
+        "Electron ve Web Audio API ile modern Tetris — gamepad desteği, iki dilli arayüz ve üç dağıtım seçeneği (taşınabilir, kurulum, web).",
       longDescription:
-        "PrimeTetris, Maximus Prime Software’in özellik dolu retro-fütüristik Tetris oyunudur. Neon cam arayüz, sentezlenmiş SFX, gamepad tak-çalıştır, anında EN/TR yerelleştirme ve yüksek skor yönetimi sunar. Taşınabilir .exe, Windows kurulum programı veya localStorage kullanan statik web uygulaması olarak dağıtılır.",
+        "PrimeTetris, Maximus Prime Software’in modern Tetris oyunudur. Neon arayüz, Web Audio API ses efektleri, gamepad tak-çalıştır (Xbox, PlayStation ve genel kontrolcüler), İngilizce ve Türkçe yerelleştirme, yüksek skor takibi ve net duraklatma / oyun bitti ekranları sunar. Taşınabilir .exe, Windows kurulum programı veya statik web uygulaması olarak kullanılabilir.",
     },
     zh: {
       category: "游戏",
-      tagline: "霓虹玻璃拟态的复古未来风俄罗斯方块。",
+      tagline: "霓虹界面的现代俄罗斯方块，完整手柄支持。",
       description:
         "基于 Electron 与 Web Audio API 的现代俄罗斯方块——手柄支持、双语界面与三种分发（便携、安装包、网页）。",
       longDescription:
-        "PrimeTetris 是 Maximus Prime Software 的功能丰富的复古未来风俄罗斯方块。霓虹玻璃界面、合成音效、手柄即插即用、即时 EN/TR 本地化与高分管理。支持便携 exe、Windows 安装包，或以 localStorage 运行的纯静态网页版。",
+        "PrimeTetris 是 Maximus Prime Software 的现代俄罗斯方块游戏。霓虹界面、Web Audio API 音效、手柄即插即用（Xbox、PlayStation 与通用手柄）、英/土本地化、高分记录以及清晰的暂停与结束界面。支持便携 exe、Windows 安装包或静态网页版。",
     },
   },
 };
