@@ -201,7 +201,7 @@ const tr: PrimeVaultCopy = {
   ],
   syncBadge: "HİBRİT MİMARİ",
   syncTitle: "Cihazlar Arası Senkronizasyon",
-  syncSub: "Telefonda girdiğiniz harcama, eve döndüğünüzde bilgisayarınızda hazır bekler. Tam tersi de geçerli.",
+  syncSub: "Bir Windows cihazındaki şifreli kayıtlarınız, isteğe bağlı senkronizasyon ile diğer yetkili cihazlarınıza güvenli biçimde aktarılır.",
   syncPoints: [
     { title: "Anlık Senkronizasyon", desc: "İnternet varsa veriler saniyeler içinde diğer cihazlara ulaşır. WebSocket tabanlı gerçek zamanlı iletişim." },
     { title: "Offline-First", desc: "İnternet yoksa sorun yok. Tüm işlemler yerel veritabanına kaydedilir. Bağlantı gelince otomatik senkronize olur." },
@@ -396,7 +396,7 @@ const en: PrimeVaultCopy = {
   ],
   syncBadge: "HYBRID ARCHITECTURE",
   syncTitle: "Cross-Device Synchronization",
-  syncSub: "The expense you entered on the phone is ready on your computer when you return home. The reverse is also true.",
+  syncSub: "Encrypted records from one Windows device can be transferred securely to your other authorized devices through optional synchronization.",
   syncPoints: [
     { title: "Instant Sync", desc: "If there is internet, data reaches other devices in seconds. WebSocket-based real-time communication." },
     { title: "Offline-First", desc: "No internet, no problem. All transactions are recorded in the local database. Automatically syncs when connection returns." },
@@ -591,7 +591,7 @@ const zh: PrimeVaultCopy = {
   ],
   syncBadge: "混合式同步架构",
   syncTitle: "跨设备安全同步",
-  syncSub: "手机端随时记账，回到电脑前账目已准备就绪。反之亦然。",
+  syncSub: "通过可选的同步功能，一台 Windows 设备上的加密记录可以安全传输到您的其他授权设备。",
   syncPoints: [
     { title: "实时同步通道", desc: "检测到网络可用时，利用加密的 WebSocket 通道在数秒内同步给其他关联设备。" },
     { title: "本地优先设计", desc: "断网状态下所有记账和查询功能完全不受影响，自动写入本地，网络重连后自动在后台静默增量同步." },
