@@ -13,11 +13,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const featured = getLocalizedFeatured(lang).sort((a, b) => {
-  if (a.slug === "primevault") return -1;
-  if (b.slug === "primevault") return 1;
-  return 0;
-});
+const featured = getLocalizedFeatured(lang);
 ---
 
 <BaseLayout title={site.name} description={t("site.description")} lang={lang}>

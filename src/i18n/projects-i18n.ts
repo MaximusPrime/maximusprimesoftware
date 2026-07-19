@@ -767,7 +767,24 @@ export function localizeProject(project: Project, lang: Lang): Project {
 }
 
 export function getLocalizedProjects(lang: Lang): Project[] {
-  return projects.map((p) => localizeProject(p, lang));
+  const productOrder = [
+    "primevault",
+    "primemonitor",
+    "clipboardprime",
+    "primetranslate",
+    "primelens",
+    "primemix",
+    "primetetris",
+  ];
+
+  return projects
+    .map((p) => localizeProject(p, lang))
+    .sort((a, b) => {
+      const aIndex = productOrder.indexOf(a.slug);
+      const bIndex = productOrder.indexOf(b.slug);
+      return (aIndex === -1 ? Number.MAX_SAFE_INTEGER : aIndex)
+        - (bIndex === -1 ? Number.MAX_SAFE_INTEGER : bIndex);
+    });
 }
 
 export function getLocalizedFeatured(lang: Lang): Project[] {
