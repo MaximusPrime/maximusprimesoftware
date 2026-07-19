@@ -1,0 +1,448 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { Lang } from "../i18n/config";
+import { getPrimeVaultCopy } from "../i18n/primevault-i18n";
+import { localePath } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const pv = getPrimeVaultCopy(lang);
+
+const texts = {
+  tr: {
+    title: "Kullanım Koşulları",
+    lastUpdated: "Son Güncelleme: 01 Ocak 2025",
+    sections: [
+      {
+        header: "PRIME VAULT - HİZMET ŞARTLARI",
+        intro: "Bu şartlar, PRIME VAULT Cloud Sync hizmetinin kullanımını düzenler.",
+        items: [
+          {
+            title: "1. HİZMET TANIMI",
+            body: "Cloud Sync, verilerinizi cihazlarınız arasında senkronize etmenizi sağlayan isteğe bağlı bir hizmettir."
+          },
+          {
+            title: "2. EN İYİ ÇABA PRENSİBİ",
+            bullets: [
+              "Cloud Sync \"en iyi çaba\" temelinde çalışır",
+              "Veri kaybı veya senkronizasyon gecikmesi garanti edilmez",
+              "Sunucu kesintilerinden kaynaklanan zararlardan sorumluluk sınırlıdır"
+            ]
+          },
+          {
+            title: "3. HESAP ASKIYA ALMA",
+            body: "Aşağıdaki durumlarda hesabınız askıya alınabilir veya sonlandırılabilir:",
+            bullets: [
+              "Hizmet koşullarının ihlali",
+              "Yasadışı faaliyetler",
+              "Sistemi kötüye kullanma girişimleri"
+            ]
+          },
+          {
+            title: "4. VERİ YEDEKLEME",
+            bullets: [
+              "Cloud Sync birincil yedekleme çözümü olarak tasarlanmamıştır",
+              "Önemli verilerinizin yerel yedeklerini almanız önerilir",
+              "Şifreli yerel yedekleme özelliğini kullanabilirsiniz"
+            ]
+          },
+          {
+            title: "5. HİZMET DEĞİŞİKLİKLERİ",
+            bullets: [
+              "Hizmet özellikleri önceden bildirimle değiştirilebilir",
+              "Ücretlendirme politikaları güncellenebilir",
+              "Kritik değişiklikler e-posta ile bildirilir"
+            ]
+          },
+          {
+            title: "6. FİNANSAL SORUMLULUK REDDİ",
+            bullets: [
+              "PRIME VAULT bir finans kurumu DEĞİLDİR",
+              "Finansal tavsiye SAĞLAMAZ",
+              "Yanlış veri girişi veya hesaplama hatalarından kullanıcı sorumludur",
+              "Gerçek finansal kararlar için profesyonel danışmanlık alınmalıdır",
+              "Zero-Knowledge mimarisi gereği, kurtarma kodunun kaybedilmesi durumunda verilerin geri getirilmesi teknik olarak mümkün olmayabilir."
+            ]
+          },
+          {
+            title: "7. SORUMLULUK SINIRLAMASI",
+            body: "Maximus, doğrudan, dolaylı, arızi veya sonuç olarak ortaya çıkan zararlardan sorumlu tutulamaz."
+          },
+          {
+            title: "8. UYUŞMAZLIK ÇÖZÜMÜ",
+            body: "Uyuşmazlıklar Türkiye Cumhuriyeti mahkemelerinde çözülecektir."
+          }
+        ]
+      },
+      {
+        header: "PRIME VAULT - SON KULLANICI LİSANS SÖZLEŞMESİ",
+        intro: "Bu yazılımı kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız.",
+        items: [
+          {
+            title: "1. LİSANS HİBESİ",
+            body: "Bu bir lisans sözleşmesidir, satış değildir. Size PRIME VAULT yazılımını yalnızca kişisel, ticari olmayan amaçlarla kullanma hakkı verilmektedir."
+          },
+          {
+            title: "2. KISITLAMALAR",
+            body: "Aşağıdaki eylemleri YAPAMAZSINIZ:",
+            bullets: [
+              "Yazılımı kopyalamak, değiştirmek veya dağıtmak",
+              "Kaynak kodu tersine mühendislik, derlemeyi açma veya çözümleme",
+              "Telif hakkı bildirimlerini kaldırmak veya değiştirmek",
+              "Yazılımı ticari amaçlarla kullanmak",
+              "Türev işler oluşturmak"
+            ]
+          },
+          {
+            title: "3. FİKRİ MÜLKİYET",
+            body: "Tüm fikri mülkiyet hakları Maximus'a aittir. Bu lisans size marka, hizmet markası veya ticari unvan hakkı vermez."
+          },
+          {
+            title: "4. FİNANSAL VERİ SORUMLULUK REDDİ",
+            bullets: [
+              "Bu yazılım bir finans kurumu değildir",
+              "Finansal veriler yalnızca bilgilendirme amaçlıdır",
+              "Yatırım veya finansal tavsiye sağlamaz",
+              "Veri kaybı, yanlış veriler veya senkronizasyon hatalarından sorumluluk kabul edilmez",
+              "Zero-Knowledge mimarisi gereği, kurtarma kodunun kaybedilmesi durumunda verilerin geri getirilmesi teknik olarak mümkün olmayabilir."
+            ]
+          },
+          {
+            title: "5. GARANTİ REDDİ",
+            body: "Bu yazılım \"OLDUĞU GİBİ\" sunulmaktadır. Telif hakkı sahibi, yazılımın kullanımından kaynaklanan hiçbir zarardan sorumlu tutulamaz."
+          },
+          {
+            title: "6. FESİH",
+            body: "Bu sözleşmenin herhangi bir koşulunu ihlal etmeniz halinde lisansınız otomatik olarak sona erer."
+          },
+          {
+            title: "7. UYGULANACAK HUKUK",
+            body: "Bu sözleşme Türkiye Cumhuriyeti kanunlarına tabidir."
+          }
+        ]
+      }
+    ]
+  },
+  en: {
+    title: "Terms of Use",
+    lastUpdated: "Last Updated: January 01, 2025",
+    sections: [
+      {
+        header: "PRIME VAULT - TERMS OF SERVICE",
+        intro: "These terms govern the use of the PRIME VAULT Cloud Sync service.",
+        items: [
+          {
+            title: "1. DESCRIPTION OF SERVICE",
+            body: "Cloud Sync is an optional service that allows you to synchronize your data between your devices."
+          },
+          {
+            title: "2. BEST EFFORT PRINCIPLE",
+            bullets: [
+              "Cloud Sync operates on a \"best effort\" basis",
+              "Data loss or synchronization latency is not guaranteed",
+              "Liability for damages arising from server outages is limited"
+            ]
+          },
+          {
+            title: "3. ACCOUNT SUSPENSION",
+            body: "Your account may be suspended or terminated under the following conditions:",
+            bullets: [
+              "Violation of service terms",
+              "Illegal activities",
+              "Attempts to abuse the system"
+            ]
+          },
+          {
+            title: "4. DATA BACKUP",
+            bullets: [
+              "Cloud Sync is not designed as a primary backup solution",
+              "It is recommended to take local backups of your important data",
+              "You can use the encrypted local backup feature"
+            ]
+          },
+          {
+            title: "5. CHANGES TO SERVICE",
+            bullets: [
+              "Service features may be changed with prior notice",
+              "Pricing policies may be updated",
+              "Critical changes are notified via email"
+            ]
+          },
+          {
+            title: "6. FINANCIAL DISCLAIMER",
+            bullets: [
+              "PRIME VAULT is NOT a financial institution",
+              "Does NOT provide financial advice",
+              "The user is responsible for incorrect data entry or calculation errors",
+              "Professional advice should be obtained for actual financial decisions",
+              "Due to the Zero-Knowledge architecture, it may not be technically possible to recover data if the recovery code is lost."
+            ]
+          },
+          {
+            title: "7. LIMITATION OF LIABILITY",
+            body: "Maximus cannot be held liable for direct, indirect, incidental, or consequential damages."
+          },
+          {
+            title: "8. DISPUTE RESOLUTION",
+            body: "Disputes will be resolved in the courts of the Republic of Turkey."
+          }
+        ]
+      },
+      {
+        header: "PRIME VAULT - END USER LICENSE AGREEMENT",
+        intro: "By using this software, you are deemed to have accepted the following terms.",
+        items: [
+          {
+            title: "1. GRANT OF LICENSE",
+            body: "This is a license agreement, not a sale. You are granted the right to use the PRIME VAULT software solely for personal, non-commercial purposes."
+          },
+          {
+            title: "2. RESTRICTIONS",
+            body: "You CANNOT perform the following actions:",
+            bullets: [
+              "Copying, modifying, or distributing the software",
+              "Reverse engineering, decompiling, or analyzing the source code",
+              "Removing or modifying copyright notices",
+              "Using the software for commercial purposes",
+              "Creating derivative works"
+            ]
+          },
+          {
+            title: "3. INTELLECTUAL PROPERTY",
+            body: "All intellectual property rights belong to Maximus. This license does not grant you trademark, service mark, or trade name rights."
+          },
+          {
+            title: "4. FINANCIAL DATA DISCLAIMER",
+            bullets: [
+              "This software is not a financial institution",
+              "Financial data is for informational purposes only",
+              "Does not provide investment or financial advice",
+              "No liability is accepted for data loss, incorrect data, or synchronization errors",
+              "Due to the Zero-Knowledge architecture, it may not be technically possible to recover data if the recovery code is lost."
+            ]
+          },
+          {
+            title: "5. DISCLAIMER OF WARRANTY",
+            body: "This software is provided \"AS IS\". The copyright holder cannot be held liable for any damages resulting from the use of the software."
+          },
+          {
+            title: "6. TERMINATION",
+            body: "If you violate any term of this agreement, your license will terminate automatically."
+          },
+          {
+            title: "7. GOVERNING LAW",
+            body: "This agreement is subject to the laws of the Republic of Turkey."
+          }
+        ]
+      }
+    ]
+  },
+  zh: {
+    title: "使用条款",
+    lastUpdated: "最近更新：2025年1月1日",
+    sections: [
+      {
+        header: "PRIME VAULT - 服务条款",
+        intro: "本条款规管 PRIME VAULT Cloud Sync 服务的全部使用行为。",
+        items: [
+          {
+            title: "1. 服务描述",
+            body: "Cloud Sync 是一项可选服务，可让您在各关联设备之间同步您的加密数据。"
+          },
+          {
+            title: "2. 尽力而为原则 (BEST EFFORT)",
+            bullets: [
+              "Cloud Sync 服务基于“尽力而为”的原则运行",
+              "我们不承诺完全避免数据丢失，亦不担保同步的绝对实时性",
+              "对于因服务器中断或延迟而导致的任何损失，我们所承担的责任是受限的"
+            ]
+          },
+          {
+            title: "3. 暂停或注销账户",
+            body: "在以下情况下，您的云端同步账户可能会被暂停或终止：",
+            bullets: [
+              "违反服务条款中的任何规定",
+              "实施违法违规活动",
+              "恶意攻击或滥用系统资源"
+            ]
+          },
+          {
+            title: "4. 数据备份建议",
+            bullets: [
+              "Cloud Sync 并非设计作为您的唯一主备份方案",
+              "建议您定期将重要财务数据导出并存储于本地安全的物理设备上",
+              "您可以结合使用本地加密物理备份功能"
+            ]
+          },
+          {
+            title: "5. 服务内容的变更",
+            bullets: [
+              "我们有权在合理的前期通知后调整服务功能及技术规格",
+              "收费策略可能会随着产品迭代进行相应的调整",
+              "重大业务变更将通过用户绑定的电子邮件进行通告"
+            ]
+          },
+          {
+            title: "6. 财务免责声明",
+            bullets: [
+              "PRIME VAULT 绝非任何形式的金融机构",
+              "我们不向您提供任何专业的投资理财建议",
+              "用户需对自身的录入数据准确性及任何逻辑计算错误承担全部责任",
+              "做出真实投资或大额消费决策前，请咨询专业理财师的建议",
+              "基于“零知识”安全加密架构，若您遗失了安全恢复码，我们在技术上完全无法帮您找回加密数据。"
+            ]
+          },
+          {
+            title: "7. 赔偿及责任限制",
+            body: "Maximus 不对因使用或无法使用本软件服务而导致的任何直接、间接、附带或因果性损害承担责任。"
+          },
+          {
+            title: "8. 争议解决与管辖",
+            body: "因本条款引起的任何争议均应提交至土耳其共和国相关法院进行审理并裁决。"
+          }
+        ]
+      },
+      {
+        header: "PRIME VAULT - 最终用户许可协议 (EULA)",
+        intro: "通过下载、安装或使用本软件，即代表您已同意并接受以下全部条款的约束。",
+        items: [
+          {
+            title: "1. 许可授予",
+            body: "本软件仅授予使用许可，而非销售。您获得在 Windows 或 Android 设备上仅为个人非商业目的安装及使用本软件的权利。"
+          },
+          {
+            title: "2. 使用限制",
+            body: "您不得实施以下任何行为：",
+            bullets: [
+              "复制、修改、出版、分发或转售本软件",
+              "对本软件进行反向工程、反编译或试图提取源代码",
+              "移除或修改软件内的版权标识或商标声明",
+              "将软件用于未授权的商业盈利目的",
+              "基于本软件开发任何衍生作品"
+            ]
+          },
+          {
+            title: "3. 知识产权所有权",
+            body: "本软件的全部知识产权（包括但不限于代码、界面设计、图标等）均归 Maximus 所有。本许可不授予您任何商标、服务标记或商号的使用权。"
+          },
+          {
+            title: "4. 财务数据免责声明",
+            bullets: [
+              "本软件不具备金融业务资质",
+              "应用内呈现的所有外币、趋势数据仅作为参考信息呈现",
+              "不构成任何形式的财务或证券投资决策依据",
+              "我们对数据丢失、交易记录录错或同步逻辑错误带来的资产变动不承担赔偿责任",
+              "基于“零知识”架构，如果您的 PIN 码和安全恢复码丢失，数据将无法恢复。"
+            ]
+          },
+          {
+            title: "5. 保证免责声明",
+            body: "本软件以“现状（AS-IS）”形式提供，不包含任何明示或暗示的担保。在法律允许的最大范围内，开发者不对因使用本软件引发的任何纠纷或损害负责。"
+          },
+          {
+            title: "6. 协议的终止",
+            body: "一旦您违反本许可协议中的任何条款，您的使用授权将自动终止，届时您必须卸载并停止使用本软件。"
+          },
+          {
+            title: "7. 法律适用",
+            body: "本许可协议完全受土耳其共和国相关法律的管辖。"
+          }
+        ]
+      }
+    ]
+  }
+};
+
+const current = texts[lang] || texts.en;
+const ASSET = "/products/primevault";
+---
+
+<BaseLayout
+  title={`${current.title} · PrimeVault`}
+  description={current.sections[0].intro}
+  lang={lang}
+>
+  <div class="mx-auto max-w-4xl px-4 pb-24 pt-10 sm:px-6">
+    <div class="mb-8 text-center">
+      <a href={localePath("/projects/primevault", lang)} class="text-sm font-medium text-steel-500 transition hover:text-gold-300">
+        ← {pv.backToHome}
+      </a>
+      <h1 class="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl mt-6">
+        {current.title}
+      </h1>
+      <p class="mt-2 text-sm text-steel-500">{current.lastUpdated}</p>
+    </div>
+
+    <div class="space-y-12">
+      {
+        current.sections.map((sect) => (
+          <div class="rounded-3xl border border-white/10 bg-navy-900/40 p-6 sm:p-10 glass">
+            <h2 class="font-display text-2xl font-semibold text-white border-b border-white/5 pb-4 mb-6">
+              {sect.header}
+            </h2>
+            <p class="text-sm text-steel-400 mb-6">{sect.intro}</p>
+            
+            <div class="space-y-6">
+              {sect.items.map((item) => (
+                <div class="space-y-2">
+                  <h3 class="font-display text-base font-semibold text-gold-400">
+                    {item.title}
+                  </h3>
+                  {item.body && <p class="text-sm text-steel-300 leading-relaxed">{item.body}</p>}
+                  {
+                    item.bullets && (
+                      <ul class="space-y-2 pl-4">
+                        {item.bullets.map((b) => (
+                          <li class="flex items-start gap-2.5 text-sm text-steel-400 leading-relaxed">
+                            <span class="text-gold-500/80 shrink-0 mt-1">▪</span>
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )
+                  }
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Dedicated Product Footer -->
+  <section class="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
+    <div class="rounded-3xl border border-white/10 bg-navy-900/60 p-8 sm:p-12 text-center glass flex flex-col items-center">
+      <img
+        src={`${ASSET}/logo.png`}
+        alt="Logo"
+        class="h-14 w-auto object-contain mb-4"
+        width="65"
+        height="33"
+        loading="lazy"
+      />
+      <h3 class="font-display text-lg font-semibold text-white tracking-widest uppercase mb-1">{pv.footerTitle}</h3>
+      <p class="text-xs text-steel-500 mb-6">{pv.footerVersion} · {pv.footerPower}</p>
+
+      <div class="mb-8 flex items-center justify-center gap-2 text-xs font-semibold text-emerald-400 bg-emerald-500/5 border border-emerald-500/10 rounded-xl px-4 py-2.5">
+        <svg class="h-4 w-4 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span>{pv.footerSecurityBadge}</span>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 text-sm font-semibold mb-6">
+        <a href={localePath("/projects/primevault/privacy", lang)} class="text-gold-400 hover:text-gold-300 underline underline-offset-4">{pv.footerLinks.privacy}</a>
+        <span class="text-steel-600">·</span>
+        <a href={localePath("/projects/primevault/terms", lang)} class="text-gold-400 hover:text-gold-300 underline underline-offset-4">{pv.footerLinks.terms}</a>
+      </div>
+
+      <p class="text-xs text-steel-600 leading-relaxed max-w-md">
+        {pv.footerSubtext}
+      </p>
+    </div>
+  </section>
+</BaseLayout>
