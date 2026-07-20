@@ -12,7 +12,7 @@ interface Props {
 
 const { project, compact = false, lang = "en" } = Astro.props;
 const t = useTranslations(lang);
-const href = localePath(`/projects/${project.slug}`, lang);
+const href = project.website ?? localePath(`/projects/${project.slug}`, lang);
 ---
 
 <article

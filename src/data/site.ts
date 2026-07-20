@@ -1,14 +1,14 @@
 export const site = {
   name: "Maximus Prime Software",
   shortName: "MPS",
-  tagline: "Premium desktop software for Windows.",
+  tagline: "Independent software, thoughtfully built for Windows.",
   description:
-    "Maximus Prime Software is an independent studio that designs and builds Windows applications — productivity tools, system utilities, and creative software focused on performance and usability.",
+    "Maximus Prime Software is the personal studio of an independent developer creating focused Windows applications.",
   url: "https://maximusprimesoftware.pages.dev",
-  /** Studio organization on GitHub */
+  /** Independent developer profile on GitHub */
   github: "https://github.com/MaximusPrime",
   githubHandle: "MaximusPrime",
-  /** Official studio contact */
+  /** Public studio contact */
   email: "maximusprimesoftware@gmail.com",
   /** Founder public profile (no personal email on the public site) */
   founder: {

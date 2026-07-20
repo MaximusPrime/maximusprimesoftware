@@ -692,10 +692,11 @@ export const projects: Project[] = [
     license: "GPL-3.0-or-later",
     platform: "Windows 10 / 11 (x64)",
     publisher: "Maximus Prime Software",
-    github: "https://github.com/MaximusPrime/PrimeVault",
+    github: "https://github.com/MaximusPrime/PrimeVaultPersonalSafe",
     githubPublic: true,
-    downloadUrl: "https://github.com/MaximusPrime/PrimeVault/releases",
+    downloadUrl: "https://github.com/MaximusPrime/PrimeVaultPersonalSafe/releases",
     downloadLabel: "Releases",
+    website: "https://primevault.pages.dev",
     cover: "/products/primevault/mockup_windows_panel.png",
     logo: "/products/primevault/logo.png",
     gallery: [

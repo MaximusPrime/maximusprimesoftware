@@ -10,20 +10,20 @@ export const ui = {
     "nav.menu": "Open menu",
     "nav.language": "Language",
 
-    "site.tagline": "Premium desktop software for Windows.",
+    "site.tagline": "Independent software, thoughtfully built for Windows.",
     "site.description":
-      "Maximus Prime Software is an independent studio that designs and builds Windows applications — productivity tools, system utilities, and creative software focused on performance and usability.",
+      "Maximus Prime Software is the independent practice of a solo developer, creating focused Windows applications with an emphasis on performance, clarity, and lasting quality.",
     "site.studio": "Studio",
     "site.footerBlurb":
-      "Independent studio building Windows software for productivity, system monitoring, audio, and everyday use.",
+      "A solo, independent software studio creating purposeful Windows applications.",
     "site.navigate": "Navigate",
     "site.connect": "Contact",
     "site.rights": "All rights reserved.",
     "site.crafted": "Independent software studio",
 
-    "home.badge": "Independent software studio",
-    "home.hero1": "Desktop software.",
-    "home.hero2": "Built with care.",
+    "home.badge": "Independent developer studio",
+    "home.hero1": "Independent software.",
+    "home.hero2": "Built with intent.",
     "home.explore": "Explore products",
     "home.github": "GitHub",
     "home.statProducts": "Products",
@@ -37,8 +37,8 @@ export const ui = {
     "home.flagshipBody":
       "Utilities, system tools, audio apps, and games designed for clear workflows and reliable performance.",
     "home.viewAll": "View all products →",
-    "home.howWeBuild": "Approach",
-    "home.principles": "How we work",
+    "home.howWeBuild": "Development principles",
+    "home.principles": "How each product is shaped",
     "home.p1Title": "Clear design",
     "home.p1Body":
       "Interfaces stay readable and purposeful — visual detail supports the task instead of competing with it.",
@@ -50,9 +50,9 @@ export const ui = {
       "Public repositories where appropriate, versioned releases, and product pages you can evaluate before installing.",
 
     "cta.kicker": "Open source",
-    "cta.title": "Follow Maximus Prime Software on GitHub",
+    "cta.title": "Follow the work on GitHub",
     "cta.body":
-      "Browse public repositories, download releases, and stay up to date with new products.",
+      "Explore public repositories, review releases, and follow the development of independent products.",
     "cta.github": "Visit GitHub",
     "cta.browse": "Browse products",
 
@@ -60,6 +60,10 @@ export const ui = {
     "products.title": "Products",
     "products.body":
       "Desktop utilities, system tools, audio software, and games from Maximus Prime Software.",
+    "products.turkiyeEdition": "Designed for Türkiye",
+    "products.specialProduct": "A product with a dedicated focus",
+    "products.specialProductBody": "Prime Vault is developed first for users in Türkiye, with its own product identity, roadmap, and independent website.",
+    "products.independentSite": "Dedicated website",
     "products.view": "View product",
     "products.available": "Available",
     "products.comingSoon": "Coming soon",
@@ -99,17 +103,17 @@ export const ui = {
     "products.galleryView": "view",
     "products.galleryViews": "views",
 
-    "about.kicker": "Studio",
+    "about.kicker": "Independent practice",
     "about.title": "About Maximus Prime Software",
     "about.intro":
-      "An independent software studio focused on Windows applications for productivity, system monitoring, audio, and interactive experiences.",
+      "A personal software studio and independent development practice focused on purposeful Windows applications.",
     "about.founder": "Founder",
     "about.role": "Computer Engineer",
     "about.founderBody":
-      "Maximus Prime Software is founded and led by Maximus Prime. The studio ships desktop tools under a single brand, with attention to performance, clarity, and long-term maintainability.",
+      "Maximus Prime Software is the personal studio of Maximus Prime, a computer engineer who independently designs, develops, documents, and maintains each product under one consistent identity.",
     "about.mission": "Mission",
     "about.missionBody":
-      "Deliver software with a clear purpose, refined interfaces, and reliable performance — products that feel finished and ready for daily use.",
+      "Create focused software with refined interfaces, dependable performance, and the discipline required for long-term daily use.",
     "about.what": "What we build",
     "about.w1": "Productivity utilities for daily workflows",
     "about.w2": "System and hardware monitoring tools",
@@ -119,7 +123,7 @@ export const ui = {
     "about.brandBody":
       "The gold-on-navy shield mark stands for protection and technical focus. Product interfaces follow the same visual language: dark surfaces, restrained accents, and readable typography.",
     "about.metaDesc":
-      "About Maximus Prime Software — founded by Maximus Prime. Independent studio building Windows desktop software.",
+      "Maximus Prime Software is the personal studio of independent developer and computer engineer Maximus Prime.",
 
     "contact.kicker": "Contact",
     "contact.title": "Contact",
@@ -153,20 +157,20 @@ export const ui = {
     "nav.menu": "Menüyü aç",
     "nav.language": "Dil",
 
-    "site.tagline": "Windows için premium masaüstü yazılımlar.",
+    "site.tagline": "Windows için özenle geliştirilen bağımsız yazılımlar.",
     "site.description":
-      "Maximus Prime Software, Windows uygulamaları tasarlayan ve geliştiren bağımsız bir stüdyodur — verimlilik araçları, sistem yazılımları ve yaratıcı uygulamalar; performans ve kullanılabilirlik odaklıdır.",
+      "Maximus Prime Software, tek bir geliştiricinin yönettiği bağımsız bir üretim stüdyosudur. Windows uygulamaları; performans, yalınlık ve uzun ömürlü kullanım odağıyla tasarlanır.",
     "site.studio": "Stüdyo",
     "site.footerBlurb":
-      "Verimlilik, sistem izleme, ses ve günlük kullanım için Windows yazılımları üreten bağımsız stüdyo.",
+      "Amacı net Windows uygulamaları geliştiren kişisel ve bağımsız yazılım stüdyosu.",
     "site.navigate": "Menü",
     "site.connect": "İletişim",
     "site.rights": "Tüm hakları saklıdır.",
-    "site.crafted": "Bağımsız yazılım stüdyosu",
+    "site.crafted": "Bağımsız geliştirici stüdyosu",
 
-    "home.badge": "Bağımsız yazılım stüdyosu",
-    "home.hero1": "Masaüstü yazılım.",
-    "home.hero2": "Özenle geliştirildi.",
+    "home.badge": "Bağımsız geliştirici stüdyosu",
+    "home.hero1": "Bağımsız yazılım.",
+    "home.hero2": "Bilinçli tasarım.",
     "home.explore": "Ürünleri keşfet",
     "home.github": "GitHub",
     "home.statProducts": "Ürün",
@@ -180,8 +184,8 @@ export const ui = {
     "home.flagshipBody":
       "Net iş akışları ve güvenilir performans için tasarlanmış yardımcılar, sistem araçları, ses uygulamaları ve oyunlar.",
     "home.viewAll": "Tüm ürünler →",
-    "home.howWeBuild": "Yaklaşım",
-    "home.principles": "Nasıl çalışıyoruz",
+    "home.howWeBuild": "Geliştirme ilkeleri",
+    "home.principles": "Her ürün nasıl şekilleniyor",
     "home.p1Title": "Net tasarım",
     "home.p1Body":
       "Arayüzler okunaklı ve amaca yönelik kalır — görsel detay, görevin önüne geçmez.",
@@ -193,9 +197,9 @@ export const ui = {
       "Uygun yerlerde açık depolar, sürüm numaralı yayınlar ve kurulumdan önce değerlendirilebilir ürün sayfaları.",
 
     "cta.kicker": "Açık kaynak",
-    "cta.title": "Maximus Prime Software’i GitHub’da takip edin",
+    "cta.title": "Geliştirme sürecini GitHub’da takip edin",
     "cta.body":
-      "Herkese açık depoları inceleyin, sürümleri indirin ve yeni ürünlerden haberdar olun.",
+      "Açık depoları inceleyin, sürümleri değerlendirin ve bağımsız ürünlerin gelişimini takip edin.",
     "cta.github": "GitHub’a git",
     "cta.browse": "Ürünlere göz at",
 
@@ -203,6 +207,10 @@ export const ui = {
     "products.title": "Ürünler",
     "products.body":
       "Maximus Prime Software’den masaüstü yardımcıları, sistem araçları, ses yazılımları ve oyunlar.",
+    "products.turkiyeEdition": "Türkiye için geliştirildi",
+    "products.specialProduct": "Kendine özgü bir ürün",
+    "products.specialProductBody": "Prime Vault; kendi ürün kimliği, yol haritası ve bağımsız web sitesiyle ilk olarak Türkiye'deki kullanıcılar için geliştiriliyor.",
+    "products.independentSite": "Özel ürün sitesi",
     "products.view": "Ürünü gör",
     "products.available": "Yayında",
     "products.comingSoon": "Yakında",
@@ -242,17 +250,17 @@ export const ui = {
     "products.galleryView": "görünüm",
     "products.galleryViews": "görünüm",
 
-    "about.kicker": "Stüdyo",
+    "about.kicker": "Bağımsız üretim",
     "about.title": "Maximus Prime Software hakkında",
     "about.intro":
-      "Verimlilik, sistem izleme, ses ve etkileşimli deneyimler için Windows uygulamalarına odaklanan bağımsız bir yazılım stüdyosu.",
+      "Amacı net Windows uygulamalarına odaklanan kişisel bir yazılım stüdyosu ve bağımsız geliştirme pratiği.",
     "about.founder": "Kurucu",
     "about.role": "Bilgisayar Mühendisi",
     "about.founderBody":
-      "Maximus Prime Software, Maximus Prime tarafından kuruldu ve yönetiliyor. Stüdyo, performans, netlik ve sürdürülebilirliğe önem vererek masaüstü araçlarını tek bir marka altında yayınlar.",
+      "Maximus Prime Software, bilgisayar mühendisi Maximus Prime’ın kişisel stüdyosudur. Her ürünün tasarımı, geliştirmesi, dokümantasyonu ve uzun vadeli bakımı bağımsız olarak, tek ve tutarlı bir kimlik altında yürütülür.",
     "about.mission": "Misyon",
     "about.missionBody":
-      "Net amaçlı, rafine arayüzlü ve güvenilir performanslı yazılım sunmak — günlük kullanıma hazır ürünler.",
+      "Net bir amaca, rafine bir arayüze ve güvenilir performansa sahip; günlük kullanımda kalıcı değer üreten yazılımlar geliştirmek.",
     "about.what": "Ne üretiyoruz",
     "about.w1": "Günlük iş akışları için verimlilik araçları",
     "about.w2": "Sistem ve donanım izleme araçları",
@@ -262,12 +270,12 @@ export const ui = {
     "about.brandBody":
       "Lacivert üzerinde altın kalkan işareti koruma ve teknik odağı temsil eder. Ürün arayüzleri aynı görsel dili izler: koyu yüzeyler, ölçülü vurgular ve okunaklı tipografi.",
     "about.metaDesc":
-      "Maximus Prime Software hakkında — kurucu Maximus Prime. Windows masaüstü yazılımı üreten bağımsız stüdyo.",
+      "Maximus Prime Software, bağımsız geliştirici ve bilgisayar mühendisi Maximus Prime’ın kişisel yazılım stüdyosudur.",
 
     "contact.kicker": "İletişim",
     "contact.title": "İletişim",
     "contact.body":
-      "Ürün geri bildirimi, iş birliği, basın veya destek talepleri için aşağıdaki kanallardan ulaşabilirsiniz.",
+      "Ürün geri bildirimi, bağımsız proje iş birlikleri, basın veya destek konuları için aşağıdaki kanallardan iletişim kurabilirsiniz.",
     "contact.email": "E-posta",
     "contact.founder": "Kurucu",
     "contact.emailBody": "Ürün ve iş talepleri için tercih edilen kanal.",
@@ -342,6 +350,10 @@ export const ui = {
     "products.title": "产品",
     "products.body":
       "Maximus Prime Software 的桌面工具、系统软件、音频应用与游戏。",
+    "products.turkiyeEdition": "为土耳其设计",
+    "products.specialProduct": "拥有独立定位的产品",
+    "products.specialProductBody": "Prime Vault 首先面向土耳其用户开发，拥有独立的产品身份、路线图和官方网站。",
+    "products.independentSite": "独立产品网站",
     "products.view": "查看产品",
     "products.available": "已发布",
     "products.comingSoon": "即将推出",
