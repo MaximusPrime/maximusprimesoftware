@@ -48,6 +48,13 @@ export const ui = {
     "home.p3Title": "Transparent delivery",
     "home.p3Body":
       "Public repositories where appropriate, versioned releases, and product pages you can evaluate before installing.",
+    "home.identityKicker": "Personal studio",
+    "home.identityTitle": "One developer. One consistent product vision.",
+    "home.identityBody": "Maximus Prime Software is the personal studio of computer engineer Maximus Prime. Product design, development, testing, documentation, and long-term maintenance are carried out independently under one focused identity.",
+    "home.identityCta": "Discover the studio",
+    "home.currentKicker": "Currently in development",
+    "home.currentBody": "A precise Windows monitoring experience for hardware metrics, FPS analytics, desktop widgets, and remote dashboards.",
+    "home.currentCta": "Explore PrimeMonitor",
 
     "cta.kicker": "Open source",
     "cta.title": "Follow the work on GitHub",
@@ -195,6 +202,13 @@ export const ui = {
     "home.p3Title": "Şeffaf teslimat",
     "home.p3Body":
       "Uygun yerlerde açık depolar, sürüm numaralı yayınlar ve kurulumdan önce değerlendirilebilir ürün sayfaları.",
+    "home.identityKicker": "Kişisel stüdyo",
+    "home.identityTitle": "Tek geliştirici. Tutarlı bir ürün yaklaşımı.",
+    "home.identityBody": "Maximus Prime Software, bilgisayar mühendisi Maximus Prime’ın kişisel yazılım stüdyosudur. Ürün tasarımı, geliştirme, test, dokümantasyon ve uzun vadeli bakım süreçleri tek ve odaklı bir kimlik altında bağımsız olarak yürütülür.",
+    "home.identityCta": "Stüdyoyu tanı",
+    "home.currentKicker": "Şu anda geliştiriliyor",
+    "home.currentBody": "Donanım metrikleri, FPS analizi, masaüstü araçları ve uzaktan panel için hassas bir Windows izleme deneyimi.",
+    "home.currentCta": "PrimeMonitor’ı keşfet",
 
     "cta.kicker": "Açık kaynak",
     "cta.title": "Geliştirme sürecini GitHub’da takip edin",
@@ -339,6 +353,13 @@ export const ui = {
     "home.p2Body": "面向 Windows 工作流：键盘友好、托盘友好、日常使用低摩擦。",
     "home.p3Title": "透明交付",
     "home.p3Body": "在合适时公开仓库、带版本的发布，以及安装前可评估的产品页。",
+    "home.identityKicker": "个人工作室",
+    "home.identityTitle": "一位开发者，一套一致的产品理念。",
+    "home.identityBody": "Maximus Prime Software 是计算机工程师 Maximus Prime 的个人软件工作室。产品设计、开发、测试、文档与长期维护均在统一而专注的身份下独立完成。",
+    "home.identityCta": "了解工作室",
+    "home.currentKicker": "正在开发",
+    "home.currentBody": "面向 Windows 的精准监控体验，涵盖硬件指标、FPS 分析、桌面组件与远程仪表板。",
+    "home.currentCta": "探索 PrimeMonitor",
 
     "cta.kicker": "开源",
     "cta.title": "在 GitHub 关注 Maximus Prime Software",
