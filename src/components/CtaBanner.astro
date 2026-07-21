@@ -25,19 +25,19 @@ const t = useTranslations(lang);
     </p>
     <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
       <a
-        href={site.github}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={localePath("/projects", lang)}
         class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 px-5 py-3 text-sm font-semibold text-navy-950 shadow-[0_8px_30px_rgba(212,175,55,0.25)] transition hover:brightness-110"
       >
-        {t("cta.github")}
+        {t("cta.browse")}
         <span aria-hidden="true">→</span>
       </a>
       <a
-        href={localePath("/projects", lang)}
+        href={site.github}
+        target="_blank"
+        rel="noopener noreferrer"
         class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold-500/30 hover:bg-white/10"
       >
-        {t("cta.browse")}
+        {t("cta.github")}
       </a>
     </div>
   </div>

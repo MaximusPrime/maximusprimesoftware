@@ -56,12 +56,12 @@ export const ui = {
     "home.currentBody": "A precise Windows monitoring experience for hardware metrics, FPS analytics, desktop widgets, and remote dashboards.",
     "home.currentCta": "Explore PrimeMonitor",
 
-    "cta.kicker": "Open source",
-    "cta.title": "Follow the work on GitHub",
+    "cta.kicker": "Independent Portfolio",
+    "cta.title": "Explore the Windows Product Suite",
     "cta.body":
-      "Explore public repositories, review releases, and follow the development of independent products.",
-    "cta.github": "Visit GitHub",
-    "cta.browse": "Browse products",
+      "Discover high-performance desktop utilities, monitoring systems, audio software, and security-focused applications.",
+    "cta.github": "GitHub Studio ↗",
+    "cta.browse": "Browse All Products",
 
     "products.kicker": "Catalog",
     "products.title": "Products",
@@ -210,12 +210,12 @@ export const ui = {
     "home.currentBody": "Donanım metrikleri, FPS analizi, masaüstü araçları ve uzaktan panel için hassas bir Windows izleme deneyimi.",
     "home.currentCta": "PrimeMonitor’ı keşfet",
 
-    "cta.kicker": "Açık kaynak",
-    "cta.title": "Geliştirme sürecini GitHub’da takip edin",
+    "cta.kicker": "Bağımsız Yazılım Portföyü",
+    "cta.title": "Windows Ürün Koleksiyonunu Keşfedin",
     "cta.body":
-      "Açık depoları inceleyin, sürümleri değerlendirin ve bağımsız ürünlerin gelişimini takip edin.",
-    "cta.github": "GitHub’a git",
-    "cta.browse": "Ürünlere göz at",
+      "Yüksek performanslı masaüstü araçlarını, donanım izleme sistemlerini, ses yazılımlarını ve güvenli uygulamaları inceleyin.",
+    "cta.github": "GitHub Stüdyosu ↗",
+    "cta.browse": "Tüm Ürünleri İnceleyin",
 
     "products.kicker": "Katalog",
     "products.title": "Ürünler",
@@ -361,11 +361,12 @@ export const ui = {
     "home.currentBody": "面向 Windows 的精准监控体验，涵盖硬件指标、FPS 分析、桌面组件与远程仪表板。",
     "home.currentCta": "探索 PrimeMonitor",
 
-    "cta.kicker": "开源",
-    "cta.title": "在 GitHub 关注 Maximus Prime Software",
-    "cta.body": "浏览公开仓库、下载发布版本，了解新产品动态。",
-    "cta.github": "访问 GitHub",
-    "cta.browse": "浏览产品",
+    "cta.kicker": "独立软件作品集",
+    "cta.title": "探索 Windows 独立产品系列",
+    "cta.body":
+      "了解高性能桌面工具、硬件监控系统、音频软件与专注于隐私与安全的应用程序。",
+    "cta.github": "GitHub 工作室 ↗",
+    "cta.browse": "浏览全部产品",
 
     "products.kicker": "目录",
     "products.title": "产品",
