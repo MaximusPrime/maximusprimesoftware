@@ -16,7 +16,7 @@ export function getClipBoardPrimeCopy(lang: Lang): ProductCopy {
       heroSub: "Pano geçmişinizi yerel SQLite veritabanında saklayın, pencere değiştirmeden Win32 SendInput ile doğrudan yapıştırın ve içeriklerinizi kategorize notlara dönüştürün.",
       windowsBtn: "Windows Kurulumu (.exe)",
       portableBtn: "Taşınabilir Sürüm (.exe)",
-      websiteBtn: "Official Web Site (github.io)",
+      websiteBtn: "Official Web Site",
       githubBtn: "GitHub Repository",
     };
   }
@@ -26,7 +26,7 @@ export function getClipBoardPrimeCopy(lang: Lang): ProductCopy {
       heroSub: "在本地 SQLite 数据库中静默记录剪贴板历史，通过 Win32 SendInput 无缝粘贴，并将内容转换为分类笔记。",
       windowsBtn: "Windows 安装包 (.exe)",
       portableBtn: "便携版 (.exe)",
-      websiteBtn: "在线官方网站 (github.io)",
+      websiteBtn: "Official Web Site",
       githubBtn: "GitHub 源代码",
     };
   }
@@ -35,7 +35,7 @@ export function getClipBoardPrimeCopy(lang: Lang): ProductCopy {
     heroSub: "Store clipboard history locally in SQLite, paste into active windows instantly via Win32 SendInput, and convert items into an organized notes workspace.",
     windowsBtn: "Windows Setup (.exe)",
     portableBtn: "Portable Edition (.exe)",
-    websiteBtn: "Official Web Site (github.io)",
+    websiteBtn: "Official Web Site",
     githubBtn: "GitHub Repository",
   };
 }
