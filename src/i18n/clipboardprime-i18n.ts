@@ -14,7 +14,7 @@ export function getClipBoardPrimeCopy(lang: Lang): ProductCopy {
     return {
       heroKicker: "Windows İçin Hızlı, Güvenli ve Klavye Odaklı Pano Yöneticisi",
       heroSub: "Pano geçmişinizi yerel SQLite veritabanında saklayın, pencere değiştirmeden Win32 SendInput ile doğrudan yapıştırın ve içeriklerinizi kategorize notlara dönüştürün.",
-      windowsBtn: "Windows Kurulumu (.exe)",
+      windowsBtn: "Windows",
       portableBtn: "Taşınabilir Sürüm (.exe)",
       websiteBtn: "Resmi Web Sitesi",
       githubBtn: "GitHub Deposu",
@@ -24,7 +24,7 @@ export function getClipBoardPrimeCopy(lang: Lang): ProductCopy {
     return {
       heroKicker: "适用于 Windows 的快速、安全、键盘驱动的剪贴板管理器",
       heroSub: "在本地 SQLite 数据库中静默记录剪贴板历史，通过 Win32 SendInput 无缝粘贴，并将内容转换为分类笔记。",
-      windowsBtn: "Windows 安装包 (.exe)",
+      windowsBtn: "Windows",
       portableBtn: "便携版 (.exe)",
       websiteBtn: "Official Web Site",
       githubBtn: "GitHub 源代码",
@@ -33,7 +33,7 @@ export function getClipBoardPrimeCopy(lang: Lang): ProductCopy {
   return {
     heroKicker: "Fast, Private, Keyboard-Driven Clipboard Manager for Windows",
     heroSub: "Store clipboard history locally in SQLite, paste into active windows instantly via Win32 SendInput, and convert items into an organized notes workspace.",
-    windowsBtn: "Windows Setup (.exe)",
+    windowsBtn: "Windows",
     portableBtn: "Portable Edition (.exe)",
     websiteBtn: "Official Web Site",
     githubBtn: "GitHub Repository",
