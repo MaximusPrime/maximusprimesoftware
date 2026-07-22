@@ -42,17 +42,17 @@ const carouselItems = [...projects, ...projects, ...projects];
       {carouselItems.map((project, index) => (
         <a
           href={productHref(project.slug)}
-          class="carousel-card group relative w-80 shrink-0 rounded-2xl gold-border glass p-6 transition-all duration-300 hover:-translate-y-2 hover:border-gold-500/50 hover:bg-navy-900/90 hover:shadow-[0_16px_48px_rgba(212,175,55,0.2)]"
+          class="carousel-card group relative w-80 shrink-0 overflow-hidden rounded-3xl border border-white/15 bg-navy-900/70 p-6 transition-all duration-300 hover:-translate-y-2 hover:border-gold-500/40 hover:bg-navy-900/90 hover:shadow-[0_16px_50px_rgba(212,175,55,0.18)]"
           aria-label={project.name}
           draggable="false"
         >
-          <!-- Accent Glow -->
-          <div class={`pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br ${project.accent} opacity-60 transition duration-300 group-hover:opacity-100`} aria-hidden="true"></div>
+          <!-- Shared studio surface -->
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent-blue/10 via-transparent to-gold-500/10 opacity-60 transition duration-300 group-hover:opacity-100" aria-hidden="true"></div>
           <div class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-20 w-40 rounded-full bg-gold-400/15 blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></div>
 
           <div class="relative">
             <div class="mb-4 flex items-center justify-between gap-3">
-              <div class="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-navy-950/70 text-gold-400 shadow-inner transition duration-300 group-hover:scale-105 group-hover:border-gold-500/40">
+              <div class="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-gold-500/20 bg-navy-950/80 text-gold-400 shadow-inner transition duration-300 group-hover:scale-105 group-hover:border-gold-500/40">
                 {project.logo ? (
                   <img src={project.logo} alt="" class="h-full w-full object-cover" width="44" height="44" loading="lazy" draggable="false" />
                 ) : (

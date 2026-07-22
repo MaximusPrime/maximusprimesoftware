@@ -167,7 +167,7 @@ export const projects: Project[] = [
     description:
       "A local-first, sandbox-secured clipboard manager and notes workspace. Combines persistence, smart categorization, color-coded notes, safe storage encryption, and native Windows paste automation.",
     longDescription:
-      "ClipBoardPrime is a professional-grade clipboard manager and notes workspace engineered specifically for Windows workflows. It quietly monitors and records text, rich HTML, URLs, email addresses, code snippets, and images in a secure local database. With hover-to-focus cards, robust keyboard shortcuts, Space-bar quick previews, and native Win32 SendInput integration, it allows you to capture and paste elements instantly without breaking your creative flow. All data is sandboxed, context-isolated, and locally encrypted using hardware-backed OS credentials.",
+      "ClipBoardPrime is a professional-grade clipboard manager and notes workspace engineered specifically for Windows workflows. It quietly monitors and records text, rich HTML, URLs, email addresses, code snippets, and images in a local SQLite database. With hover-to-focus cards, robust keyboard shortcuts, Space-bar quick previews, and native Win32 SendInput integration, it allows you to capture and paste elements instantly without breaking your creative flow. Its renderer is sandboxed and context-isolated; detected sensitive content is masked and encrypted with keys protected by the operating-system account.",
     features: [
       "Monitors text, rich HTML, URLs, emails, code snippets, and images",
       "Smart duplicate detection: moves recurring items to top to prevent heap bloat",
@@ -191,7 +191,7 @@ export const projects: Project[] = [
       {
         title: "OS-Level Encryption Wrapper",
         description:
-          "Secures local clipboard assets with AES-256-GCM, wrapping encryption keys using Windows dpapi via Electron safeStorage.",
+          "Encrypts detected sensitive clipboard content with AES-256-GCM and protects the encryption key through Electron safeStorage backed by Windows DPAPI.",
       },
       {
         title: "Intelligent Notes Workspace",
@@ -228,7 +228,7 @@ export const projects: Project[] = [
     distribution: [
       "Windows Setup Installer (.exe)",
       "Portable Edition (stores database and images in local /data folder)",
-      "Automatic updates via GitHub releases integration",
+      "Installer and portable builds distributed through GitHub Releases",
     ],
     controls: [
       { label: "Global toggle", value: "Ctrl + Shift + V (Customizable)" },
@@ -318,7 +318,7 @@ export const projects: Project[] = [
       "Standard user privileges (no Administrator rights needed)",
       "System language packs recommended for offline OCR accuracy",
     ],
-    languages: ["English", "Turkish", "Simplified Chinese", "Traditional Chinese", "German", "Japanese", "Korean", "French", "Spanish", "Italian", "Portuguese", "Russian", "Arabic", "Hebrew"],
+    languages: ["English", "Turkish", "Simplified Chinese", "Traditional Chinese", "German", "Japanese", "Korean", "French", "Spanish", "Italian", "Portuguese (Portugal)", "Portuguese (Brazil)", "Russian", "Norwegian Bokmål", "Norwegian Nynorsk", "Persian", "Ukrainian", "Arabic", "Hebrew"],
     distribution: [
       "Self-contained executable (runs instantly without installation)",
       "System tray resident setup",
@@ -374,7 +374,7 @@ export const projects: Project[] = [
       {
         title: "Privacy-Centric Routing",
         description:
-          "Excludes screenshot uploads. Extracted text is either translated on-device (offline mode) or sent as sanitized strings via HTTPS (free mode).",
+          "Excludes screenshot uploads. Extracted text is either translated on-device in offline mode or sent over HTTPS in free web mode.",
       },
       {
         title: "Multi-Script OCR",
@@ -436,7 +436,7 @@ export const projects: Project[] = [
     name: "PrimeMix",
     tagline: "High-performance ambient sound mixer, custom audio importer, and focus timer.",
     description:
-      "A local-first, distraction-free ambient mixer. Play up to three tracks simultaneously, build a custom soundboard with automatic metadata extraction, and work or relax with integrated Pomodoro & sleep timers.",
+      "A local-first, distraction-free ambient mixer. Play up to three tracks simultaneously, organize your own audio library with editable titles, categories, and cover art, and work or relax with integrated Pomodoro and sleep timers.",
     longDescription:
       "PrimeMix is a premium desktop ambient mixer designed to enhance focus, relaxation, and sleep. Unlike streaming services, it runs entirely on-device, offering zero telemetry and full privacy. It allows you to import and catalog custom audio files (MP3, WAV, OGG, FLAC, M4A), mixing up to three ambient beds simultaneously with independent volume sliders and smooth fading. Complete with a mini player mode, customizable covers, a 25/5 Pomodoro focus timer, a sleep timer, and seamless Windows tray integration, PrimeMix is the ultimate workspace audio engine.",
     features: [
@@ -621,7 +621,7 @@ export const projects: Project[] = [
     features: [
       "Double-entry bookkeeping automatically mapping every transaction",
       "Multi-account management: cash, bank, credit cards, investments, and debts",
-      "Multi-currency support for TL, USD, and EUR with daily exchange rates",
+      "Multi-currency accounts for TRY, USD, EUR, GBP, and gold representations",
       "Debt and credit tracking with interest, partial payments, and FX conversion",
       "Advanced visual reports: monthly summaries, category analysis, and trend charts",
       "Recurring transaction scheduling with smart alerts and offline execution",
@@ -630,7 +630,7 @@ export const projects: Project[] = [
       "Zero-knowledge security: client-side AES-256 encryption & offline-first data",
       "Clean UI: elegant gold and navy dark mode optimized for readability",
       "Export reports to professional PDF and Excel formats",
-      "Digital receipt archive backing up raw receipt images with transactions"
+      "Privacy view for hiding sensitive financial amounts on screen"
     ],
     capabilities: [
       {
@@ -656,7 +656,7 @@ export const projects: Project[] = [
     ],
     highlights: [
       "Version 2.5.0 Platinum",
-      "Zero Telemetry & Cloud Silos",
+      "Local-First Primary Workspace",
       "End-to-End Encryption",
       "Double-Entry Architecture"
     ],
@@ -674,11 +674,11 @@ export const projects: Project[] = [
       "Active internet connection only for real-time cloud sync",
       "Standard user account (no admin elevation required)"
     ],
-    languages: ["Turkish", "English"],
+    languages: ["Turkish"],
     distribution: [
       "Windows Portable Edition & Setup Installer",
       "Source code and release artifacts through GitHub",
-      "Encrypted Sync via Supabase EU Infrastructure"
+      "Optional encrypted synchronization through Supabase"
     ],
     controls: [
       { label: "Main Navigation", value: "Sidebar click / Tab switcher" },

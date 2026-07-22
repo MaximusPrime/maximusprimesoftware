@@ -4,8 +4,8 @@ import type { ProductCopy } from "./clipboardprime-i18n";
 export function getPrimeMixCopy(lang: Lang): ProductCopy {
   if (lang === "tr") {
     return {
-      heroKicker: "Masaüstü Ses Mikseri, Ortam Sesleri ve Medya Kontrolü",
-      heroSub: "Sistem tepsisinden tek tıkla çalışan, ortam sesleri üreten ve medya tuşlarını yöneten ses asistanı.",
+      heroKicker: "Odaklanma, Dinlenme ve Uyku İçin Ortam Sesi Mikseri",
+      heroSub: "Kendi ses dosyalarınızı içe aktarın, üç sesi aynı anda bağımsız olarak miksleyin; Pomodoro, uyku zamanlayıcısı ve mini oynatıcıyla kişisel atmosferinizi oluşturun.",
       windowsBtn: "Windows",
       portableBtn: "Taşınabilir Sürüm (.exe)",
       websiteBtn: "Ürün Dokümanları",
@@ -14,8 +14,8 @@ export function getPrimeMixCopy(lang: Lang): ProductCopy {
   }
   if (lang === "zh") {
     return {
-      heroKicker: "桌面音频混音器、环境音效与媒体控制",
-      heroSub: "从系统托盘一键调出的轻量级音频伴侣，支持环境音合成与 Windows 媒体键集成。",
+      heroKicker: "用于专注、放松与睡眠的环境音混音器",
+      heroSub: "导入自己的音频文件，独立控制并同时混合最多三路声音，搭配番茄钟、睡眠定时器和迷你播放器打造个人氛围。",
       windowsBtn: "Windows",
       portableBtn: "便携版 (.exe)",
       websiteBtn: "产品文档",
@@ -23,8 +23,8 @@ export function getPrimeMixCopy(lang: Lang): ProductCopy {
     };
   }
   return {
-    heroKicker: "Desktop Audio Mixer, Ambient Sounds & Media Control",
-    heroSub: "Lightweight audio companion accessible from system tray featuring ambient sound synthesis and multimedia key integration.",
+    heroKicker: "Ambient Sound Mixer for Focus, Relaxation & Sleep",
+    heroSub: "Import your own audio, independently mix up to three sounds, and shape a personal atmosphere with Pomodoro and sleep timers plus an always-on-top mini player.",
     windowsBtn: "Windows",
     portableBtn: "Portable Edition (.exe)",
     websiteBtn: "Product Docs",

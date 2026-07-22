@@ -161,7 +161,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "Verimlilik",
       tagline: "Windows için yüksek performanslı, güvenli ve klavye odaklı pano yöneticisi.",
       description:
-        "Yerel depolamalı, korumalı pano yöneticisi ve not çalışma alanı. Kalıcı pano geçmişini, akıllı kategorizasyonu, şifreli veri güvenliğini ve yerel Windows yapıştırma otomasyonunu bir araya getirir.",
+        "Yerel depolamalı, korumalı pano yöneticisi ve not çalışma alanı. Kalıcı pano geçmişini, akıllı kategorizasyonu, hassas içerik korumasını ve yerel Windows yapıştırma otomasyonunu bir araya getirir.",
       longDescription:
         "ClipBoardPrime, Windows için pano geçmişi ve not çalışma alanıdır. Kopyaladığınız metinleri, biçimlendirilmiş içerikleri, bağlantıları, e-posta adreslerini, kod parçalarını ve görselleri cihazınızdaki veritabanında saklar. Klavye kısayolları ve hızlı önizleme sayesinde kayıtlarınıza ulaşabilir, seçtiğiniz içeriği doğrudan açık uygulamaya yapıştırabilirsiniz. Hassas içerikler işletim sisteminin korumalı anahtarlarıyla cihazınızda şifrelenir.",
       features: [
@@ -172,7 +172,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Tam uzunluktaki metinleri ve görselleri seçmek, kopyalamak veya düzenlemek için Space tuşuyla hızlı önizleme",
         "Uygulama bölümlerini ayıran ve yalnızca izin verilen işlemlere erişim sağlayan güvenli çalışma yapısı",
         "Hassas veri maskeleme: ödeme kartlarını, API anahtarlarını, JWT'leri ve TC Kimlik Numaralarını otomatik olarak algılar ve maskeler",
-        "Electron safeStorage API'si aracılığıyla AES-256-GCM kullanan işletim sistemi düzeyinde yerel veritabanı şifrelemesi",
+        "Algılanan hassas içerikleri AES-256-GCM ile şifreleyen ve anahtarı Electron safeStorage ile koruyan güvenlik katmanı",
         "scrypt anahtar türetme ve AES-256-GCM kullanan şifre korumalı yedekler (.cpbackup)",
         "Aktif monitörün içinde konumunu güvenli bir şekilde hatırlayan ve geri yükleyen duyarlı, cam efektli arayüz",
         "Özelleştirilebilir global kısayol (varsayılan Ctrl+Shift+V) ve derin klavye navigasyon desteği",
@@ -187,7 +187,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         {
           title: "İşletim Sistemi Seviyesinde Şifreleme",
           description:
-            "Yerel pano verilerini AES-256-GCM ile korur ve şifreleme anahtarlarını Electron safeStorage (Windows DPAPI) aracılığıyla işletim sistemi kimlik bilgileriyle sarar.",
+            "Algılanan hassas pano içeriklerini AES-256-GCM ile şifreler ve anahtarı Electron safeStorage (Windows DPAPI) aracılığıyla korur.",
         },
         {
           title: "Akıllı Not Çalışma Alanı",
@@ -222,7 +222,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       distribution: [
         "Windows Kurulum Sihirbazı (.exe)",
         "Taşınabilir Sürüm (veritabanını ve görselleri yerel /data klasöründe saklar)",
-        "GitHub sürümleri entegrasyonu ile otomatik güncellemeler",
+        "Kurulum ve taşınabilir paketlerin GitHub Releases üzerinden dağıtımı",
       ],
       controls: [
         { label: "Global Pencere", value: "Ctrl + Shift + V (Özelleştirilebilir)" },
@@ -238,9 +238,9 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "效率",
       tagline: "面向 Windows 的高性能、安全且键盘驱动的剪贴板管理器。",
       description:
-        "本地优先、沙盒安全的剪贴板管理器与个人笔记空间。集成了历史持久化、智能分类、加密数据安全保护以及原生 Windows 粘贴自动化。",
+        "本地优先、沙盒安全的剪贴板管理器与个人笔记空间，集成历史记录、智能分类、敏感内容保护与原生 Windows 粘贴自动化。",
       longDescription:
-        "ClipBoardPrime 是一款专为 Windows 工作流设计的专业级剪贴板管理器和笔记工作区。它在本地安全数据库中默默监控并记录文本、富 HTML、URL、邮箱地址、代码片段和图像。借助悬停聚焦卡片、丰富的键盘快捷键、空格键快速预览以及原生 Win32 SendInput 粘贴自动化，您无需切换窗口即可立即捕获和粘贴内容。所有数据均经过沙盒隔离与上下文保护，并使用硬件支持的操作系统凭据（safeStorage DPAPI）在本地进行 AES-256-GCM 加密。",
+        "ClipBoardPrime 是一款专为 Windows 工作流设计的剪贴板管理器和笔记工作区。它在本地 SQLite 数据库中记录文本、富 HTML、URL、邮箱地址、代码片段和图像。借助键盘快捷键、快速预览和原生 Win32 SendInput，可将历史内容直接粘贴到活动应用。渲染器采用沙盒与上下文隔离；检测到的敏感内容会使用 AES-256-GCM 加密，密钥由 Windows DPAPI 支持的 safeStorage 保护。",
       features: [
         "监控文本、富 HTML、URL、邮箱地址、代码片段和图像",
         "智能重复检测：将常用项目移至顶部以防止堆内存膨胀",
@@ -249,7 +249,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "使用空格键快速预览以选择、复制或编辑全文文本和图像条目",
         "安全优先架构：Electron 沙盒、严格的上下文隔离以及白名单 IPC 预加载边界",
         "敏感数据防护：自动检测并遮蔽信用卡号、API 密钥、JWT 和土耳其身份证号",
-        "使用 Electron safeStorage API 通过 AES-256-GCM 算法进行操作系统级本地数据库加密",
+        "使用 AES-256-GCM 加密检测到的敏感内容，并通过 Electron safeStorage 保护密钥",
         "使用 scrypt 密钥派生和 AES-256-GCM 的受密码保护加密备份 (.cpbackup)",
         "自适应、响应式的玻璃拟态界面，可安全地在活动显示器内恢复其位置与大小",
         "自定义全局快捷键（默认 Ctrl+Shift+V）与深度键盘驱动导航支持",
@@ -264,7 +264,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         {
           title: "系统级加密外壳",
           description:
-            "使用 AES-256-GCM 算法保护本地剪贴板 data，并使用 Windows DPAPI 通过 Electron safeStorage 加密包装密钥。",
+            "使用 AES-256-GCM 加密检测到的敏感剪贴板内容，并通过 Windows DPAPI 支持的 Electron safeStorage 保护密钥。",
         },
         {
           title: "智能笔记工作区",
@@ -299,7 +299,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       distribution: [
         "Windows 安装向导 (.exe)",
         "便携版（在本地 /data 文件夹中存储数据库和图像）",
-        "通过 GitHub Releases 集成的自动更新",
+        "安装版与便携版通过 GitHub Releases 分发",
       ],
       controls: [
         { label: "全局切换", value: "Ctrl + Shift + V（可自定义）" },
@@ -672,7 +672,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "音频",
       tagline: "高级环境音混音器、自定义音频导入器与专注时间管理器。",
       description:
-        "本地运行、免打扰的个人环境音工作室。混合自然、白噪音与音乐，支持自动提取元数据导入自定义曲目，并通过集成的 Pomodoro 和睡眠定时器优化工作效率。",
+        "本地运行、免打扰的个人环境音工作室。最多同时混合三路声音，使用可编辑标题、分类和封面整理个人音频库，并通过 Pomodoro 与睡眠定时器辅助专注和休息。",
       longDescription:
         "PrimeMix 是一款帮助您专注、放松和改善睡眠的 Windows 环境音混音器。它完全在本地运行，不收集使用数据，也不需要网络连接。您可以导入并整理自己的 MP3、WAV、OGG、FLAC 或 M4A 音频文件，同时混合最多三路声音并分别调整音量与淡入淡出效果。迷你播放器、封面设置、25/5 番茄钟、睡眠定时器和系统托盘控制让日常使用更方便。",
       features: [
@@ -874,7 +874,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       features: [
         "Her işlemi otomatik eşleyen çift taraflı muhasebe prensibi",
         "Çoklu hesap yönetimi: nakit, banka, kredi kartı, yatırım ve borçlar",
-        "TL, USD ve EUR için canlı kurlarla çoklu para birimi desteği",
+        "TRY, USD, EUR, GBP ve altın temsilleri için çoklu para birimi hesapları",
         "Faiz, kısmi ödemeler ve FX dönüşümlü borç ve alacak takibi",
         "Aylık özetler, kategori analizi ve trend grafiklerini barındıran gelişmiş raporlar",
         "Akıllı hatırlatıcılar ve çevrimdışı çalışma ile tekrarlayan işlem planlaması",
@@ -898,7 +898,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       ],
       highlights: [
         "Sürüm 2.5.0",
-        "Kullanım verisi toplamadan yerel çalışma",
+        "Yerel öncelikli birincil çalışma alanı",
         "Uçtan Uca Şifreleme",
         "Çift Taraflı Muhasebe Mimarisi",
       ],
@@ -932,7 +932,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       features: [
         "自动映射每笔交易的复式记账原理",
         "多账户管理：现金、银行、信用卡、投资与债务",
-        "支持 TL、USD 和 EUR 的多币种实时汇率",
+        "支持 TRY、USD、EUR、GBP 及黄金计价的多币种账户",
         "带利息、部分还款和外汇转换的债务与债权跟踪",
         "包含月度摘要、类别分析与趋势图的高级可视化报表",
         "带有智能提醒与离线执行的定期交易调度",
@@ -956,7 +956,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       ],
       highlights: [
         "版本 2.5.0 白金版",
-        "零遥测与云端数据孤岛",
+        "本地优先的主要工作空间",
         "端到端加密",
         "复式记账架构",
       ],

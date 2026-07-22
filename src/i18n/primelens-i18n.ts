@@ -4,8 +4,8 @@ import type { ProductCopy } from "./clipboardprime-i18n";
 export function getPrimeLensCopy(lang: Lang): ProductCopy {
   if (lang === "tr") {
     return {
-      heroKicker: "Masaüstü Ekran Bölgesi Yakalama ve Anlık Metin Tanıma (OCR)",
-      heroSub: "Ekranın herhangi bir bölgesini seçin, metinleri anında okuyun ve panoya kopyalayın.",
+      heroKicker: "Ekrandaki Metinleri Yerinde Çevirin",
+      heroSub: "Monitörünüzdeki veya aktif penceredeki metni yerel OCR ile algılayın; çeviriyi özgün ekran düzeninin üzerinde, tam yerinde görüntüleyin.",
       windowsBtn: "Windows",
       portableBtn: "Taşınabilir Sürüm (.exe)",
       websiteBtn: "Ürün Dokümanları",
@@ -14,8 +14,8 @@ export function getPrimeLensCopy(lang: Lang): ProductCopy {
   }
   if (lang === "zh") {
     return {
-      heroKicker: "桌面屏幕区域捕获与实时文本识别 (OCR)",
-      heroSub: "选择屏幕的任意区域，立即提取并识别其中的文本并自动复制到剪贴板。",
+      heroKicker: "直接在屏幕原位翻译文本",
+      heroSub: "使用本地 OCR 识别显示器或活动窗口中的文字，并将译文直接覆盖在原始屏幕布局的对应位置。",
       windowsBtn: "Windows",
       portableBtn: "便携版 (.exe)",
       websiteBtn: "产品文档",
@@ -23,8 +23,8 @@ export function getPrimeLensCopy(lang: Lang): ProductCopy {
     };
   }
   return {
-    heroKicker: "Desktop Screen Region Capture & Instant OCR",
-    heroSub: "Select any screen area to instantly extract, recognize, and copy text directly to your clipboard.",
+    heroKicker: "Translate On-Screen Text In Place",
+    heroSub: "Detect text on a monitor or active window with local OCR, then display the translation directly over its original position and layout.",
     windowsBtn: "Windows",
     portableBtn: "Portable Edition (.exe)",
     websiteBtn: "Product Docs",

@@ -4,8 +4,8 @@ import type { ProductCopy } from "./clipboardprime-i18n";
 export function getPrimeTranslateCopy(lang: Lang): ProductCopy {
   if (lang === "tr") {
     return {
-      heroKicker: "Anlık Pano Çevirisi, Win32 OCR ve Yapay Zeka Desteği",
-      heroSub: "Kopyalanan metinleri ve ekrandan yakalanan görselleri yerel Win32 OCR ve OpenAI / Gemini API ile anında çevirin.",
+      heroKicker: "Anlık Pano Çevirisi, Windows OCR ve Yapay Zeka Desteği",
+      heroSub: "Kopyalanan metinleri ve ekrandan yakalanan görselleri yerel Windows OCR ile algılayın; ücretsiz servisler veya OpenAI / Gemini desteğiyle çevirin.",
       windowsBtn: "Windows",
       portableBtn: "Taşınabilir Sürüm (.exe)",
       websiteBtn: "Ürün Dokümanları",
@@ -14,7 +14,7 @@ export function getPrimeTranslateCopy(lang: Lang): ProductCopy {
   }
   if (lang === "zh") {
     return {
-      heroKicker: "实时剪贴板翻译、Win32 OCR 与 AI 支持",
+      heroKicker: "实时剪贴板翻译、Windows OCR 与 AI 支持",
       heroSub: "结合全局热键、实时剪贴板监控、本地 Windows Media OCR 以及高级 OpenAI / Gemini API 支持的轻量级翻译助手。",
       windowsBtn: "Windows",
       portableBtn: "便携版 (.exe)",
@@ -23,7 +23,7 @@ export function getPrimeTranslateCopy(lang: Lang): ProductCopy {
     };
   }
   return {
-    heroKicker: "Real-time Clipboard Translation, Win32 OCR & AI Power",
+    heroKicker: "Real-time Clipboard Translation, Windows OCR & AI Power",
     heroSub: "Lightweight translation companion integrating global hotkeys, real-time clipboard monitoring, local Windows Media OCR, and advanced OpenAI / Gemini API support.",
     windowsBtn: "Windows",
     portableBtn: "Portable Edition (.exe)",

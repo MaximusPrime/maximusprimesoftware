@@ -5,6 +5,8 @@
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductGallery from "../components/ProductGallery.astro";
+import ProductFeatureGrid from "../components/ProductFeatureGrid.astro";
+import ProductControlGrid from "../components/ProductControlGrid.astro";
 import type { Lang } from "../i18n/config";
 import { getPrimeMixCopy } from "../i18n/primemix-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
@@ -126,18 +128,7 @@ const gallery = [
         </h2>
       </div>
 
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {project.features.map((feat) => (
-          <div class="glass gold-border rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:bg-navy-900/80 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 mb-4">
-              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12 0c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-              </svg>
-            </div>
-            <p class="text-sm leading-relaxed text-steel-300 font-medium">{feat}</p>
-          </div>
-        ))}
-      </div>
+      <ProductFeatureGrid features={project.features} accent="amber" />
     </div>
   </section>
 
@@ -151,16 +142,7 @@ const gallery = [
         </h2>
       </div>
 
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {project.controls?.map((ctrl) => (
-          <div class="glass rounded-xl p-4 flex items-center justify-between border border-white/5 transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:bg-navy-900/80 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
-            <span class="text-xs font-medium text-steel-300">{ctrl.label}</span>
-            <kbd class="rounded-md border border-slate-700 bg-slate-800/90 px-2.5 py-1 font-mono text-xs font-bold text-amber-300 shadow-[0_2px_0_0_rgba(15,23,42,0.8)]">
-              {ctrl.value}
-            </kbd>
-          </div>
-        ))}
-      </div>
+      <ProductControlGrid controls={project.controls} accent="amber" />
     </div>
   </section>
 

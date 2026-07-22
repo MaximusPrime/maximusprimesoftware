@@ -81,9 +81,9 @@ const tr: PrimeVaultCopy = {
       ]
     },
     {
-      title: "Dolar & Euro Hesapları",
+      title: "Çoklu Para Birimi Hesapları",
       badge: "ÇOKLU DÖVİZ",
-      desc: "TL, USD ve EUR hesaplarınızı aynı anda takip edin. Her hesap kendi para biriminde bakiye tutar.",
+      desc: "TRY, USD, EUR, GBP ve altın temsillerini aynı kasada takip edin. Her hesap kendi para biriminde bakiye tutar.",
       details: [
         { label: "Canlı Kur Takibi", text: "TCMB verileriyle günlük güncel USD/TRY ve EUR/TRY kurları." },
         { label: "Anlık TL Karşılığı", text: "Döviz varlıklarınızın TL değeri otomatik hesaplanır." },
@@ -276,9 +276,9 @@ const en: PrimeVaultCopy = {
       ]
     },
     {
-      title: "USD & EUR Accounts",
+      title: "Multi-Currency Accounts",
       badge: "MULTI-CURRENCY",
-      desc: "Track your TL, USD, and EUR accounts at the same time. Each account holds balance in its own currency.",
+      desc: "Track TRY, USD, EUR, GBP, and gold-denominated accounts in one vault. Each account keeps its balance in its own currency.",
       details: [
         { label: "Live Exchange Rates", text: "Daily updated USD/TRY and EUR/TRY exchange rates with CBRT data." },
         { label: "Instant TL Equivalent", text: "The TL value of your foreign currency assets is automatically calculated." },
@@ -471,9 +471,9 @@ const zh: PrimeVaultCopy = {
       ]
     },
     {
-      title: "美元与欧元账户",
+      title: "多币种账户",
       badge: "多币种支持",
-      desc: "同时跟踪您的土耳其里拉、美元和欧元账户。每个账户都以其原生货币保持余额。",
+      desc: "在同一保险库中跟踪 TRY、USD、EUR、GBP 及黄金计价账户，每个账户均以自身币种记录余额。",
       details: [
         { label: "实时汇率跟踪", text: "每日根据土耳其央行（CBRT）数据更新美元/里拉和欧元/里拉汇率。" },
         { label: "折合本币估值", text: "自动计算外币资产折合本币的实时价值。" },

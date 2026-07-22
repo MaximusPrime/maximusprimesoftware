@@ -5,6 +5,8 @@
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductGallery from "../components/ProductGallery.astro";
+import ProductFeatureGrid from "../components/ProductFeatureGrid.astro";
+import ProductControlGrid from "../components/ProductControlGrid.astro";
 import type { Lang } from "../i18n/config";
 import { getPrimeLensCopy } from "../i18n/primelens-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
@@ -77,7 +79,7 @@ const gallery = [
       <span class="gold-text" lang="en">PRIME LENS</span>
     </h1>
     <p class="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-400 mt-2">
-      Desktop Region Screen OCR
+      {lang === "tr" ? "YERİNDE EKRAN ÇEVİRİSİ" : lang === "zh" ? "屏幕原位翻译" : "IN-PLACE SCREEN TRANSLATION"}
     </p>
     
     <h2 class="mt-8 font-display text-2xl font-medium text-white sm:text-3xl max-w-xl mx-auto">
@@ -122,23 +124,11 @@ const gallery = [
       <div class="text-center">
         <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("products.kickerCapabilities")}</p>
         <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
-          {lang === "tr" ? "Ekran Yakalama & OCR Özellikleri" : lang === "zh" ? "屏幕捕获与 OCR 功能" : "Screen Capture & OCR Features"}
+          {lang === "tr" ? "Yerinde Çeviri & OCR Özellikleri" : lang === "zh" ? "原位翻译与 OCR 功能" : "In-Place Translation & OCR Features"}
         </h2>
       </div>
 
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {project.features.map((feat) => (
-          <div class="glass gold-border rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:bg-navy-900/80 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 mb-4">
-              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-            </div>
-            <p class="text-sm leading-relaxed text-steel-300 font-medium">{feat}</p>
-          </div>
-        ))}
-      </div>
+      <ProductFeatureGrid features={project.features} accent="emerald" />
     </div>
   </section>
 
@@ -152,16 +142,7 @@ const gallery = [
         </h2>
       </div>
 
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {project.controls?.map((ctrl) => (
-          <div class="glass rounded-xl p-4 flex items-center justify-between border border-white/5 transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:bg-navy-900/80 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
-            <span class="text-xs font-medium text-steel-300">{ctrl.label}</span>
-            <kbd class="rounded-md border border-slate-700 bg-slate-800/90 px-2.5 py-1 font-mono text-xs font-bold text-emerald-300 shadow-[0_2px_0_0_rgba(15,23,42,0.8)]">
-              {ctrl.value}
-            </kbd>
-          </div>
-        ))}
-      </div>
+      <ProductControlGrid controls={project.controls} accent="emerald" />
     </div>
   </section>
 
