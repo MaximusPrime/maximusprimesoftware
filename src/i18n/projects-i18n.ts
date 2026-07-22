@@ -70,7 +70,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Hazır 8 dil desteği",
       ],
       techTable: [
-        { label: "Uygulama Çekirdeği", value: ".NET 8.0 (C# / WinForms)" },
+        { label: "Uygulama Çekirdeği", value: ".NET 10.0 LTS (C# / WinForms)" },
         { label: "Çizim Motoru", value: "GDI+ özel vektör katmanları, HSL renk ölçekleme" },
         { label: "Sensör Erişimi", value: "LibreHardwareMonitorLib (Ring-0)" },
         { label: "FPS İzleme", value: "RTSS Shared Memory V2 (Sıfır enjeksiyon)" },
@@ -79,7 +79,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       ],
       requirements: [
         "Windows 10 / 11 (64-bit)",
-        "Ayrı bir .NET kurulumu gerekmez",
+        "Ayrı bir .NET kurulumu gerekmez (self-contained .NET 10 LTS)",
         "Bazı düşük seviye sensörler için yönetici izni",
         "FPS izleme için RTSS önerilir (otomatik algılanır)",
       ],
@@ -136,7 +136,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "开箱即用支持 8 种语言",
       ],
       techTable: [
-        { label: "应用核心", value: ".NET 8.0 (C# / WinForms)" },
+        { label: "应用核心", value: ".NET 10.0 LTS (C# / WinForms)" },
         { label: "绘图引擎", value: "GDI+ 自定义矢量覆盖，HSL 颜色缩放" },
         { label: "传感器访问", value: "LibreHardwareMonitorLib (Ring-0)" },
         { label: "FPS 监控", value: "RTSS Shared Memory V2（零注入）" },
@@ -145,7 +145,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       ],
       requirements: [
         "Windows 10 / 11 (64位)",
-        "无需单独运行库（独立 .NET 8）",
+        "无需单独运行库（独立 .NET 10 LTS）",
         "内核传感器驱动程序需要管理员权限",
         "建议安装 RTSS 用于 FPS 监控（自动检测）",
       ],

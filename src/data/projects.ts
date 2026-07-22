@@ -56,7 +56,7 @@ export const projects: Project[] = [
     description:
       "Glassmorphic desktop monitoring with professional FPS analytics, game overlays, remote web dashboard, speed test, and a visual theme editor — engineered for precision and efficiency.",
     longDescription:
-      "PrimeMonitor is a high-performance hardware monitoring tool for Windows 10/11. Unlike generic monitors that rely on intrusive hooks or sluggish polling, it combines Ring-0 sensor access via LibreHardwareMonitorLib, RTSS Shared Memory V2 FPS analytics (without injecting into game processes), demand-driven multi-consumer architecture, and a hardened embedded HTTP/WebSocket server for remote dashboards. Desktop widgets, taskbar overlay, game HUDs, Lively Wallpaper integration, and 18 premium themes ship in a self-contained .NET 8 build.",
+      "PrimeMonitor is a high-performance hardware monitoring tool for Windows 10/11. Unlike generic monitors that rely on intrusive hooks or sluggish polling, it combines Ring-0 sensor access via LibreHardwareMonitorLib, RTSS Shared Memory V2 FPS analytics (without injecting into game processes), demand-driven multi-consumer architecture, and a hardened embedded HTTP/WebSocket server for remote dashboards. Desktop widgets, taskbar overlay, game HUDs, Lively Wallpaper integration, and 18 premium themes ship in a self-contained .NET 10 LTS build.",
     features: [
       "Real-time CPU, GPU, RAM, storage, network, battery, and FPS monitoring",
       "Professional FPS analytics via RTSS Shared Memory V2 (FPS, frame time, 1% / 0.1% lows)",
@@ -111,9 +111,9 @@ export const projects: Project[] = [
       "GPL v3 license",
       "8 languages out of the box",
     ],
-    stack: [".NET 8", "C#", "WinForms", "GDI+", "LibreHardwareMonitorLib", "RTSS", "WebSocket"],
+    stack: [".NET 10 LTS", "C#", "WinForms", "GDI+", "LibreHardwareMonitorLib", "RTSS", "WebSocket"],
     techTable: [
-      { label: "Application core", value: ".NET 8.0 (C# / WinForms)" },
+      { label: "Application core", value: ".NET 10.0 LTS (C# / WinForms)" },
       { label: "Drawing engine", value: "GDI+ custom vector overlays, HSL color scaling" },
       { label: "Sensor access", value: "LibreHardwareMonitorLib (Ring-0)" },
       { label: "FPS monitoring", value: "RTSS Shared Memory V2 (zero injection)" },
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     ],
     requirements: [
       "Windows 10 / 11 (64-bit)",
-      "No separate runtime (self-contained .NET 8)",
+      "No separate runtime (self-contained .NET 10 LTS)",
       "Administrator elevation for kernel sensor driver (WinRing0.sys)",
       "RTSS recommended for FPS monitoring (auto-detected)",
     ],
