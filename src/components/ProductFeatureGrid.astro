@@ -7,12 +7,12 @@ interface Props {
 const { features, accent = "gold" } = Astro.props;
 
 const accents = {
-  gold: { glow: "bg-gold-500/[0.07] group-hover:bg-gold-500/[0.12]", icon: "border-gold-500/25 bg-gold-500/10 text-gold-300", line: "from-gold-400/70", hover: "hover:border-gold-500/35 hover:shadow-[0_18px_50px_rgba(212,175,55,0.12)]" },
-  sky: { glow: "bg-sky-500/[0.07] group-hover:bg-sky-500/[0.12]", icon: "border-sky-500/25 bg-sky-500/10 text-sky-300", line: "from-sky-400/70", hover: "hover:border-sky-500/35 hover:shadow-[0_18px_50px_rgba(14,165,233,0.12)]" },
-  violet: { glow: "bg-violet-500/[0.07] group-hover:bg-violet-500/[0.12]", icon: "border-violet-500/25 bg-violet-500/10 text-violet-300", line: "from-violet-400/70", hover: "hover:border-violet-500/35 hover:shadow-[0_18px_50px_rgba(139,92,246,0.12)]" },
-  emerald: { glow: "bg-emerald-500/[0.07] group-hover:bg-emerald-500/[0.12]", icon: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300", line: "from-emerald-400/70", hover: "hover:border-emerald-500/35 hover:shadow-[0_18px_50px_rgba(16,185,129,0.12)]" },
-  amber: { glow: "bg-amber-500/[0.07] group-hover:bg-amber-500/[0.12]", icon: "border-amber-500/25 bg-amber-500/10 text-amber-300", line: "from-amber-400/70", hover: "hover:border-amber-500/35 hover:shadow-[0_18px_50px_rgba(245,158,11,0.12)]" },
-  fuchsia: { glow: "bg-fuchsia-500/[0.07] group-hover:bg-fuchsia-500/[0.12]", icon: "border-fuchsia-500/25 bg-fuchsia-500/10 text-fuchsia-300", line: "from-fuchsia-400/70", hover: "hover:border-fuchsia-500/35 hover:shadow-[0_18px_50px_rgba(217,70,239,0.12)]" },
+  gold: { glow: "bg-gold-500/[0.07] group-hover:bg-gold-500/[0.12]", icon: "border-gold-500/25 bg-gold-500/10 text-gold-300", line: "bg-gold-400/70", hover: "hover:border-gold-500/35 hover:shadow-[0_18px_50px_rgba(212,175,55,0.12)]" },
+  sky: { glow: "bg-sky-500/[0.07] group-hover:bg-sky-500/[0.12]", icon: "border-sky-500/25 bg-sky-500/10 text-sky-300", line: "bg-sky-400/70", hover: "hover:border-sky-500/35 hover:shadow-[0_18px_50px_rgba(14,165,233,0.12)]" },
+  violet: { glow: "bg-violet-500/[0.07] group-hover:bg-violet-500/[0.12]", icon: "border-violet-500/25 bg-violet-500/10 text-violet-300", line: "bg-violet-400/70", hover: "hover:border-violet-500/35 hover:shadow-[0_18px_50px_rgba(139,92,246,0.12)]" },
+  emerald: { glow: "bg-emerald-500/[0.07] group-hover:bg-emerald-500/[0.12]", icon: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300", line: "bg-emerald-400/70", hover: "hover:border-emerald-500/35 hover:shadow-[0_18px_50px_rgba(16,185,129,0.12)]" },
+  amber: { glow: "bg-amber-500/[0.07] group-hover:bg-amber-500/[0.12]", icon: "border-amber-500/25 bg-amber-500/10 text-amber-300", line: "bg-amber-400/70", hover: "hover:border-amber-500/35 hover:shadow-[0_18px_50px_rgba(245,158,11,0.12)]" },
+  fuchsia: { glow: "bg-fuchsia-500/[0.07] group-hover:bg-fuchsia-500/[0.12]", icon: "border-fuchsia-500/25 bg-fuchsia-500/10 text-fuchsia-300", line: "bg-fuchsia-400/70", hover: "hover:border-fuchsia-500/35 hover:shadow-[0_18px_50px_rgba(217,70,239,0.12)]" },
 };
 
 const tone = accents[accent];
@@ -28,7 +28,7 @@ const tone = accents[accent];
       return (
         <article class:list={["group relative min-h-48 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.055] to-navy-900/25 p-6 transition duration-300 hover:-translate-y-1", tone.hover]}>
           <div class:list={["pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full blur-3xl transition", tone.glow]} aria-hidden="true"></div>
-          <div class:list={["absolute inset-x-6 top-0 h-px bg-gradient-to-r to-transparent", tone.line]} aria-hidden="true"></div>
+          <div class:list={["absolute inset-x-6 top-0 h-px", tone.line]} aria-hidden="true"></div>
           <div class="relative flex h-full flex-col">
             <div class="flex items-center justify-between">
               <span class:list={["flex h-10 w-10 items-center justify-center rounded-xl border shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]", tone.icon]}>
