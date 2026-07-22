@@ -697,7 +697,6 @@ export const projects: Project[] = [
     githubPublic: true,
     downloadUrl: "https://github.com/MaximusPrime/PrimeVaultPersonalSafe/releases",
     downloadLabel: "Releases",
-    website: "https://primevault.pages.dev",
     cover: "/products/primevault/cover.webp",
     logo: "/products/primevault/logo.webp",
     gallery: [
