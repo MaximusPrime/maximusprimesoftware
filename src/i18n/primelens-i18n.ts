@@ -9,7 +9,7 @@ export function getPrimeLensCopy(lang: Lang): ProductCopy {
       windowsBtn: "Windows İndir (.exe)",
       portableBtn: "Taşınabilir Sürüm (.exe)",
       websiteBtn: "Ürün Dokümanları",
-      githubBtn: "GitHub Repository",
+      githubBtn: "GitHub Deposu",
     };
   }
   if (lang === "zh") {

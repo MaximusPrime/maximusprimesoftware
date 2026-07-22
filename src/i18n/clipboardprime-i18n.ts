@@ -16,8 +16,8 @@ export function getClipBoardPrimeCopy(lang: Lang): ProductCopy {
       heroSub: "Pano geçmişinizi yerel SQLite veritabanında saklayın, pencere değiştirmeden Win32 SendInput ile doğrudan yapıştırın ve içeriklerinizi kategorize notlara dönüştürün.",
       windowsBtn: "Windows Kurulumu (.exe)",
       portableBtn: "Taşınabilir Sürüm (.exe)",
-      websiteBtn: "Official Web Site",
-      githubBtn: "GitHub Repository",
+      websiteBtn: "Resmi Web Sitesi",
+      githubBtn: "GitHub Deposu",
     };
   }
   if (lang === "zh") {

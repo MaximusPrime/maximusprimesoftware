@@ -152,7 +152,7 @@ const gallery = [
   <section id="features" class="border-t border-white/5 bg-navy-900/40 py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">Core Capabilities</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("products.kickerCapabilities")}</p>
         <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
           {lang === "tr" ? "Gelişmiş Pano & Not Yetenekleri" : lang === "zh" ? "高级剪贴板与笔记功能" : "Advanced Clipboard & Notes Features"}
         </h2>
@@ -177,7 +177,7 @@ const gallery = [
   <section id="shortcuts" class="py-20 border-t border-white/5">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-sky-400">Keyboard First</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-sky-400">{t("products.kickerShortcuts")}</p>
         <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
           {lang === "tr" ? "Klavye Kısayolları ve Kontroller" : lang === "zh" ? "键盘快捷键与操作" : "Shortcuts & Keybindings"}
         </h2>
@@ -200,7 +200,7 @@ const gallery = [
   <section id="security" class="py-20 border-t border-white/5 bg-navy-900/40">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">Security Architecture</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("products.kickerSecurity")}</p>
         <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
           {lang === "tr" ? "Yerel-Öncelikli Güvenlik & Gizlilik" : lang === "zh" ? "本地优先安全与隐私" : "Local-First Security & Privacy"}
         </h2>
@@ -208,15 +208,27 @@ const gallery = [
 
       <div class="mt-12 grid gap-6 sm:grid-cols-2">
         <div class="glass gold-border rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:bg-navy-900/80 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
-          <h3 class="font-display text-lg font-semibold text-white mb-2">AES-256-GCM Encryption</h3>
+          <h3 class="font-display text-lg font-semibold text-white mb-2">
+            {lang === "tr" ? "AES-256-GCM Şifreleme" : lang === "zh" ? "AES-256-GCM 加密" : "AES-256-GCM Encryption"}
+          </h3>
           <p class="text-xs text-steel-400 leading-relaxed">
-            All captured sensitive text, notes, and password credentials stored in SQLite are encrypted with AES-256-GCM authenticated encryption using hardware-backed Win32 DPAPI master keys.
+            {lang === "tr"
+              ? "SQLite içinde saklanan tüm hassas metinler, notlar ve kimlik bilgileri, donanım destekli Win32 DPAPI anahtarları kullanılarak AES-256-GCM ile şifrelenir."
+              : lang === "zh"
+              ? "存储在 SQLite 中的所有捕获敏感文本、笔记和凭据均使用受硬件支持的 Win32 DPAPI 主密钥通过 AES-256-GCM 进行认证加密。"
+              : "All captured sensitive text, notes, and password credentials stored in SQLite are encrypted with AES-256-GCM authenticated encryption using hardware-backed Win32 DPAPI master keys."}
           </p>
         </div>
         <div class="glass gold-border rounded-2xl p-6">
-          <h3 class="font-display text-lg font-semibold text-white mb-2">Zero Cloud Telemetry</h3>
+          <h3 class="font-display text-lg font-semibold text-white mb-2">
+            {lang === "tr" ? "Sıfır Bulut Telemetrisi" : lang === "zh" ? "零云端遥测" : "Zero Cloud Telemetry"}
+          </h3>
           <p class="text-xs text-steel-400 leading-relaxed">
-            ClipBoardPrime operates 100% offline. No analytics, tracking pixels, or cloud sync occur without explicit user action through encrypted `.cpbackup` files.
+            {lang === "tr"
+              ? "ClipBoardPrime %100 çevrimdışı çalışır. Şifreli `.cpbackup` dosyalarıyla kullanıcı tarafından açıkça başlatılan işlemler dışında hiçbir analitik, izleme veya bulut senkronizasyonu gerçekleşmez."
+              : lang === "zh"
+              ? "ClipBoardPrime 100% 离线运行。未经用户显式操作，绝不会通过网络、像素追踪或云端进行数据传输。"
+              : "ClipBoardPrime operates 100% offline. No analytics, tracking pixels, or cloud sync occur without explicit user action through encrypted `.cpbackup` files."}
           </p>
         </div>
       </div>
@@ -227,7 +239,7 @@ const gallery = [
   <section id="gallery" class="py-20 border-t border-white/5">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="text-center mb-12">
-        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">Visual Interface</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("products.kickerInterface")}</p>
         <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
           {t("products.gallery")}
         </h2>
@@ -240,7 +252,7 @@ const gallery = [
   <section class="border-t border-white/5 bg-navy-900/40 py-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <h3 class="font-display text-xl font-semibold text-white mb-8 text-center sm:text-2xl">
-        {lang === "tr" ? "Diğer Maximus Prime Yazılımları" : lang === "zh" ? "其他 Maximus Prime 软件" : "Explore Other Maximus Prime Applications"}
+        {t("products.otherApps")}
       </h3>
       <div class="grid gap-6 sm:grid-cols-3">
         {others.map((item) => (
@@ -252,6 +264,14 @@ const gallery = [
             <p class="mt-1 line-clamp-2 text-xs text-steel-400">{item.tagline}</p>
           </a>
         ))}
+      </div>
+      <div class="mt-10 text-center">
+        <a
+          href={localePath("/projects", lang)}
+          class="inline-flex items-center gap-2 rounded-xl border border-gold-500/30 bg-gold-500/10 px-6 py-3 text-sm font-semibold text-gold-300 transition duration-300 hover:border-gold-400 hover:bg-gold-500/20 hover:text-white hover:shadow-[0_8px_30px_rgba(212,175,55,0.2)]"
+        >
+          {t("products.exploreAll")}
+        </a>
       </div>
     </div>
   </section>

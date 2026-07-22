@@ -609,15 +609,15 @@ const zh: PrimeVaultCopy = {
   },
   galleryTitle: "应用界面大图",
   gallerySub: "展示应用在不同日常记账使用场景下的高清大图。",
-  notTitle: "What Prime Vault is NOT?",
-  notSub: "In the age of data collection industry, we define ourselves by what we refuse to do.",
+  notTitle: "Prime Vault 不是什么？",
+  notSub: "在数据收集产业时代，我们通过我们拒绝做的事情来定义自己。",
   notPoints: [
-    { title: "No Backend Server", desc: "We don't have a server that processes your data. Calculation is fully performed on your device." },
-    { title: "No Analytics", desc: "We do not use Google Analytics, Facebook Pixel, or any tracking code." },
-    { title: "No Cookies", desc: "No tracking cookies in the application." },
-    { title: "No Email Collection", desc: "No newsletters, registration forms, or email lists. We do not do marketing." },
-    { title: "No Ads", desc: "We do not show ads in the application, and we never will." },
-    { title: "No Cloud Silos", desc: "No AI analysis, cloud processing, or \"smart recommendations\". Your data is yours." }
+    { title: "无后端服务器", desc: "我们没有处理您数据的服务器。计算完全在您的设备上执行。" },
+    { title: "无分析追踪", desc: "我们不使用 Google Analytics、Facebook Pixel 或任何追踪代码。" },
+    { title: "无 Cookie", desc: "应用中没有任何追踪 Cookie。" },
+    { title: "无邮箱收集", desc: "没有通讯简报、注册表单或邮件列表。我们不做营销骚扰。" },
+    { title: "无广告", desc: "我们不在应用中显示广告，以后也永远不会。" },
+    { title: "无云端数据孤岛", desc: "没有 AI 分析、云处理或“智能推荐”。您的数据完全属于您自己。" }
   ],
   philTitle: "产品信念",
   philDesc: "Prime Vault 从不越俎代庖替您理财。我们只为您提供最得心应手的工具，理财的决定权完全在您。我们为您提供这口保密柜，钥匙由您握着。",

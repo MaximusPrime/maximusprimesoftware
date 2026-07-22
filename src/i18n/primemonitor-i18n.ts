@@ -80,7 +80,6 @@ const en: PrimeMonitorCopy = {
   download: "Download",
   downloadWindows: "Download for Windows",
   viewSource: "View source",
-  badge: "Free & open source",
   heroLine1: "Precision monitoring.",
   heroLine2: "Beautifully presented.",
   heroBody:
@@ -182,6 +181,8 @@ const en: PrimeMonitorCopy = {
   filterAll: "All",
   filterPanels: "Panels",
   filterWidgets: "Widgets",
+  filterSettings: "Settings",
+  filterWeb: "Web & tools",
   badge: "High-Performance Hardware & System Telemetry",
   galleryCaptions: {
     g01: "Hardware overview panel",
@@ -282,7 +283,7 @@ const tr: PrimeMonitorCopy = {
   heroLine1: "Hassas izleme.",
   heroLine2: "Zarif sunum.",
   heroBody:
-    "Doğrulanmış donanım okumaları, talep odaklı yoklama, RTSS destekli FPS analitiği, görev çubuğu ölçümleri, oyun HUD’ları, widget’lar, geçmiş ve güvenli uzak pano — tek taşınabilir Windows uygulamasında.",
+    "Doğrulanmış donanım okumaları, talep odaklı yoklama, RTSS destekli FPS analitiği, görev çubuğu ölçümleri, oyun HUD’ları, widget’lar, geçmiş ve güvenli uzak gösterge paneli — tek taşınabilir Windows uygulamasında.",
   trustGpl: "GPL v3",
   trustPortable: "Taşınabilir",
   trustPlatform: "Windows 10/11 x64",
@@ -299,7 +300,7 @@ const tr: PrimeMonitorCopy = {
     },
     {
       title: "Ciddi FPS analizi",
-      body: "Oyun sürecine enjekte et olmadan RTSS paylaşılan belleğinden FPS ve kare temposunu oku. Ortalama, min, max, %1 low, %0,1 low ve kare süresini izle.",
+      body: "Oyun sürecine kod enjekte etmeden RTSS paylaşılan belleğinden FPS ve kare temposunu oku. Ortalama, min, max, %1 low, %0,1 low ve kare süresini izle.",
     },
     {
       title: "Güvenli uzak pano",

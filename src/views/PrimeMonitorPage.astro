@@ -21,8 +21,8 @@ const pm = getPrimeMonitorCopy(lang);
 const project = getLocalizedProject("primemonitor", lang)!;
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== "primemonitor").slice(0, 3);
 
-const ASSET = "/primemonitor";
-const SHOT = `${ASSET}/screenshots`;
+const ASSET = "/products/primemonitor";
+const SHOT = ASSET;
 const downloadUrl = project.downloadUrl ?? "https://github.com/MaximusPrime/PrimeMonitor/releases";
 const githubUrl = project.github ?? "https://github.com/MaximusPrime/PrimeMonitor";
 
@@ -65,7 +65,7 @@ const filters = [
 <BaseLayout
   title={project.name}
   description={project.description}
-  image={`${SHOT}/lively_wallpaper.png`}
+  image={`${SHOT}/cover.webp`}
   lang={lang}
 >
   <div class="sticky top-[3.65rem] z-40 border-b border-white/5 bg-navy-950/85 backdrop-blur-xl sm:top-[3.75rem]">
@@ -134,7 +134,7 @@ const filters = [
         <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-gold-500/15 via-emerald-500/5 to-sky-500/10 blur-2xl" aria-hidden="true"></div>
         <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-navy-900/50 p-4 shadow-[0_28px_80px_rgba(0,0,0,0.45)] glass">
           <img
-            src={`${SHOT}/overview.png`}
+            src={`${SHOT}/cover.webp`}
             alt={pm.heroShotAlt}
             class="mx-auto max-h-[min(70vh,640px)] w-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.55)]"
             width="234"
@@ -436,7 +436,7 @@ const filters = [
   {
     others.length > 0 && (
       <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <h2 class="font-display text-2xl font-semibold text-white">{t("products.more")}</h2>
+        <h2 class="font-display text-2xl font-semibold text-white">{t("products.otherApps")}</h2>
         <div class="mt-6 grid gap-4 sm:grid-cols-3">
           {others.map((item) => (
             <a
@@ -455,6 +455,14 @@ const filters = [
               <p class="mt-2 line-clamp-2 text-sm text-steel-500">{item.tagline}</p>
             </a>
           ))}
+        </div>
+        <div class="mt-10 text-center">
+          <a
+            href={localePath("/projects", lang)}
+            class="inline-flex items-center gap-2 rounded-xl border border-gold-500/30 bg-gold-500/10 px-6 py-3 text-sm font-semibold text-gold-300 transition duration-300 hover:border-gold-400 hover:bg-gold-500/20 hover:text-white hover:shadow-[0_8px_30px_rgba(212,175,55,0.2)]"
+          >
+            {t("products.exploreAll")}
+          </a>
         </div>
       </section>
     )

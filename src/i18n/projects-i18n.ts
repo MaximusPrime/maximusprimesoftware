@@ -25,6 +25,69 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Cam efektli masaüstü panelleri, sıfır enjeksiyonlu oyun içi FPS HUD'ları, güvenli uzak web arayüzü, yerleşik internet hız testi ve tema editörü ile zenginleştirilmiş donanım izleme aracı.",
       longDescription:
         "PrimeMonitor, Windows 10/11 için geliştirilmiş, yüksek performanslı ve güç tüketimi duyarlı bir donanım izleme aracıdır. LibreHardwareMonitorLib ile Ring-0 düzeyinde kernel sensör erişimi, oyun süreçlerine müdahale etmeyen RTSS Shared Memory V2 FPS analitiği, talep odaklı çoklu tüketici mimarisi ve gömülü, güvenliği artırılmış HTTP/WebSocket sunucusu sunar. Bellek stutters'larını engelleyen ArrayPool ve GPU'ların D3 uyku moduna geçmesini sağlayan dinamik sürücü yönetimi gibi gelişmiş bellek ve güç optimizasyonlarına sahiptir.",
+      features: [
+        "Gerçek zamanlı CPU, GPU, RAM, depolama, ağ, pil ve FPS izleme",
+        "RTSS Shared Memory V2 ile profesyonel FPS analitiği (FPS, kare süresi, %1 / %0.1 low)",
+        "Oyun katmanları: Game One, Two, Three + şeffaf Zümrüt / Camgöbeği / Kehribar HUD'lar",
+        "7 radyal widget + sparklines içeren FPS ve gösterge paneli widget'ları",
+        "Çoklu monitör desteğine ve tıklama geçişine sahip görev çubuğu ölçümleri",
+        "Yerleşik internet hız testi (MB/s ve Mbps)",
+        "WebSocket canlı akışına ve parola korumasına sahip uzaktan web paneli",
+        "Hareketli masaüstü paneli için Lively Wallpaper entegrasyonu",
+        "18 hazır temaya sahip görsel tema editörü",
+        "Otomatik zirve öğrenimli akıllı donanım kalibrasyonu",
+        "CSV dışa aktarımlı donanım geçmişi eğilimleri (1s / 24s / 7g)",
+        "Sistem araçları: uyku engelleyici, kapatma zamanlayıcısı, Explorer başlatıcı, gereksiz dosya temizleyici",
+        "Pilde güç duyarlı uyarlanabilir yoklama",
+        "Güvenliği artırılmış web sunucusu: Slowloris koruması, brute-force kilitleme, CSP başlıkları",
+      ],
+      capabilities: [
+        {
+          title: "Düşük Seviye Sensör Erişimi",
+          description:
+            "Ham fiziksel okumalar için LibreHardwareMonitorLib aracılığıyla MSR'leri, PCIe yapılandırmasını ve Super I/O denetleyicilerini sorgular.",
+        },
+        {
+          title: "Talep Odaklı Mimari",
+          description:
+            "Paneller, widget'lar, görev çubuğu ve web istemcileri yalnızca ihtiyaç duydukları metrikleri talep eder; kapalı yüzeyler donanım yoklamasını serbest bırakır.",
+        },
+        {
+          title: "Sıfır Enjeksiyonlu FPS",
+          description:
+            "PrimeMonitor kodunu oyunlara enjekte etmeden RTSS paylaşılan belleğini okur; kurulu olduğunda RTSS'yi otomatik algılar.",
+        },
+        {
+          title: "Bellek Dostu Hat",
+          description:
+            "GC bellek sıçramalarını ve UI takılmalarını önlemek için sıcak kod yollarında ArrayPool<byte> ve önbelleğe alınmış arabellekler kullanır.",
+        },
+      ],
+      highlights: [
+        "Sürüm 2.0.0 Kararlı",
+        "Maximus Prime Software tarafından yayınlandı",
+        "GPL v3 lisansı",
+        "Kutudan çıktığı haliyle 8 dil desteği",
+      ],
+      techTable: [
+        { label: "Uygulama Çekirdeği", value: ".NET 8.0 (C# / WinForms)" },
+        { label: "Çizim Motoru", value: "GDI+ özel vektör katmanları, HSL renk ölçekleme" },
+        { label: "Sensör Erişimi", value: "LibreHardwareMonitorLib (Ring-0)" },
+        { label: "FPS İzleme", value: "RTSS Shared Memory V2 (Sıfır enjeksiyon)" },
+        { label: "Uzak Sunucu", value: "Gömülü HTTP & WebSocket" },
+        { label: "Web Arayüzü", value: "HTML5 / CSS3 / Vanilla JS" },
+      ],
+      requirements: [
+        "Windows 10 / 11 (64-bit)",
+        "Ayrı bir runtime gerekmez (bağımsız .NET 8)",
+        "Kernel sensör sürücüsü için yönetici yetkisi",
+        "FPS izleme için RTSS önerilir (otomatik algılanır)",
+      ],
+      distribution: [
+        "Taşınabilir ZIP — ayıklayın ve PrimeMonitor.exe çalıştırın",
+        "İsteğe bağlı Windows kurulum sihirbazı",
+        "Yerel ağ üzerinden uzak kontrol paneli (http://PC-IP:port)",
+      ],
     },
     zh: {
       category: "系统",
@@ -33,6 +96,64 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "玻璃拟态桌面监控，配备零注入游戏 FPS HUD、安全远程 Web 面板、内置测速工具与可视化主题编辑器。",
       longDescription:
         "PrimeMonitor 是一款专为 Windows 10/11 设计的高性能、功耗感知型硬件监控工具。通过 LibreHardwareMonitorLib 实现 Ring-0 级内核传感器访问，集成不注入游戏进程的 RTSS Shared Memory V2 FPS 分析，采用按需驱动的多消费者架构以及加固的嵌入式 HTTP/WebSocket 服务器。具备创新的内存优化（ArrayPool）以消除垃圾回收卡顿，以及动态驱动管理以允许 GPU 进入低功耗 D3 睡眠状态。",
+      features: [
+        "实时 CPU、GPU、RAM、存储、网络、电池和 FPS 监控",
+        "通过 RTSS Shared Memory V2 进行专业 FPS 分析（FPS、帧时间、1% / 0.1% lows）",
+        "游戏覆盖层：Game One、Two、Three + 透明翡翠/青色/琥珀色 HUD",
+        "7 个径向组件 + 带有走势图的仪表板和 FPS 组件",
+        "支持多显示器放置和点击穿透的任务栏指标",
+        "内置网络测速工具（MB/s 和 Mbps）",
+        "带有 WebSocket 实时流和密码保护的远程 Web 仪表板",
+        "支持 Lively Wallpaper 动态桌面仪表板",
+        "具有 18 种内置高级主题的可视化主题编辑器",
+        "具有自动峰值学习功能的智能硬件校准",
+        "带 CSV 导出的硬件历史趋势（1小时 / 24小时 / 7天）",
+        "系统工具：睡眠阻止器、关机定时器、Explorer 重启器、垃圾清理器",
+        "使用电池时的功耗感知自适应轮询",
+        "加固的 Web 服务器：Slowloris 防护、IP 暴力破解锁定、CSP 标头",
+      ],
+      capabilities: [
+        {
+          title: "底层传感器访问",
+          description:
+            "通过 LibreHardwareMonitorLib 查询 MSR、PCIe 配置和 Super I/O 控制器以获取原始物理读数。",
+        },
+        {
+          title: "按需驱动架构",
+          description:
+            "面板、组件、任务栏和 Web 客户端仅声明它们所需的指标——关闭的表面会释放硬件轮询。",
+        },
+        {
+          title: "零注入 FPS",
+          description:
+            "在不将 PrimeMonitor 代码注入游戏的情况下读取 RTSS 共享内存；并在安装时自动检测和启动 RTSS。",
+        },
+      ],
+      highlights: [
+        "版本 2.0.0 稳定版",
+        "由 Maximus Prime Software 发行",
+        "GPL v3 开源许可",
+        "开箱即用支持 8 种语言",
+      ],
+      techTable: [
+        { label: "应用核心", value: ".NET 8.0 (C# / WinForms)" },
+        { label: "绘图引擎", value: "GDI+ 自定义矢量覆盖，HSL 颜色缩放" },
+        { label: "传感器访问", value: "LibreHardwareMonitorLib (Ring-0)" },
+        { label: "FPS 监控", value: "RTSS Shared Memory V2（零注入）" },
+        { label: "远程服务器", value: "嵌入式 HTTP & WebSocket" },
+        { label: "Web 界面", value: "HTML5 / CSS3 / Vanilla JS" },
+      ],
+      requirements: [
+        "Windows 10 / 11 (64位)",
+        "无需单独运行库（独立 .NET 8）",
+        "内核传感器驱动程序需要管理员权限",
+        "建议安装 RTSS 用于 FPS 监控（自动检测）",
+      ],
+      distribution: [
+        "便携式 ZIP — 解压并运行 PrimeMonitor.exe",
+        "可选的 Windows 安装向导",
+        "通过局域网的远程仪表板 (http://PC-IP:port)",
+      ],
     },
   },
   clipboardprime: {
@@ -743,6 +864,124 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "静态 Web 应用程序（纯客户端，从浏览器加载）",
       ],
     },
+  },
+  primevault: {
+    tr: {
+      category: "Finans",
+      tagline: "Çift taraflı kayıt ve gizlilik odaklı kişisel finans kasanız.",
+      description: "Windows için yerel öncelikli şifreli kişisel finans defteri. Çift taraflı muhasebe, çoklu para birimi, borç takibi ve detaylı raporlar sunar.",
+      longDescription: "PrimeVault, çift taraflı muhasebe ve istemci tarafı şifreleme etrafında inşa edilmiş yerel öncelikli bir kişisel finans kasanızdır. Gelir, gider, banka hesapları, nakit, kredi kartları, yatırımlar, borçlar ve tekrarlayan işlemleri çoklu para birimiyle takip eder.",
+      features: [
+        "Her işlemi otomatik eşleyen çift taraflı muhasebe prensibi",
+        "Çoklu hesap yönetimi: nakit, banka, kredi kartı, yatırım ve borçlar",
+        "TL, USD ve EUR için canlı kurlarla çoklu para birimi desteği",
+        "Faiz, kısmi ödemeler ve FX dönüşümlü borç ve alacak takibi",
+        "Aylık özetler, kategori analizi ve trend grafiklerini barındıran gelişmiş raporlar",
+        "Akıllı hatırlatıcılar ve offline çalışma ile tekrarlayan işlem planlaması",
+        "Taşınabilir kişisel kayıtlar için PDF ve Excel raporlaması",
+        "Supabase altyapısı üzerinden isteğe bağlı şifreli çoklu cihaz senkronizasyonu",
+        "Sıfır bilgi güvenliği: istemci tarafı AES-256 şifreleme ve yerel öncelikli veri",
+      ],
+      capabilities: [
+        {
+          title: "Çift Taraflı Muhasebe",
+          description: "Her işlemin hem hesabı hem kategoriyi etkilediği profesyonel muhasebe standartlarını uygular."
+        },
+        {
+          title: "Sıfır Bilgi Şifreleme",
+          description: "Tüm finansal verileri senkronizasyon öncesinde istemci tarafında AES-256 ile şifreler."
+        },
+        {
+          title: "Yerel Öncelikli Veri Modeli",
+          description: "Şifreli yerel veritabanını birincil çalışma alanı olarak tutarken bulut senkronizasyonunu isteğe bağlı sunar."
+        },
+      ],
+      highlights: [
+        "Sürüm 2.5.0 Platinum",
+        "Sıfır Telemetri ve Bulut Siloları",
+        "Uçtan Uca Şifreleme",
+        "Çift Taraflı Muhasebe Mimarisi",
+      ],
+      techTable: [
+        { label: "İstemci Motoru", value: "React, TypeScript & Electron Masaüstü" },
+        { label: "Yerel Veritabanı", value: "SQLCipher şifrelemeli SQLite" },
+        { label: "Bulut Senkronizasyonu", value: "Supabase PostgreSQL (Row Level Security)" },
+        { label: "Kriptografi", value: "İstemci tarafı AES-256-GCM, PBKDF2" },
+        { label: "Lisans", value: "GPL-3.0-or-later" }
+      ],
+      requirements: [
+        "Windows 10 / 11 (64-bit)",
+        "Yalnızca canlı senkronizasyon için aktif internet bağlantısı",
+        "Standart kullanıcı hesabı (Yönetici yetkisi gerektirmez)"
+      ],
+      distribution: [
+        "Windows Taşınabilir Sürüm & Kurulum Sihirbazı",
+        "GitHub üzerinden kaynak kod ve sürüm varlıkları",
+      ],
+      controls: [
+        { label: "Ana Navigasyon", value: "Yan menü / Tab değiştirici" },
+        { label: "Hızlı Giriş", value: "Çift dokunuş / Klavye kısayolu" },
+        { label: "Senkronizasyon", value: "Uygulama açılışında otomatik" }
+      ]
+    },
+    zh: {
+      category: "财务",
+      tagline: "注重隐私与复式记账的个人财务保险库。",
+      description: "面向 Windows 的本地优先加密个人财务账本，具备复式记账、多币种支持、债务跟踪与丰富报表。",
+      longDescription: "PrimeVault 是一款围绕复式记账和客户端加密构建的本地优先个人财务账本。它跨多种货币跟踪收入、支出、银行账户、现金、信用卡、投资、债务和定期交易。",
+      features: [
+        "自动映射每笔交易的复式记账原理",
+        "多账户管理：现金、银行、信用卡、投资与债务",
+        "支持 TL、USD 和 EUR 的多币种实时汇率",
+        "带利息、部分还款和外汇转换的债务与债权跟踪",
+        "包含月度摘要、类别分析与趋势图的高级可视化报表",
+        "带有智能提醒与离线执行的定期交易调度",
+        "导出 PDF 和 Excel 报表",
+        "通过 Supabase 提供的可选加密多设备同步",
+        "零知识安全：客户端 AES-256 加密与本地优先数据",
+      ],
+      capabilities: [
+        {
+          title: "复式记账法",
+          description: "遵循专业会计标准，每笔交易同时影响账户与分类。"
+        },
+        {
+          title: "零知识加密",
+          description: "在同步前在客户端使用 AES-256 加密所有财务数据。"
+        },
+        {
+          title: "本地优先数据模型",
+          description: "保持加密的本地数据库作为主要工作区，云端同步完全可选。"
+        },
+      ],
+      highlights: [
+        "版本 2.5.0 白金版",
+        "零遥测与云端数据孤岛",
+        "端到端加密",
+        "复式记账架构",
+      ],
+      techTable: [
+        { label: "客户端引擎", value: "React, TypeScript & Electron 桌面" },
+        { label: "本地数据库", value: "带 SQLCipher 加密的 SQLite" },
+        { label: "云端同步", value: "Supabase PostgreSQL (Row Level Security)" },
+        { label: "密码学", value: "客户端 AES-256-GCM, PBKDF2" },
+        { label: "开源许可", value: "GPL-3.0-or-later" }
+      ],
+      requirements: [
+        "Windows 10 / 11 (64位)",
+        "仅在实时云同步时需要网络连接",
+        "标准用户账户（无需管理员权限）"
+      ],
+      distribution: [
+        "Windows 便携版与安装程序",
+        "GitHub 源代码与发布资源",
+      ],
+      controls: [
+        { label: "主导航", value: "侧边栏 / 标签切换" },
+        { label: "快速录入", value: "双击 / 快捷键" },
+        { label: "同步触发", value: "启动时自动 / 手动刷新" }
+      ]
+    }
   },
 };
 

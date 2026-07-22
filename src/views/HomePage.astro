@@ -60,44 +60,59 @@ const t = useTranslations(lang);
         </dl>
       </div>
 
+      <!-- Dynamic & Sleek Hero Logo Section -->
       <div class="relative mx-auto w-full max-w-md lg:max-w-none">
-        <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-gold-500/20 via-transparent to-accent-blue/20 blur-2xl" aria-hidden="true"></div>
-        <div class="relative overflow-hidden rounded-[1.75rem] border border-gold-500/25 bg-navy-900/60 p-4 shadow-2xl backdrop-blur-xl sm:p-6">
-          <img src="/logo.png" alt="Maximus Prime Software logo" class="mx-auto w-full max-w-sm rounded-2xl object-cover" width="480" height="480" />
-          <div class="mt-4 text-center">
-            <p class="font-display text-lg font-semibold text-white">Maximus Prime Software</p>
-            <p class="mt-1 text-xs uppercase tracking-[0.28em] text-gold-500">{t("home.studioMark")}</p>
+        <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-gold-500/25 via-gold-400/10 to-accent-blue/25 blur-3xl animate-float-slow" aria-hidden="true"></div>
+        <div class="group relative overflow-hidden rounded-[2rem] border border-gold-500/35 bg-navy-900/80 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-2xl transition-all duration-500 hover:-translate-y-2 hover:border-gold-400/70 hover:shadow-[0_30px_70px_rgba(212,175,55,0.25)]">
+          <!-- Light Sweep Shimmer Ray -->
+          <div class="pointer-events-none absolute -inset-full top-0 block h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-hover:animate-shimmer" aria-hidden="true"></div>
+          
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-navy-950/80 p-3 shadow-inner transition duration-500 group-hover:scale-[1.01]">
+            <img src="/logo.png" alt="Maximus Prime Software logo" class="mx-auto w-full max-w-sm rounded-xl object-cover transition duration-500 group-hover:scale-105" width="480" height="480" />
+          </div>
+          <div class="mt-4 flex items-center justify-between px-2">
+            <div>
+              <p class="font-display text-lg font-bold text-white transition group-hover:text-gold-300">Maximus Prime Software</p>
+              <p class="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-500">{t("home.studioMark")}</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 rounded-full border border-gold-500/30 bg-gold-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold-300 shadow-sm">
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-400 animate-ping"></span>
+              EST. 2026
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Homepage Section Cards with Premium Effects -->
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-    <div class="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-      <article class="relative overflow-hidden rounded-3xl border border-gold-500/20 bg-gradient-to-br from-navy-800/70 via-navy-900/80 to-navy-950 p-7 sm:p-9">
-        <div class="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true"></div>
+    <div class="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+      <article class="group relative overflow-hidden rounded-3xl border border-gold-500/25 bg-gradient-to-br from-navy-800/80 via-navy-900/90 to-navy-950 p-7 sm:p-9 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/50 hover:shadow-[0_16px_50px_rgba(212,175,55,0.2)]">
+        <div class="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-gold-500/15 blur-3xl opacity-70 transition duration-500 group-hover:opacity-100" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 h-24 w-48 rounded-full bg-gold-400/15 blur-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></div>
         <div class="relative">
           <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-500">{t("home.identityKicker")}</p>
-          <h2 class="mt-3 max-w-xl font-display text-2xl font-semibold text-white sm:text-3xl">{t("home.identityTitle")}</h2>
+          <h2 class="mt-3 max-w-xl font-display text-2xl font-semibold text-white sm:text-3xl transition group-hover:text-gold-300">{t("home.identityTitle")}</h2>
           <p class="mt-4 max-w-2xl text-sm leading-relaxed text-steel-400 sm:text-base">{t("home.identityBody")}</p>
-          <a href={localePath("/about", lang)} class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-gold-400 transition hover:text-gold-300">
+          <a href={localePath("/about", lang)} class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-gold-400 transition group-hover:text-gold-300 group-hover:translate-x-1">
             {t("home.identityCta")} <span aria-hidden="true">→</span>
           </a>
         </div>
       </article>
 
-      <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-navy-900/65 p-6 sm:p-7">
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent-blue/10 via-transparent to-gold-500/10" aria-hidden="true"></div>
-        <div class="relative grid h-full gap-6 sm:grid-cols-[8rem_1fr] sm:items-center">
-          <img src="/products/primemonitor/cover.webp" alt="PrimeMonitor uygulaması" class="aspect-square w-32 rounded-2xl border border-gold-500/25 bg-navy-950/95 p-2 object-contain shadow-xl" width="128" height="128" loading="lazy" />
+      <article class="group relative overflow-hidden rounded-3xl border border-white/15 bg-navy-900/70 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/40 hover:bg-navy-900/90 hover:shadow-[0_16px_50px_rgba(212,175,55,0.18)]">
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent-blue/15 via-transparent to-gold-500/15 opacity-60 transition duration-300 group-hover:opacity-100" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 h-24 w-48 rounded-full bg-gold-400/15 blur-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></div>
+        <div class="relative grid h-full gap-6 sm:grid-cols-[8.5rem_1fr] sm:items-center">
+          <img src="/products/primemonitor/cover.webp" alt="PrimeMonitor uygulaması" class="aspect-square w-34 rounded-2xl border border-gold-500/30 bg-navy-950/95 p-2 object-contain shadow-xl transition duration-500 group-hover:scale-105 group-hover:border-gold-400/60" width="136" height="136" loading="lazy" />
           <div>
             <div class="mb-2 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
-              <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>{t("home.currentKicker")}
+              <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse"></span>{t("home.currentKicker")}
             </div>
-            <h2 class="font-display text-2xl font-semibold text-white">PrimeMonitor</h2>
+            <h2 class="font-display text-2xl font-semibold text-white transition group-hover:text-gold-300">PrimeMonitor</h2>
             <p class="mt-2 text-sm leading-relaxed text-steel-400">{t("home.currentBody")}</p>
-            <a href={localePath("/projects/primemonitor", lang)} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-400 transition group-hover:text-gold-300">
+            <a href={localePath("/projects/primemonitor", lang)} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-400 transition group-hover:text-gold-300 group-hover:translate-x-1">
               {t("home.currentCta")} <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -120,9 +135,12 @@ const t = useTranslations(lang);
           { title: t("home.p2Title"), body: t("home.p2Body") },
           { title: t("home.p3Title"), body: t("home.p3Body") },
         ].map((item) => (
-          <div class="rounded-2xl glass gold-border p-6">
-            <h3 class="font-display text-lg font-semibold text-white">{item.title}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-steel-400">{item.body}</p>
+          <div class="group relative overflow-hidden rounded-2xl glass gold-border p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/40 hover:bg-navy-900/85 hover:shadow-[0_16px_40px_rgba(212,175,55,0.18)]">
+            <div class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-20 w-40 rounded-full bg-gold-400/15 blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></div>
+            <div class="relative">
+              <h3 class="font-display text-lg font-semibold text-white transition group-hover:text-gold-300">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-steel-400">{item.body}</p>
+            </div>
           </div>
         ))
       }

@@ -9,7 +9,7 @@ export function getPrimeTetrisCopy(lang: Lang): ProductCopy {
       windowsBtn: "Windows İndir (.exe)",
       portableBtn: "Taşınabilir Sürüm (.exe)",
       websiteBtn: "Canlı Oyunu Oyna",
-      githubBtn: "GitHub Repository",
+      githubBtn: "GitHub Deposu",
     };
   }
   if (lang === "zh") {
