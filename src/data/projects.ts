@@ -698,14 +698,13 @@ export const projects: Project[] = [
     downloadUrl: "https://github.com/MaximusPrime/PrimeVaultPersonalSafe/releases",
     downloadLabel: "Releases",
     website: "https://primevault.pages.dev",
-    cover: "/products/primevault/mockup_windows_panel.png",
-    logo: "/products/primevault/logo.png",
+    cover: "/products/primevault/cover.webp",
+    logo: "/products/primevault/logo.webp",
     gallery: [
-      "/products/primevault/gallery-01.png",
-      "/products/primevault/gallery-02.png",
-      "/products/primevault/gallery-03.png",
-      "/products/primevault/gallery-04.png",
-      "/products/primevault/gallery-05.png"
+      "/products/primevault/gallery-01.webp",
+      "/products/primevault/gallery-02.webp",
+      "/products/primevault/gallery-03.webp",
+      "/products/primevault/gallery-04.webp"
     ],
     accent: "from-gold-500/20 to-gold-600/5",
     icon: "vault",

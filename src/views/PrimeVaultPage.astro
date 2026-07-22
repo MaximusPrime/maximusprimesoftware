@@ -35,18 +35,17 @@ const highlightAccents = [
 ];
 
 const gallery = [
-  { src: `${ASSET}/gallery-01.png`, key: "g1" },
-  { src: `${ASSET}/gallery-02.png`, key: "g2" },
-  { src: `${ASSET}/gallery-03.png`, key: "g3" },
-  { src: `${ASSET}/gallery-04.png`, key: "g4" },
-  { src: `${ASSET}/gallery-05.png`, key: "g5" },
+  { src: `${ASSET}/gallery-01.webp`, key: "g1" },
+  { src: `${ASSET}/gallery-02.webp`, key: "g2" },
+  { src: `${ASSET}/gallery-03.webp`, key: "g3" },
+  { src: `${ASSET}/gallery-04.webp`, key: "g4" },
 ];
 ---
 
 <BaseLayout
   title={project.name}
   description={project.description}
-  image={`${ASSET}/mockup_windows_panel.png`}
+  image={`${ASSET}/cover.webp`}
   lang={lang}
 >
   <!-- Sticky Bar -->
@@ -70,7 +69,7 @@ const gallery = [
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 rounded-lg border border-gold-500/30 bg-gold-500/10 px-3 py-1.5 text-xs font-semibold text-gold-300 transition hover:bg-gold-500/20"
         >
-          🌐 {lang === "tr" ? "Web Sitesi" : lang === "zh" ? "官网" : "Website"}
+          🌐 PrimeVault Site
         </a>
         <a
           href={repositoryUrl}
@@ -89,7 +88,7 @@ const gallery = [
     <div class="relative inline-block">
       <div class="absolute -inset-6 rounded-full bg-gold-500/10 blur-2xl" aria-hidden="true"></div>
       <img
-        src={`${ASSET}/logo.png`}
+        src={`${ASSET}/logo.webp`}
         alt="PrimeVault Logo"
         class="relative mx-auto h-24 w-auto object-contain"
         width="113"
@@ -99,7 +98,7 @@ const gallery = [
     </div>
 
     <h1 class="mt-6 font-display text-4xl font-semibold tracking-tight text-white sm:text-6xl uppercase">
-      <span class="gold-text">PRIME VAULT</span>
+      <span class="gold-text" lang="en">PRIME VAULT</span>
     </h1>
     <p class="text-xs font-semibold uppercase tracking-[0.24em] text-steel-400 mt-2">
       Personal Safe
@@ -119,7 +118,7 @@ const gallery = [
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2.5 rounded-xl border border-gold-400/40 bg-gold-500/15 px-6 py-3.5 text-sm font-semibold text-gold-300 shadow-[0_0_25px_rgba(212,175,55,0.2)] transition hover:bg-gold-500/25"
       >
-        🌐 {lang === "tr" ? "Canlı Web Sitesi (primevault.pages.dev)" : lang === "zh" ? "访问官方网站 (primevault.pages.dev)" : "Live Web Site (primevault.pages.dev)"} →
+        🌐 Official Web Site (primevault.pages.dev) →
       </a>
       <a
         href={downloadUrl}
