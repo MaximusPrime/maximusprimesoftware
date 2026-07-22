@@ -3,7 +3,7 @@ import { projects } from "../../data/projects";
 import ProjectDetailPage from "../../views/ProjectDetailPage.astro";
 
 export function getStaticPaths() {
-  return projects.filter((project) => project.slug !== "primevault").map((project) => ({
+  return projects.map((project) => ({
     params: { slug: project.slug },
   }));
 }
