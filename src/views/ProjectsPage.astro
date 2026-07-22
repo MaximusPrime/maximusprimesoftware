@@ -12,8 +12,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const list = getLocalizedProjects(lang);
-const primeVault = list.find((project) => project.slug === "primevault");
-const globalProducts = list.filter((project) => project.slug !== "primevault");
 ---
 
 <BaseLayout title={t("products.title")} description={t("products.body")} lang={lang}>
@@ -25,25 +23,7 @@ const globalProducts = list.filter((project) => project.slug !== "primevault");
 
   <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
     <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-      {globalProducts.map((project) => <ProjectCard project={project} lang={lang} />)}
+      {list.map((project) => <ProjectCard project={project} lang={lang} />)}
     </div>
-
-    {primeVault && (
-      <div class="mt-16 border-t border-gold-500/20 pt-10">
-        <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-red-400/25 bg-red-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-red-200">
-              <span aria-hidden="true">🇹🇷</span>{t("products.turkiyeEdition")}
-            </div>
-            <h2 class="font-display text-2xl font-semibold text-white sm:text-3xl">{t("products.specialProduct")}</h2>
-            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-steel-400">{t("products.specialProductBody")}</p>
-          </div>
-          <span class="text-xs uppercase tracking-[0.2em] text-gold-500">{t("products.independentSite")} ↗</span>
-        </div>
-        <div class="max-w-[23rem]">
-          <ProjectCard project={primeVault} lang={lang} />
-        </div>
-      </div>
-    )}
   </section>
 </BaseLayout>
