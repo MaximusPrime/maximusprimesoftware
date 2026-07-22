@@ -12,6 +12,8 @@ interface Props {
 
 const { project, compact = false, lang = "en" } = Astro.props;
 const t = useTranslations(lang);
+// Catalog cards always open the internal product page. External websites belong
+// only to explicit actions within the product detail page.
 const href = localePath(`/projects/${project.slug}`, lang);
 ---
 

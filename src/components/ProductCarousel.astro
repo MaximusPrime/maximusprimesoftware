@@ -11,6 +11,8 @@ interface Props {
 const lang = Astro.props.lang ?? "en";
 const t = useTranslations(lang);
 
+const productHref = (slug: string) => localePath(`/projects/${slug}`, lang);
+
 // Triple the projects array to allow smooth, uninterrupted infinite looping and dragging space
 const carouselItems = [...projects, ...projects, ...projects];
 ---
@@ -39,7 +41,7 @@ const carouselItems = [...projects, ...projects, ...projects];
     <div id="carousel-track" class="flex w-max gap-6 px-4">
       {carouselItems.map((project, index) => (
         <a
-          href={localePath(`/projects/${project.slug}`, lang)}
+          href={productHref(project.slug)}
           class="carousel-card group relative w-80 shrink-0 rounded-2xl gold-border glass p-6 transition-all duration-300 hover:-translate-y-2 hover:border-gold-500/50 hover:bg-navy-900/90 hover:shadow-[0_16px_48px_rgba(212,175,55,0.2)]"
           aria-label={project.name}
           draggable="false"

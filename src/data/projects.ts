@@ -35,7 +35,6 @@ export type Project = {
   downloadUrl?: string;
   downloadLabel?: string;
   demo?: string;
-  website?: string;
   releaseNotes?: string;
   /** Optimized product cover (card + hero) */
   cover?: string;
@@ -248,7 +247,6 @@ export const projects: Project[] = [
     publisher: "Maximus Prime Software",
     github: "https://github.com/MaximusPrime/ClipBoardPrime",
     githubPublic: true,
-    website: "https://MaximusPrime.github.io/ClipBoardPrime",
     downloadUrl: "https://github.com/MaximusPrime/ClipBoardPrime/releases",
     downloadLabel: "Releases",
     cover: "/products/clipboardprime/cover.webp",
