@@ -248,6 +248,7 @@ export const projects: Project[] = [
     publisher: "Maximus Prime Software",
     github: "https://github.com/MaximusPrime/ClipBoardPrime",
     githubPublic: true,
+    website: "https://MaximusPrime.github.io/ClipBoardPrime",
     downloadUrl: "https://github.com/MaximusPrime/ClipBoardPrime/releases",
     downloadLabel: "Releases",
     cover: "/products/clipboardprime/cover.webp",
