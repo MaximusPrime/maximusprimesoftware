@@ -30,7 +30,7 @@ const carouselItems = [...projects, ...projects];
     <div class="flex w-max gap-5 animate-marquee">
       {carouselItems.map((project, index) => (
         <a
-          href={project.website ?? localePath(`/projects/${project.slug}`, lang)}
+          href={localePath(`/projects/${project.slug}`, lang)}
           class="group relative w-80 shrink-0 rounded-2xl gold-border glass p-5 transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:bg-navy-900/80 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]"
           aria-label={project.name}
         >
