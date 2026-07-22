@@ -83,20 +83,20 @@ const en: PrimeMonitorCopy = {
   heroLine1: "Precision monitoring.",
   heroLine2: "Beautifully presented.",
   heroBody:
-    "Validated hardware readings, demand-driven polling, RTSS-powered FPS analytics, taskbar metrics, game HUDs, widgets, history, and a secure remote dashboard — in one portable Windows application.",
+    "Hardware readings, RTSS-powered FPS analysis, taskbar metrics, game overlays, desktop widgets, history, and secure remote access — in one portable Windows application.",
   trustGpl: "GPL v3",
   trustPortable: "Portable",
   trustPlatform: "Windows 10/11 x64",
   heroShotAlt: "PrimeMonitor vertical main hardware panel",
-  heroCard1Title: "Demand-driven sensors",
-  heroCard1Body: "Poll only what active surfaces need",
+  heroCard1Title: "Efficient monitoring",
+  heroCard1Body: "Reads only the sensors required by visible views",
   heroCard2Title: "RTSS Shared Memory V2",
   heroCard2Body: "No game-process code injection",
   highlightsAria: "Key advantages",
   highlights: [
     {
-      title: "Validated measurements",
-      body: "Semantic sensor selection, standard units, physical-range checks, and last-known-good protection keep transient driver values from becoming misleading UI readings.",
+      title: "Reliable measurements",
+      body: "Standard units, range checks, and transient-value filtering keep readings consistent and easier to trust.",
     },
     {
       title: "Serious FPS analysis",
@@ -104,13 +104,13 @@ const en: PrimeMonitorCopy = {
     },
     {
       title: "Secure remote dashboard",
-      body: "Stream selected metrics to phones, tablets, and browsers on the local network with password protection, rate limiting, CSP headers, and constant-time password comparison.",
+      body: "View selected metrics from phones, tablets, and browsers on your local network through password-protected remote access.",
     },
   ],
-  featuresEyebrow: "One app, many surfaces",
+  featuresEyebrow: "One app, many views",
   featuresTitle: "Built around the way you monitor",
   featuresBody:
-    "From an always-visible taskbar strip to deep historical analysis, every surface shares the same efficient hardware producer and visual system.",
+    "From compact taskbar readings to detailed history charts, every view uses the same consistent measurements and visual system.",
   surfaces: [
     {
       title: "Main panel & taskbar",
@@ -158,21 +158,21 @@ const en: PrimeMonitorCopy = {
     },
   ],
   archEyebrow: "Accuracy & idle efficiency",
-  archTitle: "One validated, demand-driven pipeline",
+  archTitle: "Consistent readings across every view",
   archBody:
-    "Every surface consumes the same standardized measurement state instead of creating its own polling or conversion logic.",
+    "Panels, widgets, taskbar metrics, and the web dashboard all use the same validated measurement data.",
   archSteps: [
     {
-      title: "Active surfaces declare demand",
-      body: "Panels, widgets, taskbar, and web sessions request their exact metric keys.",
+      title: "Visible views request what they need",
+      body: "Panels, widgets, taskbar metrics, and web sessions request only the measurements they display.",
     },
     {
-      title: "Select, normalize, validate",
-      body: "Trusted sensors are selected semantically, converted to standard units, range-checked, and protected from invalid transients.",
+      title: "Check and standardize readings",
+      body: "PrimeMonitor selects suitable sensors, converts values to standard units, and filters temporary invalid readings.",
     },
     {
-      title: "One snapshot fans out",
-      body: "Local surfaces and authorized WebSocket clients consume the same validated state; unused source groups stay dormant.",
+      title: "Share one consistent data set",
+      body: "Local views and authorized web connections receive the same readings, while unused sensors remain idle.",
     },
   ],
   galleryEyebrow: "Real application screenshots",
@@ -231,7 +231,7 @@ const en: PrimeMonitorCopy = {
     "PrimeMonitor is GPL v3 open-source software. Desktop monitoring remains local. Remote access is optional and configurable; external-interface listening requires password protection.",
   securityTags: [
     "Password-gated remote access",
-    "Rate limiting & CSP",
+    "Protection against abusive access",
     "Auditable source code",
     "Local hardware monitoring",
   ],
@@ -264,7 +264,7 @@ const en: PrimeMonitorCopy = {
     },
   ],
   ctaTitle: "See the machine behind the experience.",
-  ctaBody: "Download PrimeMonitor, choose the surfaces you need, and make the monitoring your own.",
+  ctaBody: "Download PrimeMonitor, choose the views you need, and tailor the monitoring experience to your desktop.",
   ctaDownload: "Download latest release",
   close: "Close",
 };
@@ -279,38 +279,38 @@ const tr: PrimeMonitorCopy = {
   download: "İndir",
   downloadWindows: "Windows için indir",
   viewSource: "Kaynağı gör",
-  badge: "Yüksek Performanslı Donanım & Sistem Telemetrisi",
+  badge: "Donanım ve Sistem İzleme",
   heroLine1: "Hassas izleme.",
   heroLine2: "Zarif sunum.",
   heroBody:
-    "Doğrulanmış donanım okumaları, talep odaklı yoklama, RTSS destekli FPS analitiği, görev çubuğu ölçümleri, oyun HUD’ları, widget’lar, geçmiş ve güvenli uzak gösterge paneli — tek taşınabilir Windows uygulamasında.",
+    "Donanım ölçümleri, RTSS destekli FPS analizi, görev çubuğu bilgileri, oyun performansı ekranları, masaüstü bileşenleri, geçmiş ve güvenli uzaktan erişim — tek taşınabilir Windows uygulamasında.",
   trustGpl: "GPL v3",
   trustPortable: "Taşınabilir",
   trustPlatform: "Windows 10/11 x64",
   heroShotAlt: "PrimeMonitor dikey ana donanım paneli",
-  heroCard1Title: "Talep odaklı sensörler",
-  heroCard1Body: "Yalnızca aktif yüzeylerin ihtiyacını yokla",
+  heroCard1Title: "Düşük kaynak kullanımı",
+  heroCard1Body: "Yalnızca açık ekranların ihtiyaç duyduğu sensörleri izler",
   heroCard2Title: "RTSS Shared Memory V2",
   heroCard2Body: "Oyun sürecine kod enjeksiyonu yok",
   highlightsAria: "Öne çıkan avantajlar",
   highlights: [
     {
-      title: "Doğrulanmış ölçümler",
-      body: "Anlamsal sensör seçimi, standart birimler, fiziksel aralık kontrolleri ve son bilinen iyi değer koruması; geçici sürücü gürültüsünün UI’da yanıltıcı okuma olmasını engeller.",
+      title: "Güvenilir ölçümler",
+      body: "Sensör değerlerini standart birimlere dönüştürür, olağan dışı geçici okumaları ayıklar ve ekranda tutarlı sonuçlar gösterir.",
     },
     {
       title: "Ciddi FPS analizi",
-      body: "Oyun sürecine kod enjekte etmeden RTSS paylaşılan belleğinden FPS ve kare temposunu oku. Ortalama, min, max, %1 low, %0,1 low ve kare süresini izle.",
+      body: "Oyuna kod eklemeden RTSS üzerinden FPS ve kare sürelerini izler. Ortalama, en düşük, en yüksek, %1 düşük ve %0,1 düşük değerlerini gösterir.",
     },
     {
       title: "Güvenli uzak pano",
-      body: "Seçili metrikleri yerel ağdaki telefon, tablet ve tarayıcılara parola koruması, hız sınırı, CSP başlıkları ve sabit süreli parola karşılaştırması ile aktar.",
+      body: "Seçtiğiniz ölçümleri yerel ağdaki telefon, tablet ve tarayıcılarda parola korumasıyla güvenli biçimde görüntüler.",
     },
   ],
-  featuresEyebrow: "Tek uygulama, birçok yüzey",
+  featuresEyebrow: "Tek uygulama, birçok görünüm",
   featuresTitle: "İzleme biçiminize göre tasarlandı",
   featuresBody:
-    "Her zaman görünen görev çubuğu şeridinden derin geçmiş analizine kadar her yüzey aynı verimli donanım üreticisini ve görsel sistemi paylaşır.",
+    "Görev çubuğundaki kısa bilgilerden ayrıntılı geçmiş grafiklerine kadar bütün görünümler aynı tutarlı ölçümleri kullanır.",
   surfaces: [
     {
       title: "Ana panel ve görev çubuğu",
@@ -322,7 +322,7 @@ const tr: PrimeMonitorCopy = {
     },
     {
       title: "18 tema ve canlı editör",
-      body: "Renk, tipografi, boyut, boşluk, kenarlık, opaklık ve görev çubuğu sunumunu canlı önizlemeyle düzenle. Tema bilincine sahip paneller ve web yüzeyleri uyumlu kalır.",
+      body: "Renkleri, yazı tiplerini, boyutları, boşlukları, kenarlıkları ve saydamlığı canlı önizlemeyle düzenleyin. Paneller ve web görünümü seçtiğiniz temayla uyumlu kalır.",
     },
     {
       title: "Geçmiş ve tanılama",
@@ -350,7 +350,7 @@ const tr: PrimeMonitorCopy = {
     },
     {
       title: "İstediğinizde etkileşim",
-      body: "Tıklanabilir veya tıklama geçişli, en üstte, kayıtlı konumlar. Always-on-top pencereli ve sınırlı tam ekranda çalışır.",
+      body: "Tıklanabilir veya tıklama geçişli kullanım, en üstte tutma ve kayıtlı konum desteği. Pencereli ve kenarlıksız tam ekran modlarında çalışır.",
     },
     {
       title: "Bağımsız görsel kimlik",
@@ -358,21 +358,21 @@ const tr: PrimeMonitorCopy = {
     },
   ],
   archEyebrow: "Doğruluk ve boşta verimlilik",
-  archTitle: "Tek doğrulanmış, talep odaklı hat",
+  archTitle: "Her görünümde tutarlı ölçümler",
   archBody:
-    "Her yüzey kendi yoklama veya dönüşüm mantığını oluşturmak yerine aynı standart ölçüm durumunu tüketir.",
+    "Paneller, masaüstü bileşenleri, görev çubuğu ve web görünümü aynı doğrulanmış ölçüm verilerini kullanır.",
   archSteps: [
     {
-      title: "Aktif yüzeyler talep bildirir",
-      body: "Paneller, widget’lar, görev çubuğu ve web oturumları tam metrik anahtarlarını ister.",
+      title: "Açık görünümler ihtiyaçlarını bildirir",
+      body: "Paneller, masaüstü bileşenleri, görev çubuğu ve web oturumları yalnızca gösterdikleri ölçümleri ister.",
     },
     {
-      title: "Seç, normalize et, doğrula",
-      body: "Güvenilir sensörler anlamsal seçilir, standart birimlere çevrilir, aralık kontrolünden geçer ve geçersiz geçişlerden korunur.",
+      title: "Ölçümleri denetle",
+      body: "Uygun sensörleri seçer, değerleri standart birimlere çevirir ve geçici hatalı okumaları ayıklar.",
     },
     {
-      title: "Tek anlık görüntü dağıtılır",
-      body: "Yerel yüzeyler ve yetkili WebSocket istemcileri aynı doğrulanmış durumu tüketir; kullanılmayan kaynak grupları uykuda kalır.",
+      title: "Tutarlı veriyi paylaş",
+      body: "Yerel görünümler ve yetkili web bağlantıları aynı ölçümleri kullanır; ihtiyaç duyulmayan sensörler boşuna çalıştırılmaz.",
     },
   ],
   galleryEyebrow: "Gerçek uygulama ekran görüntüleri",
@@ -430,7 +430,7 @@ const tr: PrimeMonitorCopy = {
     "PrimeMonitor GPL v3 açık kaynak yazılımdır. Masaüstü izleme yerel kalır. Uzak erişim isteğe bağlı ve yapılandırılabilirdir; dış arayüz dinleme parola koruması gerektirir.",
   securityTags: [
     "Parola korumalı uzak erişim",
-    "Hız sınırı ve CSP",
+    "Kötüye kullanıma karşı erişim koruması",
     "Denetlenebilir kaynak kod",
     "Yerel donanım izleme",
   ],
@@ -455,7 +455,7 @@ const tr: PrimeMonitorCopy = {
     },
     {
       q: "Tam ekran oyunlarda widget neden kaybolur?",
-      a: "Widget’lar standart Windows masaüstü pencereleridir. Always-on-top pencereli ve sınırlı tam ekranda çalışır; özel tam ekran standart bir widget’ı oyunun üstünde gösteremez.",
+      a: "Widget’lar standart Windows masaüstü pencereleridir. En üstte tutma özelliği pencereli ve kenarlıksız tam ekranda çalışır; özel tam ekran modunda standart bir pencere oyunun üzerinde gösterilemez.",
     },
     {
       q: "Telefondan izleyebilir miyim?",
@@ -463,7 +463,7 @@ const tr: PrimeMonitorCopy = {
     },
   ],
   ctaTitle: "Deneyimin arkasındaki makineyi görün.",
-  ctaBody: "PrimeMonitor’u indirin, ihtiyacınız olan yüzeyleri seçin ve izlemeyi kendinize göre ayarlayın.",
+  ctaBody: "PrimeMonitor’u indirin, ihtiyacınız olan görünümleri seçin ve izleme ekranınızı kendinize göre ayarlayın.",
   ctaDownload: "Son sürümü indir",
   close: "Kapat",
 };
@@ -547,7 +547,7 @@ const zh: PrimeMonitorCopy = {
     },
     {
       title: "需要时再交互",
-      body: "可点击或点击穿透、置顶、保存位置。窗口化与无边框全屏支持 always-on-top。",
+      body: "支持点击、点击穿透、窗口置顶和位置记忆；适用于窗口化与无边框全屏模式。",
     },
     {
       title: "独立视觉身份",

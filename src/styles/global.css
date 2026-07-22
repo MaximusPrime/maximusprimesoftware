@@ -68,8 +68,8 @@
 }
 
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-8px) scale(1.03); }
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 0.92; }
 }
 
 @keyframes shimmer {
@@ -86,11 +86,11 @@
 }
 
 .animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
+  animation: floatSlow 9s ease-in-out infinite;
 }
 
 .animate-shimmer {
-  animation: shimmer 4s infinite;
+  animation: shimmer 6s ease-in-out infinite;
 }
 
 /* Hide scrollbar for smooth draggable carousel */

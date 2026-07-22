@@ -297,7 +297,7 @@ export const projects: Project[] = [
       {
         title: "Tray-First UX Flow",
         description:
-          "Lives in the system tray and supports a 'close on blur' workflow that stays out of your way until called, perfect for power-user productivity.",
+          "Lives in the system tray and supports a 'close on blur' workflow designed for keyboard-focused productivity.",
       },
     ],
     highlights: [
@@ -357,8 +357,8 @@ export const projects: Project[] = [
       "English ↔ Turkish offline translation packs with SHA-256 integrity verification on install",
       "Free web translation fallback using Google GTX and MyMemory API wrappers (no API keys required)",
       "Screen capture flexibility: capture a complete monitor or target the active window",
-      "DPI-aware, multi-monitor support: overlay fits perfectly across high-resolution displays",
-      "Privacy-first: sends only extracted text in web mode, never uploads screenshots or telemetry",
+      "DPI-aware, multi-monitor support for consistent overlay placement across high-resolution displays",
+      "Privacy-first: web mode is designed to send extracted text without uploading screenshots or telemetry",
       "System tray experience: single-click menus, double-click capture triggers, and background execution",
       "Visual toolbar stays top-center of the active screen with controls for scaling and font styling",
     ],
@@ -614,12 +614,12 @@ export const projects: Project[] = [
   },
   {
     slug: "primevault",
-    name: "PrimeVault",
+    name: "Prime Vault",
     tagline: "Your Personal Safe for Double-Entry Bookkeeping and Privacy.",
     description:
       "A local-first encrypted personal finance vault for Windows with double-entry accounting, multi-currency support, debt tracking, recurring transactions, and rich reports.",
     longDescription:
-      "PrimeVault is a local-first personal finance ledger built around double-entry bookkeeping and client-side encryption. It tracks income, expenses, bank accounts, cash, credit cards, investments, debts, installments, and recurring transactions across multiple currencies. Optional Supabase synchronization stores encrypted entity payloads protected by row-level access controls, while the local encrypted database remains the primary workspace.",
+      "Prime Vault is a local-first personal finance ledger built around double-entry bookkeeping and client-side encryption. It tracks income, expenses, bank accounts, cash, credit cards, investments, debts, installments, and recurring transactions across multiple currencies. Optional Supabase synchronization stores encrypted data protected by account-level access controls, while the encrypted local database remains the primary workspace.",
     features: [
       "Double-entry bookkeeping automatically mapping every transaction",
       "Multi-account management: cash, bank, credit cards, investments, and debts",

@@ -56,7 +56,7 @@ const tr: PrimeVaultCopy = {
   windowsBtn: "Windows",
   androidBtn: "Android",
   sectionTitle: "Prime Vault ile Neler Yaparsınız?",
-  sectionSub: "Kişisel finansınızı profesyonel düzeyde yönetin. Her kuruşun hesabını tutun.",
+  sectionSub: "Gelir, gider ve hesaplarınızı ayrıntılı biçimde yönetin.",
   cards: [
     {
       title: "Gelir & Gider Takibi",
@@ -110,7 +110,7 @@ const tr: PrimeVaultCopy = {
         { label: "Aylık Gelir-Gider Özeti", text: "Bu ay ne kadar kazandınız, ne kadar harcadınız?" },
         { label: "Kategori Analizi", text: "En çok neye para harcadığınızı görün." },
         { label: "Trend Grafikleri", text: "6 aylık gelir-gider trendlerinizi izleyin." },
-        { label: "PDF & Excel Export", text: "Raporlarınızı profesyonel formatta dışarı aktarın." }
+        { label: "PDF ve Excel Aktarımı", text: "Raporlarınızı paylaşılabilir dosyalar olarak dışa aktarın." }
       ]
     },
     {
@@ -154,7 +154,7 @@ const tr: PrimeVaultCopy = {
   winFeatures: [
     "Detaylı İşlem Geçmişi: Tüm gelir ve giderlerinizi filtreleyip arayın. Yüzlerce işlem arasında saniyede bulun.",
     "Görsel Grafikler: Aylık gelir-gider trendleri, kategori dağılımları ve hesap bazlı analizler.",
-    "PDF & Excel Export: Raporlarınızı profesyonel formatta dışarı aktarın. Muhasebeci ile paylaşın.",
+    "PDF ve Excel Aktarımı: Raporlarınızı dışa aktarın ve gerektiğinde muhasebecinizle paylaşın.",
     "Canlı Döviz Kuru: TCMB kurları anlık güncellenir. Dolar/Euro hesaplarınızın TL karşılığını görün."
   ],
   andTitle: "Android",
@@ -166,7 +166,7 @@ const tr: PrimeVaultCopy = {
     "Karanlık Tema: OLED ekranlarda optimize edilmiş gerçek siyah tema. Gözü yormayan, pil tasarruflu."
   ],
   infraTitle: "Profesyonel Finans Altyapısı",
-  infraSub: "Prime Vault, amatör bir uygulama değil. Profesyonel muhasebe standartları üzerine inşa edilmiştir.",
+  infraSub: "Kayıt tutarlılığı, değişiklik geçmişi ve çift taraflı muhasebe ilkeleri temel alınarak geliştirilmiştir.",
   infraGrid: [
     {
       title: "Çift Taraflı Kayıt",
@@ -176,7 +176,7 @@ const tr: PrimeVaultCopy = {
     {
       title: "Değiştirilemez Kayıtlar",
       desc: "Kaydedilmiş hiçbir işlem silinmez veya değiştirilemez.",
-      why: "Kasada beklerken bile harcamayı girdiğinizde hata yaptınız mı? Sistem \"düzeltme kaydı\" oluşturur. Orijinal kayıt belge olarak saklanır. Finansal geçmişiniz manipüle edilemez, her zaman doğru kalır."
+      why: "Bir harcamayı yanlış girdiğinizde sistem ayrı bir düzeltme kaydı oluşturur. Orijinal kayıt korunur ve değişiklik geçmişi daha sonra incelenebilir."
     },
     {
       title: "Geçmiş Korunur",
@@ -186,7 +186,7 @@ const tr: PrimeVaultCopy = {
     {
       title: "Ya Hepsi Ya Hiçbiri",
       desc: "Veritabanına yazılan bir işlem ya tamamen gerçekleşir ya da hiç yazılmaz.",
-      why: "Transfer yaparken yarım kalan işlem olamaz. Bu sistemde işlem yarıda kalırsa otomatik geri alınır. İki ucu da etkileyen işlemler asla bozulmaz."
+      why: "Transfer işlemleri veritabanı hareketi içinde birlikte uygulanır; adımlardan biri tamamlanamazsa yapılan değişiklikler geri alınır."
     },
     {
       title: "Kur Farkı Takibi",
@@ -194,19 +194,19 @@ const tr: PrimeVaultCopy = {
       example: "100$ aldığınızda kur 32 idi, sattığınızda 35. Aradaki 300 TL fark \"Kur Kazancı\" olarak kaydedilir. Döviz işlemlerinden ne kadar kar/zarar ettiğinizi bilin."
     },
     {
-      title: "Askeri Düzey Şifreleme",
+      title: "AES-256 Veri Şifreleme",
       desc: "Verileriniz AES-256 ile şifrelenir. Sadece siz PIN'i bilirsiniz.",
-      why: "SIFIR BİLGİ: Sunucularımız bile verinizi okuyamaz. Şifre çözme anahtarı sadece sizin cihazınızda. Biz dahil kimse finansal verilerinize erişemez."
+      why: "Finansal içerik, isteğe bağlı senkronizasyondan önce cihazınızda şifrelenir; hizmet altyapısına şifreli biçimde aktarılır."
     }
   ],
   syncBadge: "HİBRİT MİMARİ",
   syncTitle: "Cihazlar Arası Senkronizasyon",
   syncSub: "Bir Windows cihazındaki şifreli kayıtlarınız, isteğe bağlı senkronizasyon ile diğer yetkili cihazlarınıza güvenli biçimde aktarılır.",
   syncPoints: [
-    { title: "Anlık Senkronizasyon", desc: "İnternet varsa veriler saniyeler içinde diğer cihazlara ulaşır. WebSocket tabanlı gerçek zamanlı iletişim." },
+    { title: "Cihazlar Arası Senkronizasyon", desc: "Bağlantı koşulları uygun olduğunda güncellemeler diğer yetkili cihazlara iletilir." },
     { title: "Offline-First", desc: "İnternet yoksa sorun yok. Tüm işlemler yerel veritabanına kaydedilir. Bağlantı gelince otomatik senkronize olur." },
-    { title: "Uçtan Uca Şifreleme", desc: "Veriler cihazınızda şifrelenir, sunucu sadece \"kapalı mektup\" taşır. Sunucu içeriği asla okuyamaz." },
-    { title: "Bağımsız Yedekleme", desc: "Senkronizasyon ve yedekleme farklı sistemlerdir. Şifreli tam veritabanı yedeği Supabase (EU) altyapısında güvenle saklanır." }
+    { title: "İstemci Taraflı Şifreleme", desc: "Desteklenen içerik cihazınızda şifrelenir ve hizmet altyapısına şifreli biçimde aktarılır." },
+    { title: "Bağımsız Yedekleme", desc: "Senkronizasyon ve yedekleme farklı sistemlerdir. Şifreli veritabanı yedeği bulut altyapısında saklanabilir." }
   ],
   syncFooterNote: "Sunucu yalnızca şifreli veri taşır. Anahtarı sadece siz bilirsiniz.",
   viewTitle: "Uygulama Görünümü",
@@ -222,20 +222,20 @@ const tr: PrimeVaultCopy = {
   notTitle: "Prime Vault Ne DEĞİLDİR?",
   notSub: "Veri toplama endüstrisi çağında, kendimizi yapmayı reddettiğimiz şeylerle tanımlıyoruz.",
   notPoints: [
-    { title: "Backend Sunucusu Yok", desc: "Verilerinizi işleyen bir sunucumuz yok. Hesaplama tamamen cihazınızda yapılır." },
+    { title: "Yerel Hesaplama", desc: "Temel finansal hesaplamalar cihazınızda yapılır; isteğe bağlı senkronizasyon ve yedekleme ayrı çevrim içi hizmetler kullanır." },
     { title: "Analitik Yok", desc: "Google Analytics, Facebook Pixel veya herhangi bir izleme kodu kullanmıyoruz." },
     { title: "Çerez Yok", desc: "Uygulamada takip çerezi (cookie) bulunmaz." },
     { title: "E-posta Toplama Yok", desc: "Newsletter, kayıt formu veya e-posta listesi yok. Pazarlama yapmıyoruz." },
-    { title: "Reklam Yok", desc: "Uygulamada reklam göstermiyoruz, göstermeyeceğiz." },
+    { title: "Reklam Yok", desc: "Uygulamanın mevcut sürümünde reklam gösterilmez." },
     { title: "Bulut Silosu Yok", desc: "Yapay zeka analizi, bulut işleme veya \"akıllı öneriler\" yok. Verileriniz sizin." }
   ],
   philTitle: "Felsefemiz",
   philDesc: "Prime Vault, finansal verilerinizi sizin yerinize yönetmez. Size araçları verir, siz yönetirsiniz. Biz sadece bir kasa sağlıyoruz. Anahtarı siz tutuyorsunuz.",
   philFooter: "Sistem Anayasası v2.5",
   footerTitle: "PRIME VAULT PERSONAL SAFE",
-  footerVersion: "Sürüm: v2.5.0 (Platinum)",
+  footerVersion: "Sürüm: v2.5.0",
   footerPower: "Powered by PRIME VAULT",
-  footerSecurityBadge: "Uçtan Uca Askeri Düzey Güvenlik",
+  footerSecurityBadge: "AES-256 İstemci Taraflı Şifreleme",
   footerLinks: {
     privacy: "Gizlilik Politikası",
     terms: "Kullanım Koşulları"
@@ -361,7 +361,7 @@ const en: PrimeVaultCopy = {
     "Dark Theme: Real black theme optimized on OLED screens. Eye-friendly and battery-saving."
   ],
   infraTitle: "Professional Financial Infrastructure",
-  infraSub: "Prime Vault is not an amateur application. It is built on professional accounting standards.",
+  infraSub: "Built around consistent records, traceable corrections, and double-entry bookkeeping principles.",
   infraGrid: [
     {
       title: "Double-Entry Bookkeeping",
@@ -381,7 +381,7 @@ const en: PrimeVaultCopy = {
     {
       title: "All or Nothing",
       desc: "A transaction written to the database either takes place completely or is not written at all.",
-      why: "No half-finished transactions during transfers. In this system, if the transaction is interrupted, it is automatically rolled back. Transactions affecting both sides are never corrupted."
+      why: "Transfer steps are applied within a database transaction; if one step cannot complete, the related changes are rolled back."
     },
     {
       title: "Exchange Difference Tracking",
@@ -389,19 +389,19 @@ const en: PrimeVaultCopy = {
       example: "When you bought $100, the rate was 32, you sold at 35. The 300 TL difference is recorded as \"Exchange Gain\". Know how much profit/loss you made from foreign exchange transactions."
     },
     {
-      title: "Military-Grade Encryption",
+      title: "AES-256 Data Encryption",
       desc: "Your data is encrypted with AES-256. Only you know the PIN.",
-      why: "ZERO-KNOWLEDGE: Even our servers cannot read your data. The decryption key is only on your device. Nobody, including us, can access your financial data."
+      why: "Financial content is encrypted on the device before optional synchronization and is transferred to the service infrastructure in encrypted form."
     }
   ],
   syncBadge: "HYBRID ARCHITECTURE",
   syncTitle: "Cross-Device Synchronization",
   syncSub: "Encrypted records from one Windows device can be transferred securely to your other authorized devices through optional synchronization.",
   syncPoints: [
-    { title: "Instant Sync", desc: "If there is internet, data reaches other devices in seconds. WebSocket-based real-time communication." },
+    { title: "Cross-Device Sync", desc: "When connection conditions allow, updates are delivered to your other authorized devices." },
     { title: "Offline-First", desc: "No internet, no problem. All transactions are recorded in the local database. Automatically syncs when connection returns." },
-    { title: "End-to-End Encryption", desc: "Data is encrypted on your device, the server only carries a \"closed letter\". The server can never read the content." },
-    { title: "Independent Backup", desc: "Synchronization and backup are different systems. Encrypted full database backup is safely stored in Supabase (EU) infrastructure." }
+    { title: "Client-Side Encryption", desc: "Supported content is encrypted on your device and transferred to the service infrastructure in encrypted form." },
+    { title: "Independent Backup", desc: "Synchronization and backup are separate systems. An encrypted database backup can be stored in cloud infrastructure." }
   ],
   syncFooterNote: "The server only carries encrypted data. Only you know the key.",
   viewTitle: "Application Interface",
@@ -417,20 +417,20 @@ const en: PrimeVaultCopy = {
   notTitle: "What Prime Vault is NOT?",
   notSub: "In the age of data collection industry, we define ourselves by what we refuse to do.",
   notPoints: [
-    { title: "No Backend Server", desc: "We don't have a server that processes your data. Calculation is fully performed on your device." },
+    { title: "Local Computation", desc: "Core financial calculations run on your device; optional sync and backup use separate online services." },
     { title: "No Analytics", desc: "We do not use Google Analytics, Facebook Pixel, or any tracking code." },
     { title: "No Cookies", desc: "No tracking cookies in the application." },
     { title: "No Email Collection", desc: "No newsletters, registration forms, or email lists. We do not do marketing." },
-    { title: "No Ads", desc: "We do not show ads in the application, and we never will." },
+    { title: "No Ads", desc: "The current version does not display advertising." },
     { title: "No Cloud Silos", desc: "No AI analysis, cloud processing, or \"smart recommendations\". Your data is yours." }
   ],
   philTitle: "Our Philosophy",
   philDesc: "Prime Vault does not manage your financial data for you. It gives you the tools, you manage it. We only provide a safe. You hold the key.",
   philFooter: "System Constitution v2.5",
   footerTitle: "PRIME VAULT PERSONAL SAFE",
-  footerVersion: "Version: v2.5.0 (Platinum)",
+  footerVersion: "Version: v2.5.0",
   footerPower: "Powered by PRIME VAULT",
-  footerSecurityBadge: "End-to-End Military-Grade Security",
+  footerSecurityBadge: "AES-256 Client-Side Encryption",
   footerLinks: {
     privacy: "Privacy Policy",
     terms: "Terms of Use"
@@ -540,7 +540,7 @@ const zh: PrimeVaultCopy = {
   devicesTitle: "面向 Windows 的财务控制中心",
   devicesSub: "本地优先的数据模型、专注的桌面体验，以及可选的加密同步。",
   winTitle: "Windows 客户端",
-  winDesc: "功能完备的桌面端财务控制中心。在大屏幕上进行深度数据 analysis，以及批量交易管理操作。",
+  winDesc: "功能完备的桌面端财务控制中心，可在大屏幕上进行深入的数据分析和批量交易管理。",
   winFeatures: [
     "详细交易历史：按多维度筛选和搜索所有收支项目。数秒内从成百上千笔交易中找到目标款项。",
     "直观统计图表：月度收支走势、消费类别分布图以及各账户余额对比。",
@@ -556,7 +556,7 @@ const zh: PrimeVaultCopy = {
     "原生黑夜主题：专为 OLED 屏幕设计的纯黑配色方案，夜间使用不刺眼，同时极大地节省电量。"
   ],
   infraTitle: "专业财务底层架构",
-  infraSub: "Prime Vault 绝非业余玩具。它是基于严苛的专业会计标准构建的记账工具。",
+  infraSub: "围绕一致的记录、可追溯的更正和复式记账原则构建。",
   infraGrid: [
     {
       title: "复式记账法",
@@ -576,7 +576,7 @@ const zh: PrimeVaultCopy = {
     {
       title: "原子性交易保障",
       desc: "写入数据库的操作遵循“全有或全无”原则，不存在写入一半的脏数据。",
-      why: "在进行账户内转账时绝不会出现“扣减了源头、却未加入目标”的事故。任何网络中断或程序崩溃都会触发事务回滚，确保资产账目绝对对称平衡。"
+      why: "转账步骤在同一个数据库事务中执行；如果其中一步无法完成，相关更改会被回滚。"
     },
     {
       title: "汇兑损益差额计算",
@@ -584,9 +584,9 @@ const zh: PrimeVaultCopy = {
       example: "以 32 的汇率买入 100 美元，之后以 35 的汇率卖出。系统会自动生成一条 300 TL 的“汇兑收益”科目记录，帮您理清汇率变动带来的盈亏。"
     },
     {
-      title: "军事级安全本地加密",
+      title: "AES-256 本地数据加密",
       desc: "您的所有本地财务敏感数据均经过 AES-256 强力加密存储。只有您自己知道 PIN 密钥。",
-      why: "零知识架构：我们的同步云端服务器绝不保存您的解密密钥。所有数据均在您的设备上本地加解密，没有任何第三方（包括我们）能窥探您的私人账目。"
+      why: "可选同步启用前，财务内容会先在设备上加密，再以加密形式传输至服务基础设施。"
     }
   ],
   syncBadge: "混合式同步架构",
@@ -596,7 +596,7 @@ const zh: PrimeVaultCopy = {
     { title: "实时同步通道", desc: "检测到网络可用时，利用加密的 WebSocket 通道在数秒内同步给其他关联设备。" },
     { title: "本地优先设计", desc: "断网状态下所有记账和查询功能完全不受影响，自动写入本地，网络重连后自动在后台静默增量同步." },
     { title: "端到端加密保障", desc: "数据在离开设备前已被本地 PIN 衍生出来的密钥加密，云端服务器只充当看不见信件内容的“加密快递员”。" },
-    { title: "安全物理隔离", desc: "同步服务采用部署在欧盟境内的 Supabase 安全基础架构，配合最高等级的 PostgreSQL 行级安全保护（RLS）。" }
+    { title: "独立备份", desc: "同步与备份是两个独立系统；加密数据库备份可存储在云端基础设施中。" }
   ],
   syncFooterNote: "云端服务器仅扮演中继角色，对明文数据零知识。密钥由您个人掌控。",
   viewTitle: "应用系统截屏",
@@ -616,16 +616,16 @@ const zh: PrimeVaultCopy = {
     { title: "无分析追踪", desc: "我们不使用 Google Analytics、Facebook Pixel 或任何追踪代码。" },
     { title: "无 Cookie", desc: "应用中没有任何追踪 Cookie。" },
     { title: "无邮箱收集", desc: "没有通讯简报、注册表单或邮件列表。我们不做营销骚扰。" },
-    { title: "无广告", desc: "我们不在应用中显示广告，以后也永远不会。" },
+    { title: "无广告", desc: "应用当前版本不显示广告。" },
     { title: "无云端数据孤岛", desc: "没有 AI 分析、云处理或“智能推荐”。您的数据完全属于您自己。" }
   ],
   philTitle: "产品信念",
   philDesc: "Prime Vault 从不越俎代庖替您理财。我们只为您提供最得心应手的工具，理财的决定权完全在您。我们为您提供这口保密柜，钥匙由您握着。",
   philFooter: "产品宪章 v2.5",
   footerTitle: "PRIME VAULT PERSONAL SAFE",
-  footerVersion: "版本：v2.5.0 (Platinum)",
+  footerVersion: "版本：v2.5.0",
   footerPower: "Powered by PRIME VAULT",
-  footerSecurityBadge: "端到端端军事级安全保障",
+  footerSecurityBadge: "AES-256 客户端加密",
   footerLinks: {
     privacy: "隐私政策",
     terms: "使用条款"

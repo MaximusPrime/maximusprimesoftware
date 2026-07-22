@@ -10,12 +10,12 @@ export const ui = {
     "nav.menu": "Open menu",
     "nav.language": "Language",
 
-    "site.tagline": "Independent software, thoughtfully built for Windows.",
+    "site.tagline": "Independent software, thoughtfully designed.",
     "site.description":
-      "Maximus Prime Software is the independent practice of a solo developer, creating focused Windows applications with an emphasis on performance, clarity, and lasting quality.",
+      "Maximus Prime Software is an independent development studio creating focused digital products with an emphasis on performance, clarity, privacy, and long-term maintainability.",
     "site.studio": "Studio",
     "site.footerBlurb":
-      "A solo, independent software studio creating purposeful Windows applications.",
+      "A solo, independent studio creating purposeful software across evolving platforms.",
     "site.navigate": "Navigate",
     "site.connect": "Contact",
     "site.rights": "All rights reserved.",
@@ -42,24 +42,24 @@ export const ui = {
     "home.p1Title": "Clear design",
     "home.p1Body":
       "Interfaces stay readable and purposeful — visual detail supports the task instead of competing with it.",
-    "home.p2Title": "Desktop first",
+    "home.p2Title": "Platform-aware engineering",
     "home.p2Body":
-      "Built for Windows workflows: keyboard-friendly controls, tray-friendly tools, and low friction day to day.",
+      "Each product is shaped around the strengths, conventions, and real usage patterns of its target platform.",
     "home.p3Title": "Transparent delivery",
     "home.p3Body":
       "Public repositories where appropriate, versioned releases, and product pages you can evaluate before installing.",
     "home.identityKicker": "Personal studio",
     "home.identityTitle": "One developer. One consistent product vision.",
-    "home.identityBody": "Maximus Prime Software is the personal studio of computer engineer Maximus Prime. Product design, development, testing, documentation, and long-term maintenance are carried out independently under one focused identity.",
+    "home.identityBody": "Maximus Prime Software is the independent product studio of computer engineer Maximus Prime. Every product is shaped through a single, consistent process spanning research, interface design, engineering, testing, documentation, security, and long-term maintenance. The studio currently delivers focused Windows software while building a foundation for thoughtfully designed products on additional platforms.",
     "home.identityCta": "Discover the studio",
     "home.currentKicker": "Currently in development",
     "home.currentBody": "A precise Windows monitoring experience for hardware metrics, FPS analytics, desktop widgets, and remote dashboards.",
     "home.currentCta": "Explore PrimeMonitor",
 
     "cta.kicker": "Independent Portfolio",
-    "cta.title": "Explore the Windows Product Suite",
+    "cta.title": "Explore the Product Portfolio",
     "cta.body":
-      "Discover high-performance desktop utilities, monitoring systems, audio software, and security-focused applications.",
+      "Explore focused utilities, monitoring systems, audio software, and privacy-conscious applications built for real workflows.",
     "cta.github": "GitHub Studio ↗",
     "cta.browse": "Browse All Products",
 
@@ -171,12 +171,12 @@ export const ui = {
     "nav.menu": "Menüyü aç",
     "nav.language": "Dil",
 
-    "site.tagline": "Windows için özenle geliştirilen bağımsız yazılımlar.",
+    "site.tagline": "Özenle tasarlanan bağımsız yazılımlar.",
     "site.description":
-      "Maximus Prime Software, tek bir geliştiricinin yönettiği bağımsız bir üretim stüdyosudur. Windows uygulamaları; performans, yalınlık ve uzun ömürlü kullanım odağıyla tasarlanır.",
+      "Maximus Prime Software; performans, yalınlık, gizlilik ve uzun vadeli sürdürülebilirlik odağıyla dijital ürünler geliştiren bağımsız bir yazılım stüdyosudur.",
     "site.studio": "Stüdyo",
     "site.footerBlurb":
-      "Odaklı ve amaca yönelik Windows uygulamaları geliştiren kişisel ve bağımsız yazılım stüdyosu.",
+      "Farklı platformlar için odaklı ve amaca yönelik ürünler geliştiren kişisel, bağımsız yazılım stüdyosu.",
     "site.navigate": "Menü",
     "site.connect": "İletişim",
     "site.rights": "Tüm hakları saklıdır.",
@@ -203,24 +203,24 @@ export const ui = {
     "home.p1Title": "Net tasarım",
     "home.p1Body":
       "Arayüzler okunaklı ve amaca yönelik kalır — görsel detay, görevin önüne geçmez.",
-    "home.p2Title": "Önce masaüstü",
+    "home.p2Title": "Platforma uygun mühendislik",
     "home.p2Body":
-      "Windows iş akışları için: klavye dostu kontroller, tepsi uyumlu araçlar ve düşük sürtünmeli kullanım.",
+      "Her ürün, hedef platformun güçlü yönlerine, kullanım alışkanlıklarına ve arayüz standartlarına uygun biçimde geliştirilir.",
     "home.p3Title": "Şeffaf teslimat",
     "home.p3Body":
       "Uygun yerlerde açık depolar, sürüm numaralı yayınlar ve kurulumdan önce değerlendirilebilir ürün sayfaları.",
     "home.identityKicker": "Kişisel stüdyo",
     "home.identityTitle": "Tek geliştirici. Tutarlı bir ürün yaklaşımı.",
-    "home.identityBody": "Maximus Prime Software, bilgisayar mühendisi Maximus Prime’ın kişisel yazılım stüdyosudur. Ürün tasarımı, geliştirme, test, dokümantasyon ve uzun vadeli bakım süreçleri tek ve odaklı bir kimlik altında bağımsız olarak yürütülür.",
+    "home.identityBody": "Maximus Prime Software, bilgisayar mühendisi Maximus Prime’ın bağımsız ürün stüdyosudur. Her ürün; araştırma, arayüz tasarımı, yazılım geliştirme, test, dokümantasyon, güvenlik ve uzun vadeli bakım aşamalarını kapsayan tutarlı bir süreçle geliştirilir. Stüdyo bugün odaklı Windows yazılımları sunarken, aynı kalite yaklaşımını gelecekte farklı platformlara taşıyacak sağlam bir ürün temeli oluşturur.",
     "home.identityCta": "Stüdyoyu tanı",
     "home.currentKicker": "Şu anda geliştiriliyor",
-    "home.currentBody": "Donanım metrikleri, FPS analizi, masaüstü araçları ve uzaktan panel için hassas bir Windows izleme deneyimi.",
+    "home.currentBody": "Donanım ölçümleri, FPS analizi, masaüstü bileşenleri ve uzaktan erişim için kapsamlı bir Windows izleme deneyimi.",
     "home.currentCta": "PrimeMonitor’ı keşfet",
 
     "cta.kicker": "Bağımsız Yazılım Portföyü",
-    "cta.title": "Windows Ürün Koleksiyonunu Keşfedin",
+    "cta.title": "Ürün Portföyünü Keşfedin",
     "cta.body":
-      "Yüksek performanslı masaüstü araçlarını, donanım izleme sistemlerini, ses yazılımlarını ve güvenli uygulamaları inceleyin.",
+      "Gerçek kullanım ihtiyaçları için geliştirilen yardımcı araçları, izleme sistemlerini, ses yazılımlarını ve gizlilik odaklı uygulamaları inceleyin.",
     "cta.github": "GitHub Stüdyosu ↗",
     "cta.browse": "Tüm Ürünleri İnceleyin",
 
@@ -270,7 +270,7 @@ export const ui = {
     "products.galleryMeta": "Kaydırın veya kontrolleri kullanın",
     "products.galleryView": "görsel",
     "products.galleryViews": "görsel",
-    "products.kickerCapabilities": "Gelişmiş Yetenekler",
+    "products.kickerCapabilities": "Temel Özellikler",
     "products.kickerShortcuts": "Klavye Kontrolleri",
     "products.kickerSecurity": "Güvenlik Mimarisi",
     "products.kickerInterface": "Görsel Arayüz",
@@ -332,19 +332,19 @@ export const ui = {
     "nav.menu": "打开菜单",
     "nav.language": "语言",
 
-    "site.tagline": "面向 Windows 的高级桌面软件。",
+    "site.tagline": "用心设计的独立软件。",
     "site.description":
-      "Maximus Prime Software 是一家独立软件工作室，设计并开发 Windows 应用——效率工具、系统实用程序与创意软件，注重性能与易用性。",
+      "Maximus Prime Software 是一家独立软件工作室，专注打造兼顾性能、清晰度、隐私与长期可维护性的数字产品。",
     "site.studio": "工作室",
     "site.footerBlurb":
-      "独立工作室，面向效率、系统监控、音频与日常使用打造 Windows 软件。",
+      "面向不断发展的多种平台，打造目标明确、实用可靠的软件产品。",
     "site.navigate": "导航",
     "site.connect": "联系",
     "site.rights": "保留所有权利。",
     "site.crafted": "独立软件工作室",
 
     "home.badge": "独立软件工作室",
-    "home.hero1": "桌面软件。",
+    "home.hero1": "独立软件。",
     "home.hero2": "用心打造。",
     "home.explore": "探索产品",
     "home.github": "GitHub",
@@ -363,22 +363,22 @@ export const ui = {
     "home.principles": "我们如何工作",
     "home.p1Title": "清晰设计",
     "home.p1Body": "界面保持可读与有目的——视觉细节服务于任务，而非喧宾夺主。",
-    "home.p2Title": "桌面优先",
-    "home.p2Body": "面向 Windows 工作流：键盘友好、托盘友好、日常使用低摩擦。",
+    "home.p2Title": "适配平台的工程设计",
+    "home.p2Body": "每款产品都围绕目标平台的优势、交互规范与真实使用方式进行设计。",
     "home.p3Title": "透明交付",
     "home.p3Body": "在合适时公开仓库、带版本的发布，以及安装前可评估的产品页。",
     "home.identityKicker": "个人工作室",
     "home.identityTitle": "一位开发者，一套一致的产品理念。",
-    "home.identityBody": "Maximus Prime Software 是计算机工程师 Maximus Prime 的个人软件工作室。产品设计、开发、测试、文档与长期维护均在统一而专注的身份下独立完成。",
+    "home.identityBody": "Maximus Prime Software 是计算机工程师 Maximus Prime 的独立产品工作室。每款产品都经过研究、界面设计、工程开发、测试、文档、安全与长期维护的一致流程。工作室目前专注于 Windows 软件，同时也在为未来扩展到更多平台建立稳固的产品基础。",
     "home.identityCta": "了解工作室",
     "home.currentKicker": "正在开发",
     "home.currentBody": "面向 Windows 的精准监控体验，涵盖硬件指标、FPS 分析、桌面组件与远程仪表板。",
     "home.currentCta": "探索 PrimeMonitor",
 
     "cta.kicker": "独立软件作品集",
-    "cta.title": "探索 Windows 独立产品系列",
+    "cta.title": "探索产品组合",
     "cta.body":
-      "了解高性能桌面工具、硬件监控系统、音频软件与专注于隐私与安全的应用程序。",
+      "探索面向真实工作流程打造的实用工具、监控系统、音频软件与注重隐私的应用程序。",
     "cta.github": "GitHub 工作室 ↗",
     "cta.browse": "浏览全部产品",
 

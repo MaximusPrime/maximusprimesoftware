@@ -20,54 +20,54 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
   primemonitor: {
     tr: {
       category: "Sistem",
-      tagline: "Windows için yüksek performanslı donanım izleme ve profesyonel FPS analitiği.",
+      tagline: "Windows için akıcı donanım izleme ve ayrıntılı FPS analizi.",
       description:
-        "Cam efektli masaüstü panelleri, sıfır enjeksiyonlu oyun içi FPS HUD'ları, güvenli uzak web arayüzü, yerleşik internet hız testi ve tema editörü ile zenginleştirilmiş donanım izleme aracı.",
+        "Masaüstü panelleri, oyun performansı ekranları, parola korumalı uzaktan erişim, internet hız testi ve tema düzenleyicisi sunan kapsamlı donanım izleme aracı.",
       longDescription:
-        "PrimeMonitor, Windows 10/11 için geliştirilmiş, yüksek performanslı ve güç tüketimi duyarlı bir donanım izleme aracıdır. LibreHardwareMonitorLib ile Ring-0 düzeyinde kernel sensör erişimi, oyun süreçlerine müdahale etmeyen RTSS Shared Memory V2 FPS analitiği, talep odaklı çoklu tüketici mimarisi ve gömülü, güvenliği artırılmış HTTP/WebSocket sunucusu sunar. Bellek stutters'larını engelleyen ArrayPool ve GPU'ların D3 uyku moduna geçmesini sağlayan dinamik sürücü yönetimi gibi gelişmiş bellek ve güç optimizasyonlarına sahiptir.",
+        "PrimeMonitor, Windows 10/11 bilgisayarınızın işlemci, ekran kartı, bellek, depolama, ağ ve oyun performansını tek yerde izlemenizi sağlar. Yalnızca açık ekranların ihtiyaç duyduğu sensörleri okuyarak kaynak kullanımını düşük tutar. RTSS desteğiyle oyuna kod eklemeden FPS ve kare süresi verilerini gösterir; masaüstü bileşenleri, görev çubuğu ölçümleri ve parola korumalı web paneliyle bilgilerinize istediğiniz ekrandan ulaşmanızı sağlar.",
       features: [
         "Gerçek zamanlı CPU, GPU, RAM, depolama, ağ, pil ve FPS izleme",
-        "RTSS Shared Memory V2 ile profesyonel FPS analitiği (FPS, kare süresi, %1 / %0.1 low)",
-        "Oyun katmanları: Game One, Two, Three + şeffaf Zümrüt / Camgöbeği / Kehribar HUD'lar",
-        "7 radyal widget + sparklines içeren FPS ve gösterge paneli widget'ları",
+        "RTSS ile ayrıntılı FPS analizi: FPS, kare süresi, %1 ve %0,1 düşük değerleri",
+        "Üç oyun görünümü ve zümrüt, camgöbeği veya kehribar renkli şeffaf performans ekranları",
+        "Yedi radyal masaüstü bileşeni ile FPS ve genel bakış ekranları",
         "Çoklu monitör desteğine ve tıklama geçişine sahip görev çubuğu ölçümleri",
         "Yerleşik internet hız testi (MB/s ve Mbps)",
-        "WebSocket canlı akışına ve parola korumasına sahip uzaktan web paneli",
+        "Telefon ve tabletlerden açılabilen parola korumalı web paneli",
         "Hareketli masaüstü paneli için Lively Wallpaper entegrasyonu",
         "18 hazır temaya sahip görsel tema editörü",
-        "Otomatik zirve öğrenimli akıllı donanım kalibrasyonu",
-        "CSV dışa aktarımlı donanım geçmişi eğilimleri (1s / 24s / 7g)",
+        "Donanımınıza göre uyarlanan otomatik ölçüm aralıkları",
+        "CSV olarak dışa aktarılabilen 1 saatlik, 24 saatlik ve 7 günlük geçmiş",
         "Sistem araçları: uyku engelleyici, kapatma zamanlayıcısı, Explorer başlatıcı, gereksiz dosya temizleyici",
-        "Pilde güç duyarlı uyarlanabilir yoklama",
-        "Güvenliği artırılmış web sunucusu: Slowloris koruması, brute-force kilitleme, CSP başlıkları",
+        "Pil kullanımında kaynak tüketimini azaltan uyarlanabilir izleme",
+        "Hız sınırlaması ve hatalı giriş kilidiyle korunan web erişimi",
       ],
       capabilities: [
         {
-          title: "Düşük Seviye Sensör Erişimi",
+          title: "Geniş Donanım Desteği",
           description:
-            "Ham fiziksel okumalar için LibreHardwareMonitorLib aracılığıyla MSR'leri, PCIe yapılandırmasını ve Super I/O denetleyicilerini sorgular.",
+            "İşlemci, ekran kartı, anakart, bellek ve depolama sensörlerini güvenilir bir donanım kitaplığı üzerinden okur.",
         },
         {
-          title: "Talep Odaklı Mimari",
+          title: "İhtiyaca Göre İzleme",
           description:
-            "Paneller, widget'lar, görev çubuğu ve web istemcileri yalnızca ihtiyaç duydukları metrikleri talep eder; kapalı yüzeyler donanım yoklamasını serbest bırakır.",
+            "Paneller ve masaüstü bileşenleri yalnızca gösterdikleri ölçümleri ister; kullanılmayan sensörler gereksiz yere sorgulanmaz.",
         },
         {
-          title: "Sıfır Enjeksiyonlu FPS",
+          title: "Oyuna Müdahale Etmeyen FPS İzleme",
           description:
             "PrimeMonitor kodunu oyunlara enjekte etmeden RTSS paylaşılan belleğini okur; kurulu olduğunda RTSS'yi otomatik algılar.",
         },
         {
-          title: "Bellek Dostu Hat",
+          title: "Düşük Kaynak Kullanımı",
           description:
-            "GC bellek sıçramalarını ve UI takılmalarını önlemek için sıcak kod yollarında ArrayPool<byte> ve önbelleğe alınmış arabellekler kullanır.",
+            "Bellek kullanımını dengeli tutan ve arayüz takılmalarını azaltan yeniden kullanılabilir veri arabelleklerinden yararlanır.",
         },
       ],
       highlights: [
         "Sürüm 2.0.0 Kararlı",
         "Maximus Prime Software tarafından yayınlandı",
         "GPL v3 lisansı",
-        "Kutudan çıktığı haliyle 8 dil desteği",
+        "Hazır 8 dil desteği",
       ],
       techTable: [
         { label: "Uygulama Çekirdeği", value: ".NET 8.0 (C# / WinForms)" },
@@ -79,8 +79,8 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       ],
       requirements: [
         "Windows 10 / 11 (64-bit)",
-        "Ayrı bir runtime gerekmez (bağımsız .NET 8)",
-        "Kernel sensör sürücüsü için yönetici yetkisi",
+        "Ayrı bir .NET kurulumu gerekmez",
+        "Bazı düşük seviye sensörler için yönetici izni",
         "FPS izleme için RTSS önerilir (otomatik algılanır)",
       ],
       distribution: [
@@ -163,20 +163,20 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       description:
         "Yerel depolamalı, korumalı pano yöneticisi ve not çalışma alanı. Kalıcı pano geçmişini, akıllı kategorizasyonu, şifreli veri güvenliğini ve yerel Windows yapıştırma otomasyonunu bir araya getirir.",
       longDescription:
-        "ClipBoardPrime, Windows iş akışları için özel olarak tasarlanmış, profesyonel düzeyde bir pano yöneticisi ve not çalışma alanıdır. Kopyalanan metinleri, zengin HTML içeriklerini, URL'leri, e-posta adreslerini, kod bloklarını ve görselleri yerel bir veritabanında güvenle saklar. Klavye kısayolları, Space tuşuyla hızlı önizleme ve yerel Win32 SendInput API entegrasyonu sayesinde arayüzler arası geçiş yapmadan verilerinizi doğrudan hedef uygulamaya yapıştırabilirsiniz. Tüm veriler donanım destekli işletim sistemi kimlik doğrulaması (safeStorage) ile AES-256-GCM algoritması kullanılarak yerel olarak şifrelenir ve korunur.",
+        "ClipBoardPrime, Windows için pano geçmişi ve not çalışma alanıdır. Kopyaladığınız metinleri, biçimlendirilmiş içerikleri, bağlantıları, e-posta adreslerini, kod parçalarını ve görselleri cihazınızdaki veritabanında saklar. Klavye kısayolları ve hızlı önizleme sayesinde kayıtlarınıza ulaşabilir, seçtiğiniz içeriği doğrudan açık uygulamaya yapıştırabilirsiniz. Hassas içerikler işletim sisteminin korumalı anahtarlarıyla cihazınızda şifrelenir.",
       features: [
         "Metin, zengin HTML, URL'ler, e-postalar, kod parçacıkları ve görselleri izler",
         "Akıllı kopya algılama: yığın şişmesini önlemek için yinelenen öğeleri en üste taşır",
         "Win32 SendInput API'sini kullanarak aktif pencereye yerel yapıştırma otomasyonu",
         "Özel renk kodlu kategorilere ve ikon atamalarına sahip entegre not çalışma alanı",
         "Tam uzunluktaki metinleri ve görselleri seçmek, kopyalamak veya düzenlemek için Space tuşuyla hızlı önizleme",
-        "Güvenlik öncelikli mimari: Electron sandboksu, katı bağlam izolasyonu (context isolation) ve izin verilmiş IPC preload sınırları",
+        "Uygulama bölümlerini ayıran ve yalnızca izin verilen işlemlere erişim sağlayan güvenli çalışma yapısı",
         "Hassas veri maskeleme: ödeme kartlarını, API anahtarlarını, JWT'leri ve TC Kimlik Numaralarını otomatik olarak algılar ve maskeler",
         "Electron safeStorage API'si aracılığıyla AES-256-GCM kullanan işletim sistemi düzeyinde yerel veritabanı şifrelemesi",
         "scrypt anahtar türetme ve AES-256-GCM kullanan şifre korumalı yedekler (.cpbackup)",
         "Aktif monitörün içinde konumunu güvenli bir şekilde hatırlayan ve geri yükleyen duyarlı, cam efektli arayüz",
         "Özelleştirilebilir global kısayol (varsayılan Ctrl+Shift+V) ve derin klavye navigasyon desteği",
-        "54 adet birim ve E2E otomasyon testiyle doğrulanmış, kalite garantili kod tabanı",
+        "54 birim ve uçtan uca otomasyon testiyle düzenli olarak doğrulanan kod tabanı",
       ],
       capabilities: [
         {
@@ -319,7 +319,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       description:
         "React ve Rust (Tauri) tabanlı hafif çeviri yardımcısı. Global kısayollar, gerçek zamanlı pano izleme, yerel Windows Media OCR ve gelişmiş OpenAI / Gemini API desteği.",
       longDescription:
-        "PrimeTranslate, hibrit Rust/Tauri mimarisi ve şık React arayüzü ile güçlendirilmiş, yüksek performanslı ve hafif bir masaüstü çeviri ve ekran araç setidir. Çeviri, ekran üzerinden OCR (metin okuma) ve QR kod tarama özelliklerini masaüstünüzde yer kaplamayan tek bir çalışma alanında birleştirir. Sistem tepsisinde arka planda çalışarak özelleştirilebilir kısayollarla anında çağrılabilir. Ücretsiz ve kayıt gerektirmeyen çeviri servislerinin yanı sıra, bağlama duyarlı profesyonel çeviriler için OpenAI ve Google Gemini API anahtarlarınızı da doğrudan destekler.",
+        "PrimeTranslate; metin çevirisi, ekrandan metin okuma ve QR kod taramayı tek, hafif bir Windows uygulamasında birleştirir. Sistem tepsisinde arka planda çalışır ve özelleştirilebilir kısayollarla hızla açılır. Kayıt gerektirmeyen ücretsiz çeviri servislerini kullanabilir veya daha bağlama duyarlı sonuçlar için kendi OpenAI ya da Google Gemini API anahtarınızı ekleyebilirsiniz.",
       features: [
         "Özelleştirilebilir global kısayollarla anında çağrılan çeviri paneli",
         "Gerçek zamanlı pano izleme: kopyalanan metinleri otomatik olarak çeviriye yönlendirir",
@@ -365,7 +365,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { label: "Arayüz Kütüphanesi", value: "React with NextUI & Tailwind CSS" },
         { label: "Durum Yönetimi", value: "Jotai atom tabanlı durum modeli" },
         { label: "OCR Teknolojisi", value: "Windows.Media.Ocr API & WebAssembly fallback" },
-        { label: "Kalıcılık", value: "Tauri Store plugin for localized settings and history logs" },
+        { label: "Yerel Kayıt", value: "Ayarlar ve geçmiş için Tauri Store eklentisi" },
         { label: "Çeviri Motorları", value: "Google, Bing, Yandex, DeepL, OpenAI (GPT-4), Gemini" },
       ],
       requirements: [
@@ -457,7 +457,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       description:
         "DPI uyumlu ekran çevirisi ve kaplama aracı. Yerel OCR çalıştırır, metni yerinde çevirir ve ücretsiz web servisleri veya tamamen çevrimdışı yapay zeka modelleriyle orijinal arayüzün üzerine yerleştirir.",
       longDescription:
-        "PrimeLens, gizlilik ve kullanım hızını ön planda tutan profesyonel bir Windows ekran çevirisi aracıdır. Ekran görüntülerini uzak bulut sunucularına yüklemek yerine, seçilen monitör veya aktif pencereyi yakalar, metni Windows OCR ile yerel olarak işler ve çeviri sonuçlarını doğrudan orijinal ekran düzeninin üzerine çizer. Sistem tepsisi ve global kısayollarla desteklenen uygulama, ücretsiz web servislerinin (Google GTX / MyMemory) yanı sıra Bergamot yapay zeka motoru ile tamamen çevrimdışı (İngilizce ↔ Türkçe) çeviri desteği de sunar.",
+        "PrimeLens, ekrandaki metni yerinde çevirmek için tasarlanmış bir Windows aracıdır. Seçtiğiniz monitör veya açık penceredeki metni Windows OCR ile cihazınızda okur ve çeviriyi özgün düzenin üzerine yerleştirir. Ücretsiz web servislerinin yanı sıra İngilizce ve Türkçe arasında tamamen çevrimdışı çalışan Bergamot çeviri motorunu destekler. Sistem tepsisi ve genel klavye kısayollarıyla hızlıca kullanılabilir.",
       features: [
         "Metni doğrudan ekranınızda çevirir ve sonuçları orijinal düzenin üzerine yerleştirir",
         "Otomatik çoklu alfabe algılama özelliğiyle yüksek hızlı yerel OCR gerçekleştirir",
@@ -465,10 +465,10 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Kurulum sırasında SHA-256 bütünlük doğrulaması yapılan İngilizce ↔ Türkçe çevrimdışı çeviri paketleri",
         "Google GTX ve MyMemory API köprülerini kullanan ücretsiz web çevirisi (API anahtarı gerektirmez)",
         "Ekran yakalama esnekliği: tam monitörü yakalama veya hedef aktif pencereyi seçme",
-        "DPI uyumlu, çoklu monitör desteği: yüksek çözünürlüklü ekranlarda kaplama mükemmel şekilde konumlanır",
-        "Önce gizlilik: web modunda yalnızca ayıklanan metni gönderir, asla ekran görüntüsü veya telemetri yüklemez",
+        "DPI uyumlu çoklu monitör desteğiyle yüksek çözünürlüklü ekranlarda doğru yerleşim",
+        "Gizlilik odaklı web modu: ayıklanan metni gönderirken ekran görüntüsü veya telemetri yüklemeyecek şekilde tasarlanmıştır",
         "Sistem tepsisi deneyimi: tek tıklamayla menüler, çift tıklamayla yakalama tetikleyicileri ve arka planda çalışma",
-        "Aktif ekranın üst-ortasında yer alan, ölçeklendirme ve yazı tipi ayarlarını barındıran görsel araç çtoolbarı",
+        "Aktif ekranın üst bölümünde yer alan ölçeklendirme ve yazı tipi araç çubuğu",
       ],
       capabilities: [
         {
@@ -599,23 +599,23 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
   primemix: {
     tr: {
       category: "Ses",
-      tagline: "Gelişmiş ambient ses karıştırıcı, özel ses kitaplığı ve odak zamanlayıcıları.",
+      tagline: "Ortam seslerini karıştırın, kendi kitaplığınızı oluşturun ve odak sürenizi yönetin.",
       description:
-        "Yerel çalışan, dikkat dağıtmayan ses stüdyosu. Doğal sesleri, beyaz gürültüyü ve müzikleri karıştırın, kendi ses dosyalarınızı ekleyin ve Pomodoro & uyku zamanlayıcılarıyla odaklanın.",
+        "Cihazınızda çalışan kişisel ses stüdyosu. Doğa seslerini, beyaz gürültüyü ve müzikleri karıştırın; Pomodoro ve uyku zamanlayıcılarıyla çalışma ortamınızı düzenleyin.",
       longDescription:
-        "PrimeMix, odaklanma, rahatlama ve uyku süreçlerinizi desteklemek için tasarlanmış premium bir Windows ambient ses karıştırıcı uygulamasıdır. Çevrimiçi ses akış servislerinin aksine tamamen yerel (on-device) çalışır; veri takibi yapmaz ve internet gerektirmez. Kendi ses dosyalarınızı (MP3, WAV, OGG, FLAC, M4A) uygulamaya aktararak kişisel kütüphanenizi oluşturabilir, aynı anda üç farklı sesi bağımsız ses düzeyleriyle karıştırabilirsiniz. Focus Pomodoro (25/5 odaklanma), uyku zamanlayıcısı, mini oynatıcı modu ve sistem tepsisi entegrasyonu ile kusursuz bir ses deneyimi sunar.",
+        "PrimeMix; odaklanma, dinlenme ve uyku için ortam sesleri hazırlamanızı sağlayan bir Windows uygulamasıdır. Tamamen cihazınızda çalışır, kullanım verisi toplamaz ve internet bağlantısı gerektirmez. MP3, WAV, OGG, FLAC ve M4A dosyalarınızı içe aktarabilir, aynı anda üç sesi ayrı ses düzeyleriyle karıştırabilirsiniz. Pomodoro sayacı, uyku zamanlayıcısı, mini oynatıcı ve sistem tepsisi desteği günlük kullanımı kolaylaştırır.",
       features: [
         "Kendi Sesini Getir: uygulamaya doğrudan kendi MP3, WAV, OGG, FLAC veya M4A dosyalarınızı aktarın",
-        "Gerçek zamanlı miksajla aynı anda en fazla üç ambient sesi çalın",
-        "Yumuşak geçiş otomasyonu: bağımsız parça ses seviyesi kontrolleri ve fade-in/fade-out",
+        "Aynı anda en fazla üç ortam sesini karıştırın",
+        "Her parça için ayrı ses düzeyi ve yumuşak giriş/çıkış ayarları",
         "Esnek oynatma listesi iş akışları: ses listelerinde kategoriye göre filtreleyin veya canlı arama yapın",
-        "Özel miks yönetimi: favori ambient kombinasyonlarınızı kaydedin, yükleyin ve kataloglayın",
-        "JSON kütüphane taşınabilirliği: kaydedilen miksleri standart konfigürasyonlar olarak dışa/içe aktarın",
+        "Sevdiğiniz ortam sesi karışımlarını kaydedin ve yeniden açın",
+        "Kaydedilen karışımları JSON dosyası olarak dışa veya içe aktarın",
         "Entegre verimlilik zamanlayıcıları: özelleştirilebilir 25/5 Pomodoro ve 15 dakikadan 2 saate kadar uyku zamanlayıcıları",
         "Kompakt masaüstü alanı: her zaman en üstte duran mini oynatıcı moduna geçiş",
         "Meta veri kişiselleştirme: parça başlıklarını, kategori atamalarını ve kapak resimlerini düzenleyin",
-        "Tepsi odaklı masaüstü kancaları: sistem tepsisine küçülme, başlangıçta çalışma ve global medya tuşları entegrasyonu",
-        "Güvenlik odaklı sandboks: katı bağlam izolasyonu, renderer sürecinde devre dışı bırakılmış Node ve yerel medya yolları",
+        "Sistem tepsisine küçülme, Windows ile başlama ve genel medya tuşları desteği",
+        "Yerel dosyalara yalnızca izin verilen uygulama kanalları üzerinden erişen güvenli çalışma modeli",
       ],
       capabilities: [
         {
@@ -624,32 +624,32 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
             "Düşük gecikmeli miksaj, ses kod çözme ve gerçek zamanlı kazanç/geçiş eğrileri için Electron içinde Web Audio API'sini kullanır.",
         },
         {
-          title: "Sıfır Telemetri Gizliliği",
+          title: "Veri Toplamadan Yerel Çalışma",
           description:
             "Tamamen yerel çalışır. Kayıt, bulut bağlantısı veya harici ses akışı gerektirmez — dosyalarınız tamamen cihazınızda kalır.",
         },
         {
-          title: "Kesintisiz Disk Senkronizasyonu",
+          title: "Otomatik Kitaplık Güncelleme",
           description:
             "Ses dizininizdeki değişiklikleri gerçek zamanlı olarak senkronize ederek yerel klasörleri dinamik arayüz kartlarıyla eşleştirir.",
         },
         {
-          title: "Electron Güvenlik Modeli",
+          title: "Güvenli Uygulama Yapısı",
           description:
-            "İzole edilmiş renderers, CSP başlıkları, yalnızca IPC köprüleri ve yerel dosya sorguları için doğrulanmış yol sınırlarını uygular.",
+            "Uygulama bölümlerini birbirinden ayırır ve yerel dosya erişimini izin verilen klasörlerle sınırlar.",
         },
       ],
       highlights: [
         "Sürüm 1.0.0 Kararlı",
         "MIT Lisansı",
-        "Çevrimdışı Ambient Karıştırıcı",
+        "Çevrimdışı Ortam Sesi Karıştırıcısı",
         "Yerel Ses Motoru",
       ],
       techTable: [
         { label: "Çalışma Zamanı", value: "Electron Masaüstü Kabuğu" },
         { label: "Ses Çekirdeği", value: "HTML5 Web Audio API (kazanç düğümleri, konumlandırma, ses bağlamı)" },
         { label: "Ses Çözme", value: "Yerleşik tarayıcı kod çözücüleri (MP3, WAV, Ogg, FLAC, M4A)" },
-        { label: "Durum ve IPC", value: "İzin verilmiş IPC kanallarıyla ContextIsolated preload köprüsü" },
+        { label: "Uygulama İletişimi", value: "İzin verilen kanallarla sınırlandırılmış güvenli köprü" },
         { label: "Lisans", value: "MIT Lisansı" },
       ],
       requirements: [
@@ -674,7 +674,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       description:
         "本地运行、免打扰的个人环境音工作室。混合自然、白噪音与音乐，支持自动提取元数据导入自定义曲目，并通过集成的 Pomodoro 和睡眠定时器优化工作效率。",
       longDescription:
-        "PrimeMix 是一款旨在提高专注力、放松身心和改善睡眠的 premium Windows 桌面环境音混音器。与在线流媒体服务不同，它完全在本地运行，零数据采集且完全保护隐私。它允许您导入并分类您自己的音频文件（支持 MP3, WAV, OGG, FLAC, M4A），混合多达三路环境声音并进行独立音量与渐入渐出控制。集成了迷你播放器模式、自定义封面图设计、25/5 番茄工作法专注钟 and 系统托盘深度联动，为您构建纯净的工作环境。",
+        "PrimeMix 是一款帮助您专注、放松和改善睡眠的 Windows 环境音混音器。它完全在本地运行，不收集使用数据，也不需要网络连接。您可以导入并整理自己的 MP3、WAV、OGG、FLAC 或 M4A 音频文件，同时混合最多三路声音并分别调整音量与淡入淡出效果。迷你播放器、封面设置、25/5 番茄钟、睡眠定时器和系统托盘控制让日常使用更方便。",
       features: [
         "自带音频导入：直接从界面添加个人录音、授权音乐或环境音",
         "支持同时播放和混合最多三路环境声音",
@@ -741,17 +741,17 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       description:
         "Klasik Tetris'in yüksek performanslı ve modern yorumu. Prosedürel Web Audio API ses sentezleyici, dinamik siber-neon arayüz ve tak-çalıştır gamepad desteği.",
       longDescription:
-        "PrimeTetris, klasik arcade bulmaca deneyimini modern teknolojilerle yeniden yorumlayan retro-fütüristik bir Tetris oyunudur. Masaüstü performansı için Electron çekirdeğiyle veya doğrudan tarayıcı üzerinden oynanabilen statik web uygulaması olarak derlenir. Siber-retro neon cam arayüzü, procedürel Web Audio API ses sentezleyici (ses dosyası gerektirmeden kodla üretilen efektler), tak-çalıştır gamepad otomatik algılama sistemi (Xbox, PlayStation ve genel kontrolcüler) ve anlık skor tablosu barındırır.",
+        "PrimeTetris, klasik blok bulmaca deneyimini modern neon görsellerle yeniden yorumlar. Windows uygulaması veya doğrudan tarayıcıda çalışan web sürümü olarak oynanabilir. Ses efektlerini ek dosya gerektirmeden çalışma sırasında üretir; Xbox, PlayStation ve genel oyun kumandalarını otomatik algılar ve yüksek skorunuzu cihazınızda saklar.",
       features: [
-        "Dinamik parlayan kenarlıklar ve neon-arcade tipografisi ile neon cam arayüzü",
-        "Xbox ve PlayStation kontrolcüleri için çalışma zamanı otomatik algılamalı tak-çalıştır gamepad desteği",
-        "Retro drop, line-clear ve level-up efektlerini sentezleyen düşük gecikmeli Web Audio API ses üreteci",
-        "Oyuncunun açıkça başlatma eylemini bekleyen, cilalanmış karşılama ve geçiş ekranları",
+        "Parlayan kenarlıklar ve retro oyun tipografisiyle neon arayüz",
+        "Xbox ve PlayStation kumandalarını otomatik algılayan tak-çalıştır desteği",
+        "Parça düşürme, satır temizleme ve seviye atlama için düşük gecikmeli ses efektleri",
+        "Açık ve akıcı karşılama ile geçiş ekranları",
         "Gerçek zamanlı izleme ve tek tıklamayla sıfırlama seçeneğine sahip dinamik yüksek skor paneli",
         "Geniş ekran ile kompakt pencere boyutları arasında anında ayarlanan duyarlı düzen",
         "Doğrudan duraklatma ekranı üzerinden erişilebilen entegre stüdyo iletişim detayları",
-        "Klavye (WASD ve Yön Tuşları) ile analog gamepad arayüzleri arasında sorunsuz giriş ölçeklendirmesi",
-        "Güçlü durum kontrolü: anlık yeniden başlatma ile temiz duraklatma, devam etme ve oyun bitti ekranları",
+        "Klavye, yön tuşları ve oyun kumandası arasında tutarlı kontroller",
+        "Duraklatma, devam etme, yeniden başlatma ve oyun sonu ekranları",
         "Çevrimiçi kontrol kılavuzlarıyla anında güncellenen çift dilli arayüz (İngilizce ve Türkçe)",
       ],
       capabilities: [
@@ -761,14 +761,14 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
             "Büyük ses dosyalarına ihtiyaç duymadan, osilatörler ve kazanç düğümleri kullanarak ses efektlerini çalışma zamanında prosedürel olarak üretir.",
         },
         {
-          title: "Gamepad API Eşleşmesi",
+          title: "Oyun Kumandası Desteği",
           description:
-            "Gamepad girişlerini dinamik olarak tarar; D-Pad, Sol Analog, face butonları (A/X), Start ve Select düğmelerini otomatik bağlar.",
+            "Yön pedi, sol analog çubuk, A/X, Start ve Select düğmelerini otomatik olarak eşler.",
         },
         {
-          title: "Üçlü Dağıtım Hedefi",
+          title: "Üç Farklı Sürüm",
           description:
-            "Derleme boru hattı tek bir taşınabilir EXE (yerel veri klasörü), Windows Kurulum Sihirbazı veya localStorage kullanan statik bir SPA çıktısı verir.",
+            "Taşınabilir Windows uygulaması, kurulum paketi ve tarayıcıda çalışan web sürümü sunar.",
         },
       ],
       highlights: [
@@ -793,10 +793,10 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       distribution: [
         "Taşınabilir Windows Çalıştırılabilir Dosyası (skorları yerel ./data/ klasöründe saklar)",
         "Masaüstü kısayollarıyla Windows Kurulum Sihirbazı (Setup.exe)",
-        "Statik Web Uygulaması (pure client-side, tarayıcıdan yüklenir)",
+        "Tamamen tarayıcıda çalışan statik web uygulaması",
       ],
       controls: [
-        { label: "Bloğu Taşı", value: "Yön Tuşları / WASD · D-Pad / Sol stick" },
+        { label: "Bloğu Taşı", value: "Yön Tuşları / WASD · Yön pedi / Sol analog çubuk" },
         { label: "Bloğu Döndür", value: "Yukarı / W · A / X butonları" },
         { label: "Hızlı Düşüş", value: "Aşağı / S · D-Pad aşağı / Analog aşağı" },
         { label: "Duraklat / Devam Et", value: "Space / P / Esc · Start butonu" },
@@ -870,14 +870,14 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "Finans",
       tagline: "Çift taraflı kayıt ve gizlilik odaklı kişisel finans kasanız.",
       description: "Windows için yerel öncelikli şifreli kişisel finans defteri. Çift taraflı muhasebe, çoklu para birimi, borç takibi ve detaylı raporlar sunar.",
-      longDescription: "PrimeVault, çift taraflı muhasebe ve istemci tarafı şifreleme etrafında inşa edilmiş yerel öncelikli bir kişisel finans kasanızdır. Gelir, gider, banka hesapları, nakit, kredi kartları, yatırımlar, borçlar ve tekrarlayan işlemleri çoklu para birimiyle takip eder.",
+      longDescription: "Prime Vault, çift taraflı muhasebe ve cihaz üzerinde şifreleme temeline dayanan kişisel finans defteridir. Gelir, gider, banka hesapları, nakit, kredi kartları, yatırımlar, borçlar ve tekrarlayan işlemleri birden fazla para birimiyle takip eder.",
       features: [
         "Her işlemi otomatik eşleyen çift taraflı muhasebe prensibi",
         "Çoklu hesap yönetimi: nakit, banka, kredi kartı, yatırım ve borçlar",
         "TL, USD ve EUR için canlı kurlarla çoklu para birimi desteği",
         "Faiz, kısmi ödemeler ve FX dönüşümlü borç ve alacak takibi",
         "Aylık özetler, kategori analizi ve trend grafiklerini barındıran gelişmiş raporlar",
-        "Akıllı hatırlatıcılar ve offline çalışma ile tekrarlayan işlem planlaması",
+        "Akıllı hatırlatıcılar ve çevrimdışı çalışma ile tekrarlayan işlem planlaması",
         "Taşınabilir kişisel kayıtlar için PDF ve Excel raporlaması",
         "Supabase altyapısı üzerinden isteğe bağlı şifreli çoklu cihaz senkronizasyonu",
         "Sıfır bilgi güvenliği: istemci tarafı AES-256 şifreleme ve yerel öncelikli veri",
@@ -885,7 +885,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       capabilities: [
         {
           title: "Çift Taraflı Muhasebe",
-          description: "Her işlemin hem hesabı hem kategoriyi etkilediği profesyonel muhasebe standartlarını uygular."
+          description: "Her işlemin hem hesabı hem kategoriyi etkilediği çift taraflı kayıt düzenini kullanır."
         },
         {
           title: "Sıfır Bilgi Şifreleme",
@@ -897,8 +897,8 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "Sürüm 2.5.0 Platinum",
-        "Sıfır Telemetri ve Bulut Siloları",
+        "Sürüm 2.5.0",
+        "Kullanım verisi toplamadan yerel çalışma",
         "Uçtan Uca Şifreleme",
         "Çift Taraflı Muhasebe Mimarisi",
       ],
@@ -919,7 +919,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "GitHub üzerinden kaynak kod ve sürüm varlıkları",
       ],
       controls: [
-        { label: "Ana Navigasyon", value: "Yan menü / Tab değiştirici" },
+        { label: "Ana Gezinme", value: "Yan menü / Sekme değiştirici" },
         { label: "Hızlı Giriş", value: "Çift dokunuş / Klavye kısayolu" },
         { label: "Senkronizasyon", value: "Uygulama açılışında otomatik" }
       ]
@@ -928,7 +928,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "财务",
       tagline: "注重隐私与复式记账的个人财务保险库。",
       description: "面向 Windows 的本地优先加密个人财务账本，具备复式记账、多币种支持、债务跟踪与丰富报表。",
-      longDescription: "PrimeVault 是一款围绕复式记账和客户端加密构建的本地优先个人财务账本。它跨多种货币跟踪收入、支出、银行账户、现金、信用卡、投资、债务和定期交易。",
+      longDescription: "Prime Vault 是一款以复式记账和设备端加密为基础的本地优先个人财务账本。它支持以多种货币跟踪收入、支出、银行账户、现金、信用卡、投资、债务和定期交易。",
       features: [
         "自动映射每笔交易的复式记账原理",
         "多账户管理：现金、银行、信用卡、投资与债务",

@@ -14,16 +14,16 @@ const pv = getPrimeVaultCopy(lang);
 const texts = {
   tr: {
     title: "Gizlilik Politikası",
-    lastUpdated: "Son Güncelleme: 01 Ocak 2025",
+    lastUpdated: "Son Güncelleme: 22 Temmuz 2026",
     intro: "Bu gizlilik politikası, PRIME VAULT uygulamasının kişisel verilerinizi nasıl koruduğunu açıklar.",
     sections: [
       {
-        title: "1. SIFIR BİLGİ MİMARİSİ (ZERO-KNOWLEDGE)",
+        title: "1. SIFIR BİLGİ MİMARİSİ",
         items: [
-          "PIN kodunuz ve şifreleme anahtarınız ASLA sunucularımıza gönderilmez",
+          "Uygulamanın tasarımı gereği PIN kodunuz ve şifreleme anahtarınız sunucuya gönderilmez",
           "Tüm finansal verileriniz cihazınızda AES-256-GCM ile şifrelenir",
-          "Sunucularımız yalnızca şifreli blob (ikili veri) depolar",
-          "Düz metin finansal veriler sunucu tarafından OKUNAMAZ"
+          "Sunucularımız yalnızca şifrelenmiş veri paketlerini depolar",
+          "Finansal veriler sunucuya düz metin olarak aktarılmaz"
         ]
       },
       {
@@ -39,11 +39,11 @@ const texts = {
             ]
           },
           {
-            title: "Cloud Sync (İsteğe Bağlı):",
+            title: "Bulut Senkronizasyonu (İsteğe Bağlı):",
             items: [
               "Google hesap e-postası (kimlik doğrulama için)",
-              "Şifreli veri blobları",
-              "Şifreleme salt'ı ve sarılmış DEK (Data Encryption Key)"
+              "Şifrelenmiş veri paketleri",
+              "Şifreleme için kullanılan rastgele değer ve korumalı veri şifreleme anahtarı"
             ]
           }
         ]
@@ -51,18 +51,18 @@ const texts = {
       {
         title: "3. VERİ PAYLAŞIMI",
         items: [
-          "Verilerinizi üçüncü taraflarla PAYLAŞMIYORUZ",
-          "Reklam veya analitik şirketleriyle veri alışverişi YOKTUR",
-          "Şifrelenmiş blob'lar bile sizin onayınız olmadan paylaşılmaz"
+          "Verileriniz reklam amacıyla üçüncü taraflarla paylaşılmaz",
+          "Reklam veya analitik şirketlerine kullanım verisi aktarılmaz",
+          "Şifrelenmiş veri paketleri bile sizin onayınız olmadan paylaşılmaz"
         ]
       },
       {
-        title: "4. CLOUD SYNC",
+        title: "4. BULUT SENKRONİZASYONU",
         items: [
-          "Cloud Sync tamamen isteğe bağlıdır",
+          "Bulut senkronizasyonu tamamen isteğe bağlıdır",
           "Etkinleştirildiğinde, şifreli veriler Supabase (EU) altyapısında saklanır",
           "Cloudflare tabanlı OAuth kullanılır",
-          "Sunucu tarafında veri çözümleme MÜMKÜN DEĞİLDİR"
+          "Şifre çözme anahtarı sunucuda tutulmadığı için veriler sunucu tarafında çözülemez"
         ]
       },
       {
@@ -76,14 +76,14 @@ const texts = {
           "Veri taşınabilirliği: Verilerinizi başka bir platforma taşıma hakkı",
           "İtiraz hakkı: Veri işlenmesine itiraz etme hakkı"
         ],
-        footerText: "Ayarlar → Gizlilik bölümünden veya e-posta yoluyla bu haklerinizi kullanabilirsiniz."
+        footerText: "Ayarlar → Gizlilik bölümünden veya e-posta yoluyla bu haklarınızı kullanabilirsiniz."
       },
       {
         title: "6. VERİ GÜVENLİĞİ",
         items: [
           "AES-256-GCM şifreleme",
-          "PBKDF2 anahtar türetme (50,000 iterasyon)",
-          "Rastgele salt ve IV",
+          "PBKDF2 ile anahtar türetme (50.000 yineleme)",
+          "Her şifreleme işlemi için rastgele güvenlik değerleri",
           "PIN denemesi sınırlaması"
         ]
       },
@@ -95,13 +95,13 @@ const texts = {
   },
   en: {
     title: "Privacy Policy",
-    lastUpdated: "Last Updated: January 01, 2025",
+    lastUpdated: "Last Updated: July 22, 2026",
     intro: "This privacy policy explains how the PRIME VAULT application protects your personal data.",
     sections: [
       {
         title: "1. ZERO-KNOWLEDGE ARCHITECTURE",
         items: [
-          "Your PIN code and encryption key are NEVER sent to our servers",
+          "By design, your PIN and encryption key are not sent to the server",
           "All your financial data is encrypted on your device using AES-256-GCM",
           "Our servers only store encrypted blobs (binary data)",
           "Plaintext financial data CANNOT be read by the server"
@@ -176,13 +176,13 @@ const texts = {
   },
   zh: {
     title: "隐私政策",
-    lastUpdated: "最近更新：2025年1月1日",
+    lastUpdated: "最近更新：2026年7月22日",
     intro: "本隐私政策说明了 PRIME VAULT 应用程序如何保护您的个人数据。",
     sections: [
       {
         title: "1. 零知识架构 (ZERO-KNOWLEDGE)",
         items: [
-          "您的 PIN 码和加密密钥绝不会发送到我们的服务器",
+          "PIN 与解密密钥设计为保留在您的设备上，不作为同步内容发送",
           "您的所有财务数据均在设备上使用 AES-256-GCM 进行本地加密",
           "我们的服务器仅存储加密的 blob（二进制数据）",
           "明文财务数据无法被服务器读取"

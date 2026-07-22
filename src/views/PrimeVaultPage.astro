@@ -69,7 +69,7 @@ const gallery = [
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 rounded-lg border border-gold-500/30 bg-gold-500/10 px-3 py-1.5 text-xs font-semibold text-gold-300 transition hover:bg-gold-500/20"
         >
-          🌐 PrimeVault Site
+          🌐 {lang === "tr" ? "Resmi Web Sitesi" : lang === "zh" ? "官方网站" : "Official Website"}
         </a>
         <a
           href={repositoryUrl}
@@ -101,7 +101,7 @@ const gallery = [
       <span class="gold-text" lang="en">PRIME VAULT</span>
     </h1>
     <p class="text-xs font-semibold uppercase tracking-[0.24em] text-steel-400 mt-2">
-      Personal Safe
+      {lang === "tr" ? "Kişisel Kasa" : lang === "zh" ? "个人保险库" : "Personal Safe"}
     </p>
     
     <h2 class="mt-8 font-display text-2xl font-medium text-white sm:text-3xl max-w-xl mx-auto">
@@ -118,7 +118,7 @@ const gallery = [
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2.5 rounded-xl border border-gold-400/40 bg-gold-500/15 px-6 py-3.5 text-sm font-semibold text-gold-300 shadow-[0_0_25px_rgba(212,175,55,0.2)] transition hover:bg-gold-500/25"
       >
-        🌐 Official Web Site →
+        🌐 {lang === "tr" ? "Resmi Web Sitesi" : lang === "zh" ? "官方网站" : "Official Website"} →
       </a>
       <a
         href={downloadUrl}
@@ -289,14 +289,14 @@ const gallery = [
         <div class="lg:col-span-5 rounded-2xl border border-gold-500/20 bg-navy-900/80 p-6 glass">
           <div class="text-center pb-4 border-b border-white/10">
             <h3 class="font-display text-xl font-semibold text-white">
-              {lang === "tr" ? "Askeri Seviye Veri Güvenliği" : lang === "zh" ? "军工级数据安全" : "Military-Grade Data Security"}
+              {lang === "tr" ? "AES-256 Veri Şifreleme" : lang === "zh" ? "AES-256 数据加密" : "AES-256 Data Encryption"}
             </h3>
             <p class="mt-3 text-xs leading-relaxed text-steel-400">
               {lang === "tr"
-                ? "Tüm finansal verileriniz istemci tarafında AES-256-GCM ile şifrelenir. Anahtar türetmede PBKDF2 kullanılır. Sunucularda asla açık veri saklanmaz."
+                ? "Desteklenen finansal içerik AES-256-GCM ile cihazınızda şifrelenir. Anahtar türetmede PBKDF2 kullanılır; isteğe bağlı eşitlemeye şifreli biçimde aktarılır."
                 : lang === "zh"
                 ? "数据在客户端进行 AES-256 加密，由 PBKDF2 派生密钥。无明文传输。"
-                : "All data is encrypted client-side using AES-256-GCM. Key derivation relies on PBKDF2. Zero plaintext stored on servers."}
+                : "Supported financial content is encrypted on-device with AES-256-GCM. PBKDF2 is used for key derivation before optional encrypted synchronization."}
             </p>
           </div>
 
@@ -307,11 +307,11 @@ const gallery = [
             </div>
             <div class="flex items-center justify-between rounded-xl border border-white/5 bg-navy-900/60 p-3 text-xs">
               <span class="text-steel-400">{lang === "tr" ? "Yerel Saklama" : "Local Storage"}</span>
-              <span class="font-mono font-bold text-emerald-400">{lang === "tr" ? "%100 SQLite Sandbox" : "100% SQLite Sandbox"}</span>
+              <span class="font-mono font-bold text-emerald-400">{lang === "tr" ? "Şifreli SQLite" : lang === "zh" ? "加密 SQLite" : "Encrypted SQLite"}</span>
             </div>
             <div class="flex items-center justify-between rounded-xl border border-white/5 bg-navy-900/60 p-3 text-xs">
               <span class="text-steel-400">{lang === "tr" ? "Veri Gizliliği" : "Privacy Policy"}</span>
-              <span class="font-mono font-bold text-sky-400">Zero-Cloud Default</span>
+              <span class="font-mono font-bold text-sky-400">{lang === "tr" ? "Yerel Öncelikli" : lang === "zh" ? "本地优先" : "Local-First"}</span>
             </div>
           </div>
         </div>
