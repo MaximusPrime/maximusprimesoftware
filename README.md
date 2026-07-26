@@ -20,12 +20,13 @@ Prime Vault is a local-first encrypted personal finance vault for Windows. It co
 ## Products (flagship order)
 
 1. Prime Vault
-2. PrimeMonitor  
-3. ClipBoardPrime  
-4. PrimeTranslate  
-5. PrimeLens  
-6. PrimeMix  
-7. PrimeTetris  
+2. PrimeDock
+3. PrimeMonitor
+4. ClipBoardPrime
+5. PrimeTranslate
+6. PrimeLens
+7. PrimeMix
+8. PrimeTetris
 
 Copy and links live in `src/data/projects.ts`.
 

@@ -47,9 +47,118 @@ export type Project = {
   featured: boolean;
 };
 
-/** Flagship order: PrimeMonitor → ClipBoardPrime → PrimeTranslate → PrimeLens → PrimeMix → PrimeTetris */
+/** Global product order starts with PrimeDock; locale sorting keeps Prime Vault in its dedicated flagship position. */
 export const projects: Project[] = [
   {
+    slug: "primedock",
+    name: "PrimeDock",
+    tagline: "A modern, native Windows dock built for focus, speed, and control.",
+    description:
+      "A polished WinUI 3 desktop dock with AppBar workspace reservation, live localization, high-fidelity Shell icons, drag-and-drop organization, and multi-monitor awareness.",
+    longDescription:
+      "PrimeDock brings applications, folders, files, and Windows shortcuts together in a fast native dock for Windows 10 and 11. It can float freely or snap to any screen edge, automatically switching between horizontal and vertical layouts. Optional AppBar integration reserves the docked workspace for maximized windows, while fullscreen-aware behavior, per-monitor DPI handling, live language switching, and supported Windows Shell APIs keep the desktop experience stable and predictable.",
+    features: [
+      "Native WinUI 3 interface with Mica, Acrylic, light, dark, and system color modes",
+      "Optional Windows AppBar workspace reservation on all four screen edges",
+      "Automatic horizontal or vertical orientation based on the snapped edge",
+      "Multi-monitor and per-monitor DPI-aware placement with safe display recovery",
+      "Live Turkish, English, Simplified Chinese, and system-language switching",
+      "High-fidelity Shell icons for Win32, Store, Steam, files, folders, .lnk, and .url targets",
+      "Drag files and shortcuts into the dock, then reorder icons directly",
+      "Launch-or-focus behavior with Shift-click support for a new application instance",
+      "Fullscreen-aware topmost behavior for games, video, and presentation workflows",
+      "Keyboard navigation with Tab, Enter, Space, screen-reader names, and reduced-motion support",
+      "Twelve visual profiles, five icon sizes, opacity control, and maximum-length management",
+      "Atomic settings persistence with backup recovery, logging, and single-instance lifecycle",
+    ],
+    capabilities: [
+      {
+        title: "Professional AppBar Integration",
+        description:
+          "Uses SHAppBarMessage to negotiate a real Windows work area instead of imitating one with window offsets.",
+      },
+      {
+        title: "Desktop Layout Protection",
+        description:
+          "Preserves desktop icon positions during multi-monitor horizontal AppBar changes through supported Shell folder-view APIs.",
+      },
+      {
+        title: "Dynamic Localization",
+        description:
+          "Centralized observable resources update open windows, menus, tooltips, titles, and runtime messages without restarting.",
+      },
+      {
+        title: "Adaptive Shell Icons",
+        description:
+          "Requests the appropriate Windows icon representation for each target and dock size while retaining alpha quality.",
+      },
+      {
+        title: "Reliable Placement",
+        description:
+          "Keeps dock geometry inside the active display and recovers gracefully when monitors or DPI settings change.",
+      },
+      {
+        title: "Durable Local State",
+        description:
+          "Writes settings atomically, retains a known-good backup, and restores user state after interrupted writes.",
+      },
+    ],
+    highlights: [
+      "Version 1.1.0",
+      "Native WinUI 3",
+      "145 automated tests",
+      "GPL-3.0-only",
+    ],
+    stack: [".NET 10", "C#", "WinUI 3", "Windows App SDK", "Win32", "Windows Shell"],
+    techTable: [
+      { label: "Application UI", value: "WinUI 3 and Windows App SDK 2.3" },
+      { label: "Runtime", value: ".NET 10 / C#" },
+      { label: "Workspace integration", value: "SHAppBarMessage and Win32 window management" },
+      { label: "Desktop layout", value: "IFolderView::SelectAndPositionItems" },
+      { label: "Icon pipeline", value: "Windows Shell extraction with size-aware caching" },
+      { label: "Persistence", value: "Versioned JSON, atomic writes, and backup recovery" },
+    ],
+    requirements: [
+      "Windows 10 version 1809 or later, or Windows 11",
+      "x86, x64, or ARM64 Windows device",
+      "No administrator privileges required for normal use",
+    ],
+    languages: ["English", "Turkish", "Simplified Chinese", "System default"],
+    distribution: [
+      "Windows x64 installer",
+      "Portable self-contained build",
+      "Source code and releases on GitHub",
+    ],
+    controls: [
+      { label: "Move dock", value: "Drag the rocket handle" },
+      { label: "Keyboard navigation", value: "Tab / Shift+Tab" },
+      { label: "Launch", value: "Enter / Space / Left click" },
+      { label: "New instance", value: "Shift + Left click" },
+      { label: "Item actions", value: "Right click" },
+      { label: "Reorder", value: "Drag an application icon" },
+    ],
+    category: "Productivity",
+    status: "available",
+    version: "1.1.0",
+    license: "GPL-3.0-only",
+    platform: "Windows 10 / 11",
+    publisher: "Maximus Prime Software",
+    github: "https://github.com/MaximusPrime/PrimeDock",
+    githubPublic: true,
+    downloadUrl: "https://github.com/MaximusPrime/PrimeDock/releases",
+    downloadLabel: "Download for Windows",
+    cover: "/products/primedock/cover.webp",
+    logo: "/products/primedock/logo.webp",
+    gallery: [
+      "/products/primedock/gallery-02.webp",
+      "/products/primedock/gallery-03.webp",
+      "/products/primedock/gallery-04.webp",
+      "/products/primedock/gallery-05.webp",
+    ],
+    accent: "from-sky-400/20 to-blue-600/5",
+    icon: "dock",
+    featured: true,
+  },  {
     slug: "primemonitor",
     name: "PrimeMonitor",
     tagline: "High-performance hardware monitoring and FPS analytics for Windows.",
@@ -155,7 +264,7 @@ export const projects: Project[] = [
       "v2.0.0 delivers a full architectural overhaul, RTSS-based professional FPS analytics, redesigned widgets, built-in speed test, hardened remote dashboard, transparent game HUDs, and multi-language About branding.",
     cover: "/products/primemonitor/cover.webp",
     logo: "/products/primemonitor/logo.webp",
-    gallery: Array.from({ length: 18 }, (_, i) => `/products/primemonitor/gallery-${String(i + 1).padStart(2, "0")}.webp`),
+    gallery: Array.from({ length: 16 }, (_, i) => `/products/primemonitor/gallery-${String(i + 2).padStart(2, "0")}.webp`),
     accent: "from-emerald-400/20 to-teal-600/5",
     icon: "monitor",
     featured: true,
@@ -251,7 +360,7 @@ export const projects: Project[] = [
     downloadLabel: "Releases",
     cover: "/products/clipboardprime/cover.webp",
     logo: "/products/clipboardprime/logo.webp",
-    gallery: Array.from({ length: 7 }, (_, i) => `/products/clipboardprime/gallery-${String(i + 1).padStart(2, "0")}.webp`),
+    gallery: Array.from({ length: 6 }, (_, i) => `/products/clipboardprime/gallery-${String(i + 2).padStart(2, "0")}.webp`),
     accent: "from-amber-400/20 to-yellow-600/5",
     icon: "clipboard",
     featured: true,
@@ -335,7 +444,7 @@ export const projects: Project[] = [
     downloadLabel: "Releases",
     cover: "/products/primetranslate/cover.webp",
     logo: "/products/primetranslate/logo.webp",
-    gallery: Array.from({ length: 5 }, (_, i) => `/products/primetranslate/gallery-${String(i + 1).padStart(2, "0")}.webp`),
+    gallery: Array.from({ length: 3 }, (_, i) => `/products/primetranslate/gallery-${String(i + 2).padStart(2, "0")}.webp`),
     accent: "from-indigo-400/20 to-purple-600/5",
     icon: "translate",
     featured: true,
@@ -426,7 +535,7 @@ export const projects: Project[] = [
     downloadLabel: "Releases",
     cover: "/products/primelens/cover.webp",
     logo: "/products/primelens/logo.webp",
-    gallery: Array.from({ length: 3 }, (_, i) => `/products/primelens/gallery-${String(i + 1).padStart(2, "0")}.webp`),
+    gallery: Array.from({ length: 2 }, (_, i) => `/products/primelens/gallery-${String(i + 2).padStart(2, "0")}.webp`),
     accent: "from-sky-400/20 to-blue-600/5",
     icon: "lens",
     featured: true,
@@ -698,7 +807,7 @@ export const projects: Project[] = [
     cover: "/products/primevault/cover.webp",
     logo: "/products/primevault/logo.webp",
     gallery: [
-      "/products/primevault/gallery-01.webp",
+
       "/products/primevault/gallery-02.webp",
       "/products/primevault/gallery-03.webp",
       "/products/primevault/gallery-04.webp"

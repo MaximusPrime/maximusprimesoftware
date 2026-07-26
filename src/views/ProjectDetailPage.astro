@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectIcon from "../components/ProjectIcon.astro";
 import ProductGallery from "../components/ProductGallery.astro";
+import PrimeDockPage from "./PrimeDockPage.astro";
 import PrimeMonitorPage from "./PrimeMonitorPage.astro";
 import PrimeVaultPage from "./PrimeVaultPage.astro";
 import ClipBoardPrimePage from "./ClipBoardPrimePage.astro";
@@ -42,7 +43,9 @@ const metaRows = [
 ---
 
 {
-  slug === "clipboardprime" ? (
+  slug === "primedock" ? (
+    <PrimeDockPage lang={lang} />
+  ) : slug === "clipboardprime" ? (
     <ClipBoardPrimePage lang={lang} />
   ) : slug === "primevault" ? (
     <PrimeVaultPage lang={lang} />
