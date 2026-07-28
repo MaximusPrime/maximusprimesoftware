@@ -163,12 +163,13 @@ export const projects: Project[] = [
     name: "PrimeMonitor",
     tagline: "High-performance hardware monitoring and FPS analytics for Windows.",
     description:
-      "Glassmorphic desktop monitoring with professional FPS analytics, game overlays, remote web dashboard, speed test, and a visual theme editor — engineered for precision and efficiency.",
+      "Glassmorphic desktop monitoring with professional FPS analytics, Prime HW Monitor diagnostics, game overlays, a secure remote dashboard, speed test, and a visual theme editor.",
     longDescription:
       "PrimeMonitor is a high-performance hardware monitoring tool for Windows 10/11. Unlike generic monitors that rely on intrusive hooks or sluggish polling, it combines Ring-0 sensor access via LibreHardwareMonitorLib, RTSS Shared Memory V2 FPS analytics (without injecting into game processes), demand-driven multi-consumer architecture, and a hardened embedded HTTP/WebSocket server for remote dashboards. Desktop widgets, taskbar overlay, game HUDs, Lively Wallpaper integration, and 18 premium themes ship in a self-contained .NET 10 LTS build.",
     features: [
       "Real-time CPU, GPU, RAM, storage, network, battery, and FPS monitoring",
-      "Professional FPS analytics via RTSS Shared Memory V2 (FPS, frame time, 1% / 0.1% lows)",
+      "Professional RTSS frame analytics: FPS, frame time, average, min, max, 1% low, and 0.1% low",
+      "Prime HW Monitor with searchable, expandable motherboard, CPU, GPU, storage, network, and cooling sensors",
       "Game overlays: Game One, Two, Three + transparent Emerald / Cyan / Amber HUDs",
       "7 radial widgets + dashboard and FPS dashboard widgets with sparklines",
       "Taskbar-aligned metrics with multi-monitor placement and click-through",
@@ -201,7 +202,7 @@ export const projects: Project[] = [
       {
         title: "Allocation-Conscious Pipeline",
         description:
-          "Utilizes ArrayPool<byte> and cached buffers on hot code and socket paths to eliminate GC allocation spikes and UI stuttering.",
+          "Uses ArrayPool<byte>, cached mappings, and reusable buffers on hot data and socket paths to reduce allocation pressure.",
       },
       {
         title: "Dynamic D3 Sleep Awareness",
@@ -215,7 +216,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "Version 2.0.0 Stable",
+      "Version 2.1.0 Stable",
       "Published by Maximus Prime Software",
       "GPL v3 license",
       "8 languages out of the box",
@@ -225,7 +226,7 @@ export const projects: Project[] = [
       { label: "Application core", value: ".NET 10.0 LTS (C# / WinForms)" },
       { label: "Drawing engine", value: "GDI+ custom vector overlays, HSL color scaling" },
       { label: "Sensor access", value: "LibreHardwareMonitorLib (Ring-0)" },
-      { label: "FPS monitoring", value: "RTSS Shared Memory V2 (zero injection)" },
+      { label: "FPS monitoring", value: "RTSS Shared Memory V2 + Frametime Pipe" },
       { label: "Remote server", value: "Embedded HTTP & WebSocket" },
       { label: "Web UI", value: "HTML5 / CSS3 / Vanilla JS" },
     ],
@@ -252,7 +253,7 @@ export const projects: Project[] = [
     ],
     category: "System",
     status: "available",
-    version: "2.0.0",
+    version: "2.1.0",
     license: "GPL-3.0",
     platform: "Windows 10 / 11 (x64)",
     publisher: "Maximus Prime Software",
@@ -261,7 +262,7 @@ export const projects: Project[] = [
     downloadUrl: "https://github.com/MaximusPrime/PrimeMonitor/releases",
     downloadLabel: "Download for Windows",
     releaseNotes:
-      "v2.0.0 delivers a full architectural overhaul, RTSS-based professional FPS analytics, redesigned widgets, built-in speed test, hardened remote dashboard, transparent game HUDs, and multi-language About branding.",
+      "v2.1.0 is PrimeMonitor’s public showcase: professional RTSS frame statistics, Prime HW Monitor diagnostics, synchronized panels and settings, system-disk-aware Web monitoring, dock-safe taskbar telemetry, widgets, themes, history, and secure remote access.",
     cover: "/products/primemonitor/cover.webp",
     logo: "/products/primemonitor/logo.webp",
     gallery: Array.from({ length: 16 }, (_, i) => `/products/primemonitor/gallery-${String(i + 2).padStart(2, "0")}.webp`),
