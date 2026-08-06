@@ -10,6 +10,7 @@ import PrimeTranslatePage from "./PrimeTranslatePage.astro";
 import PrimeLensPage from "./PrimeLensPage.astro";
 import PrimeMixPage from "./PrimeMixPage.astro";
 import PrimeTetrisPage from "./PrimeTetrisPage.astro";
+import PrimeDictatePage from "./PrimeDictatePage.astro";
 import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
@@ -43,7 +44,9 @@ const metaRows = [
 ---
 
 {
-  slug === "primedock" ? (
+  slug === "primedictate" ? (
+    <PrimeDictatePage lang={lang} />
+  ) : slug === "primedock" ? (
     <PrimeDockPage lang={lang} />
   ) : slug === "clipboardprime" ? (
     <ClipBoardPrimePage lang={lang} />

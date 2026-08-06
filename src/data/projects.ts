@@ -47,8 +47,118 @@ export type Project = {
   featured: boolean;
 };
 
-/** Global product order starts with PrimeDock; locale sorting keeps Prime Vault in its dedicated flagship position. */
+/** PrimeDictate leads the global product carousel; locale sorting keeps Prime Vault in its dedicated flagship position. */
 export const projects: Project[] = [
+  {
+    slug: "primedictate",
+    name: "PrimeDictate",
+    tagline: "Private, system-wide voice dictation accelerated by the hardware you already own.",
+    description:
+      "A premium Windows dictation workspace with verified AMD Vulkan, NVIDIA CUDA and local CPU transcription, optional cloud STT, independent AI cleanup, global hotkeys, and safe auto-paste.",
+    longDescription:
+      "PrimeDictate turns speech into polished text anywhere on Windows. Start recording with a global shortcut, transcribe locally through the bundled whisper.cpp Vulkan runtime, NVIDIA CUDA, or an efficient CPU engine, optionally refine the result with a separately selected AI model, and paste it back into the original application without disrupting the clipboard. Cloud transcription through Groq, OpenAI, or Gemini is explicit and optional; credentials remain protected by Windows Credential Manager.",
+    features: [
+      "System-wide push-to-talk or toggle dictation with a configurable global shortcut",
+      "Bundled and SHA-256-verified whisper.cpp Vulkan runtime for AMD RDNA 2 and newer GPUs",
+      "NVIDIA CUDA, local multi-core CPU, and optional Groq, OpenAI, or Gemini transcription",
+      "Independent transcription and post-transcription cleanup providers and models",
+      "Rule-based local cleanup plus optional Ollama, LM Studio, Gemini, Groq, OpenAI, and Grok processing",
+      "Safe active-window paste with optional clipboard restoration",
+      "Chunked and cancellable audio/video file transcription",
+      "Local-first defaults with explicit permission required for cloud fallback",
+      "API credentials protected by Windows Credential Manager",
+      "Searchable local transcript history that can be disabled",
+      "Floating recording overlay, system tray controls, and startup integration",
+      "Responsive premium control center designed for Windows 10 and 11",
+    ],
+    capabilities: [
+      {
+        title: "Verified AMD Vulkan Acceleration",
+        description:
+          "Ships a pinned whisper.cpp v1.9.2 runtime, verifies every binary against a SHA-256 manifest, and confirms the Vulkan backend and detected GPU before use.",
+      },
+      {
+        title: "Independent AI Pipeline",
+        description:
+          "Keeps speech recognition and text refinement separate so each stage can use the best local or cloud provider and model.",
+      },
+      {
+        title: "Privacy by Default",
+        description:
+          "Processes audio locally unless cloud STT or an explicit cloud fallback is selected, while keeping API credentials out of plaintext configuration files.",
+      },
+      {
+        title: "Safe Desktop Automation",
+        description:
+          "Tracks the original target window, avoids pasting when focus cannot be restored safely, and can restore the previous clipboard contents.",
+      },
+      {
+        title: "Long-Form Media Workflow",
+        description:
+          "Decodes audio and video in bounded chunks with progress reporting and cancellation instead of loading an entire media file into memory.",
+      },
+      {
+        title: "Durable Windows Integration",
+        description:
+          "Includes single-instance behavior, system tray operation, optional Windows startup, protected settings, and portable or installer distribution.",
+      },
+    ],
+    highlights: [
+      "Version 1.0",
+      "AMD RDNA 2 verified",
+      "Local-first privacy",
+      "GPL-3.0",
+    ],
+    stack: ["Python 3.12", "PySide6", "whisper.cpp", "Vulkan", "faster-whisper", "PyAV", "Windows API"],
+    techTable: [
+      { label: "Desktop interface", value: "Python 3.12 and PySide6" },
+      { label: "AMD / cross-vendor GPU", value: "whisper.cpp v1.9.2 with GGML Vulkan" },
+      { label: "NVIDIA GPU", value: "faster-whisper with CUDA / cuDNN" },
+      { label: "Local CPU", value: "faster-whisper multi-core int8" },
+      { label: "Cloud STT", value: "Groq, OpenAI Transcribe, and Google Gemini Audio" },
+      { label: "Credential storage", value: "Windows Credential Manager" },
+    ],
+    requirements: [
+      "Windows 10 or Windows 11 (64-bit)",
+      "Microphone for live dictation",
+      "Current Vulkan-capable graphics driver for AMD / Vulkan acceleration",
+      "Internet connection only for model downloads or optional cloud providers",
+    ],
+    languages: ["Turkish", "English", "Automatic speech-language detection"],
+    distribution: [
+      "Windows installer with the verified Vulkan runtime included",
+      "Single-file portable Windows executable",
+      "Source code and release artifacts through GitHub",
+    ],
+    controls: [
+      { label: "Start / stop dictation", value: "Ctrl + Alt + D (configurable)" },
+      { label: "Recording behavior", value: "Toggle or hold-to-talk" },
+      { label: "Paste result", value: "Automatic or manual clipboard workflow" },
+      { label: "Open control center", value: "System tray menu" },
+    ],
+    category: "Productivity",
+    status: "available",
+    version: "1.0",
+    license: "GPL-3.0",
+    platform: "Windows 10 / 11 (x64)",
+    publisher: "Maximus Prime Software",
+    github: "https://github.com/MaximusPrime/PrimeDictate",
+    githubPublic: true,
+    downloadUrl: "https://github.com/MaximusPrime/PrimeDictate/releases",
+    downloadLabel: "Download for Windows",
+    releaseNotes:
+      "PrimeDictate 1.0 introduces verified AMD Vulkan transcription, CUDA and CPU engines, Groq/OpenAI/Gemini cloud STT, independent cleanup models, safe auto-paste, protected credentials, and a premium responsive control center.",
+    cover: "/products/primedictate/cover.webp",
+    logo: "/products/primedictate/logo.webp",
+    gallery: [
+      "/products/primedictate/gallery-01.webp",
+      "/products/primedictate/gallery-02.webp",
+      "/products/primedictate/gallery-03.webp",
+    ],
+    accent: "from-violet-400/20 to-indigo-600/5",
+    icon: "dictate",
+    featured: true,
+  },
   {
     slug: "primedock",
     name: "PrimeDock",

@@ -17,6 +17,100 @@ type ProjectCopy = {
 };
 
 const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
+  primedictate: {
+    tr: {
+      category: "Verimlilik",
+      tagline: "Sahip olduğunuz donanımla hızlanan, gizlilik odaklı sistem geneli sesli dikte.",
+      description:
+        "Doğrulanmış AMD Vulkan, NVIDIA CUDA ve yerel CPU transkripsiyonu; isteğe bağlı bulut STT, bağımsız AI düzenleme, global kısayol ve güvenli otomatik yapıştırma sunan premium Windows dikte çalışma alanı.",
+      longDescription:
+        "PrimeDictate, konuşmayı Windows üzerindeki her uygulamada düzenli metne dönüştürür. Global kısayolla kaydı başlatın; sesi dahili whisper.cpp Vulkan motoru, NVIDIA CUDA veya verimli CPU motoruyla yerelde yazıya çevirin; sonucu ayrı seçilen bir AI modeliyle isteğe bağlı olarak düzenleyin ve panonuzu bozmadan asıl uygulamaya geri yapıştırın. Groq, OpenAI veya Gemini bulut transkripsiyonu açık kullanıcı seçimine bağlıdır; API anahtarları Windows Kimlik Bilgisi Yöneticisi tarafından korunur.",
+      features: [
+        "Yapılandırılabilir global kısayolla sistem genelinde bas-konuş veya aç/kapat dikte",
+        "AMD RDNA 2 ve sonrası için dahili, SHA-256 doğrulamalı whisper.cpp Vulkan motoru",
+        "NVIDIA CUDA, yerel çok çekirdekli CPU ve isteğe bağlı Groq, OpenAI veya Gemini transkripsiyonu",
+        "Birbirinden bağımsız STT ve transkripsiyon sonrası düzenleme sağlayıcısı/modeli",
+        "Yerel kural tabanlı düzenleme ile isteğe bağlı Ollama, LM Studio, Gemini, Groq, OpenAI ve Grok",
+        "Eski panoyu geri yükleyebilen güvenli aktif pencere yapıştırması",
+        "Parçalı, ilerleme göstergeli ve iptal edilebilir ses/video dosyası transkripsiyonu",
+        "Bulut fallback için açık izin gerektiren yerel öncelikli yapı",
+        "Windows Kimlik Bilgisi Yöneticisi ile korunan API anahtarları",
+        "Devre dışı bırakılabilen aranabilir yerel transkript geçmişi",
+        "Yüzen kayıt göstergesi, sistem tepsisi kontrolleri ve Windows başlangıç entegrasyonu",
+        "Windows 10 ve 11 için responsive premium kontrol merkezi",
+      ],
+      capabilities: [
+        { title: "Doğrulanmış AMD Vulkan Hızlandırması", description: "Sabitlenmiş whisper.cpp v1.9.2 motorunu içerir, her binary dosyasını SHA-256 manifestiyle doğrular ve kullanımdan önce Vulkan backend ile ekran kartını denetler." },
+        { title: "Bağımsız AI İşlem Hattı", description: "Ses tanıma ve metin düzenleme katmanlarını ayırarak her aşamada en uygun yerel veya bulut sağlayıcı/modelin seçilmesini sağlar." },
+        { title: "Varsayılan Olarak Gizli", description: "Bulut STT ya da açık bulut fallback seçilmedikçe sesi cihazda işler; API anahtarlarını düz metin ayar dosyalarından uzak tutar." },
+        { title: "Güvenli Masaüstü Otomasyonu", description: "Asıl hedef pencereyi izler, odak güvenle geri getirilemezse yapıştırmayı iptal eder ve eski pano içeriğini geri yükleyebilir." },
+        { title: "Uzun Medya İş Akışı", description: "Ses ve videoyu bütünüyle belleğe almak yerine sınırlı parçalar halinde, ilerleme ve iptal desteğiyle işler." },
+        { title: "Dayanıklı Windows Entegrasyonu", description: "Tek örnek davranışı, sistem tepsisi, isteğe bağlı otomatik başlangıç, korumalı ayarlar ve portable/installer dağıtımı sunar." },
+      ],
+      highlights: ["Sürüm 1.0", "AMD RDNA 2 doğrulandı", "Yerel öncelikli gizlilik", "GPL-3.0"],
+      techTable: [
+        { label: "Masaüstü arayüzü", value: "Python 3.12 ve PySide6" },
+        { label: "AMD / çapraz üretici GPU", value: "GGML Vulkan destekli whisper.cpp v1.9.2" },
+        { label: "NVIDIA GPU", value: "CUDA / cuDNN destekli faster-whisper" },
+        { label: "Yerel CPU", value: "Çok çekirdekli int8 faster-whisper" },
+        { label: "Bulut STT", value: "Groq, OpenAI Transcribe ve Google Gemini Audio" },
+        { label: "Kimlik bilgisi saklama", value: "Windows Kimlik Bilgisi Yöneticisi" },
+      ],
+      requirements: ["Windows 10 veya Windows 11 (64-bit)", "Canlı dikte için mikrofon", "AMD/Vulkan hızlandırması için güncel Vulkan uyumlu ekran kartı sürücüsü", "Yalnız model indirme veya isteğe bağlı bulut sağlayıcıları için internet"],
+      distribution: ["Doğrulanmış Vulkan motorunu içeren Windows installer", "Tek dosyalı portable Windows sürümü", "GitHub üzerinden kaynak kodu ve sürüm dosyaları"],
+      controls: [
+        { label: "Dikteyi başlat / durdur", value: "Ctrl + Alt + D (değiştirilebilir)" },
+        { label: "Kayıt davranışı", value: "Aç/kapat veya basılı tutarak konuş" },
+        { label: "Sonucu yapıştır", value: "Otomatik veya manuel pano akışı" },
+        { label: "Kontrol merkezini aç", value: "Sistem tepsisi menüsü" },
+      ],
+    },
+    zh: {
+      category: "效率工具",
+      tagline: "利用现有硬件加速、注重隐私的 Windows 全局语音听写。",
+      description: "高级 Windows 听写工作区，支持经过验证的 AMD Vulkan、NVIDIA CUDA 与本地 CPU 转录，可选云端 STT、独立 AI 润色、全局快捷键和安全自动粘贴。",
+      longDescription: "PrimeDictate 可在 Windows 的任何应用中将语音转换为精炼文本。使用全局快捷键开始录音，通过内置 whisper.cpp Vulkan、NVIDIA CUDA 或高效 CPU 引擎在本地转录，再按需使用独立选择的 AI 模型润色，并在不破坏剪贴板的情况下粘贴回原应用。Groq、OpenAI 或 Gemini 云转录完全由用户选择，API 密钥由 Windows 凭据管理器保护。",
+      features: [
+        "通过可配置全局快捷键进行切换式或按住说话式系统听写",
+        "面向 AMD RDNA 2 及更新 GPU 的内置 SHA-256 验证 whisper.cpp Vulkan 运行时",
+        "支持 NVIDIA CUDA、本地多核 CPU，以及可选的 Groq、OpenAI 或 Gemini 转录",
+        "转录与转录后润色的服务商和模型完全独立",
+        "本地规则润色，以及可选 Ollama、LM Studio、Gemini、Groq、OpenAI 与 Grok",
+        "安全恢复目标窗口，并可在粘贴后恢复原剪贴板",
+        "支持分块、进度显示与取消的音视频文件转录",
+        "默认本地处理，云端回退必须获得明确许可",
+        "API 密钥由 Windows 凭据管理器保护",
+        "可关闭的本地可搜索转录历史",
+        "浮动录音指示器、系统托盘控制与开机启动集成",
+        "为 Windows 10/11 设计的响应式高级控制中心",
+      ],
+      capabilities: [
+        { title: "经过验证的 AMD Vulkan 加速", description: "内置固定版本 whisper.cpp v1.9.2，对所有二进制文件执行 SHA-256 校验，并在使用前确认 Vulkan 后端与检测到的 GPU。" },
+        { title: "独立 AI 流水线", description: "将语音识别与文本润色分离，使每个阶段都可选用最合适的本地或云端服务与模型。" },
+        { title: "默认保护隐私", description: "除非用户选择云端 STT 或明确启用云端回退，否则音频始终在设备本地处理。" },
+        { title: "安全桌面自动化", description: "跟踪原始目标窗口；无法安全恢复焦点时不会粘贴，并可恢复先前剪贴板内容。" },
+        { title: "长媒体工作流", description: "以有界分块方式解码音视频，提供进度与取消能力，避免一次性加载完整文件。" },
+        { title: "可靠 Windows 集成", description: "提供单实例、系统托盘、可选开机启动、安全设置以及便携版和安装版。" },
+      ],
+      highlights: ["版本 1.0", "已验证 AMD RDNA 2", "本地优先隐私", "GPL-3.0"],
+      techTable: [
+        { label: "桌面界面", value: "Python 3.12 与 PySide6" },
+        { label: "AMD / 跨厂商 GPU", value: "whisper.cpp v1.9.2 + GGML Vulkan" },
+        { label: "NVIDIA GPU", value: "faster-whisper + CUDA / cuDNN" },
+        { label: "本地 CPU", value: "多核 int8 faster-whisper" },
+        { label: "云端 STT", value: "Groq、OpenAI Transcribe 与 Google Gemini Audio" },
+        { label: "凭据存储", value: "Windows 凭据管理器" },
+      ],
+      requirements: ["Windows 10 或 Windows 11（64 位）", "实时听写所需麦克风", "AMD/Vulkan 加速需要最新的 Vulkan 显卡驱动", "仅模型下载或可选云服务需要网络连接"],
+      distribution: ["包含已验证 Vulkan 运行时的 Windows 安装程序", "单文件 Windows 便携版", "通过 GitHub 提供源代码与发行文件"],
+      controls: [
+        { label: "开始 / 停止听写", value: "Ctrl + Alt + D（可配置）" },
+        { label: "录音方式", value: "切换或按住说话" },
+        { label: "粘贴结果", value: "自动或手动剪贴板流程" },
+        { label: "打开控制中心", value: "系统托盘菜单" },
+      ],
+    },
+  },
   primedock: {
     tr: {
       category: "Verimlilik",
@@ -1086,6 +1180,7 @@ export function localizeProject(project: Project, lang: Lang): Project {
 export function getLocalizedProjects(lang: Lang): Project[] {
   const productOrder = [
     "primevault",
+    "primedictate",
     "primemonitor",
     "clipboardprime",
     "primetranslate",
