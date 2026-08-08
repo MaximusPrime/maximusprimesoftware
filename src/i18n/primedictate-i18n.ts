@@ -16,6 +16,7 @@ export type PrimeDictateCopy = {
   navOverview: string;
   navPipeline: string;
   navEngines: string;
+  navWorkflow: string;
   navPrivacy: string;
   navGallery: string;
   download: string;
@@ -31,6 +32,11 @@ export type PrimeDictateCopy = {
   metricProvidersValue: string;
   metricWorkflow: string;
   metricWorkflowValue: string;
+  workflowKicker: string;
+  workflowTitle: string;
+  workflowBody: string;
+  workflowPoints: string[];
+  overlayAlt: string;
   pipelineKicker: string;
   pipelineTitle: string;
   pipelineBody: string;
@@ -53,21 +59,32 @@ const copy: Record<Lang, PrimeDictateCopy> = {
     navOverview: "Overview",
     navPipeline: "Pipeline",
     navEngines: "Engines",
+    navWorkflow: "Workflow",
     navPrivacy: "Privacy",
     navGallery: "Gallery",
-    download: "Download",
+    download: "Windows releases",
     repository: "GitHub Repository",
     badge: "Private Windows Dictation",
     heroTitle: "Speak naturally. Write anywhere.",
     heroBody: "A system-wide voice workspace that turns speech into polished text with verified local GPU acceleration and an optional, independently configured AI refinement stage.",
     metricPrivacy: "Default mode",
     metricPrivacyValue: "Local-first",
-    metricHardware: "Verified GPU",
-    metricHardwareValue: "AMD RDNA 2",
+    metricHardware: "Local engines",
+    metricHardwareValue: "CPU · CUDA · Vulkan",
     metricProviders: "Cloud STT",
     metricProvidersValue: "3 providers",
     metricWorkflow: "Access",
     metricWorkflowValue: "Global hotkey",
+    workflowKicker: "Built for daily flow",
+    workflowTitle: "Dictate quickly without losing context",
+    workflowBody: "Choose Toggle or Push-to-Talk, watch the unobtrusive floating control, and keep working while transcription finalizes safely in the background.",
+    workflowPoints: [
+      "Live hotkey validation and state-aware tray controls",
+      "Adaptive voice detection for quiet and short speech",
+      "Timed TXT, SRT, VTT, and JSON media exports",
+      "Searchable local history and privacy-safe diagnostics",
+    ],
+    overlayAlt: "PrimeDictate floating dictation control",
     pipelineKicker: "Two-stage architecture",
     pipelineTitle: "Transcription and refinement stay independent",
     pipelineBody: "PrimeDictate does not lock speech recognition and text processing to one vendor. Choose the best engine for each stage—or keep the complete workflow on your device.",
@@ -102,21 +119,32 @@ const copy: Record<Lang, PrimeDictateCopy> = {
     navOverview: "Genel Bakış",
     navPipeline: "İşlem Hattı",
     navEngines: "Motorlar",
+    navWorkflow: "İş Akışı",
     navPrivacy: "Gizlilik",
     navGallery: "Galeri",
-    download: "İndir",
+    download: "Windows sürümleri",
     repository: "GitHub Deposu",
     badge: "Gizlilik Odaklı Windows Dikte",
     heroTitle: "Doğal konuşun. Her yerde yazın.",
     heroBody: "Konuşmayı doğrulanmış yerel GPU hızlandırmasıyla düzenli metne dönüştüren; isteğe bağlı ve bağımsız yapılandırılan AI düzenleme aşamasına sahip sistem geneli ses çalışma alanı.",
     metricPrivacy: "Varsayılan mod",
     metricPrivacyValue: "Yerel öncelikli",
-    metricHardware: "Doğrulanan GPU",
-    metricHardwareValue: "AMD RDNA 2",
+    metricHardware: "Yerel motorlar",
+    metricHardwareValue: "CPU · CUDA · Vulkan",
     metricProviders: "Bulut STT",
     metricProvidersValue: "3 sağlayıcı",
     metricWorkflow: "Erişim",
     metricWorkflowValue: "Global kısayol",
+    workflowKicker: "Günlük akış için tasarlandı",
+    workflowTitle: "Bağlamınızı kaybetmeden hızla dikte edin",
+    workflowBody: "Aç/Kapat veya Bas-Konuş modunu seçin, sade yüzen kontrolü izleyin ve transkripsiyon arka planda güvenle tamamlanırken çalışmayı sürdürün.",
+    workflowPoints: [
+      "Canlı kısayol doğrulama ve duruma duyarlı tepsi kontrolleri",
+      "Sessiz ve kısa konuşmalar için uyarlanabilir ses algılama",
+      "Zaman kodlu TXT, SRT, VTT ve JSON medya çıktıları",
+      "Aranabilir yerel geçmiş ve gizlilik güvenli tanılama",
+    ],
+    overlayAlt: "PrimeDictate yüzen dikte kontrolü",
     pipelineKicker: "İki aşamalı mimari",
     pipelineTitle: "Transkripsiyon ve düzenleme birbirinden bağımsız",
     pipelineBody: "PrimeDictate ses tanıma ile metin işlemeyi tek sağlayıcıya kilitlemez. Her aşama için en uygun motoru seçebilir veya tüm iş akışını cihazınızda tutabilirsiniz.",
@@ -151,21 +179,32 @@ const copy: Record<Lang, PrimeDictateCopy> = {
     navOverview: "概览",
     navPipeline: "流程",
     navEngines: "引擎",
+    navWorkflow: "工作流",
     navPrivacy: "隐私",
     navGallery: "图库",
-    download: "下载",
+    download: "Windows 版本",
     repository: "GitHub 仓库",
     badge: "隐私优先的 Windows 听写",
     heroTitle: "自然说话，随处输入。",
     heroBody: "系统级语音工作区，借助经过验证的本地 GPU 加速将语音转换为精炼文本，并可选用独立配置的 AI 润色阶段。",
     metricPrivacy: "默认模式",
     metricPrivacyValue: "本地优先",
-    metricHardware: "验证 GPU",
-    metricHardwareValue: "AMD RDNA 2",
+    metricHardware: "本地引擎",
+    metricHardwareValue: "CPU · CUDA · Vulkan",
     metricProviders: "云端 STT",
     metricProvidersValue: "3 个服务商",
     metricWorkflow: "访问方式",
     metricWorkflowValue: "全局快捷键",
+    workflowKicker: "为日常工作而设计",
+    workflowTitle: "快速听写，不打断当前工作",
+    workflowBody: "可选择切换模式或按住说话，通过简洁的浮动控件掌握状态，并在转录安全地于后台完成时继续工作。",
+    workflowPoints: [
+      "实时快捷键验证与状态感知托盘控制",
+      "适合轻声和短语音的自适应语音检测",
+      "带时间轴的 TXT、SRT、VTT 与 JSON 导出",
+      "可搜索本地历史与隐私安全诊断",
+    ],
+    overlayAlt: "PrimeDictate 浮动听写控件",
     pipelineKicker: "两阶段架构",
     pipelineTitle: "转录与润色彼此独立",
     pipelineBody: "PrimeDictate 不会将语音识别和文本处理锁定到同一家服务商。可为每个阶段选择最佳引擎，也可将整个流程保留在设备本地。",

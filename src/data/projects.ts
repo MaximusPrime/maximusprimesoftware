@@ -54,26 +54,26 @@ export const projects: Project[] = [
     name: "PrimeDictate",
     tagline: "Private, system-wide voice dictation accelerated by the hardware you already own.",
     description:
-      "A premium Windows dictation workspace with verified AMD Vulkan, NVIDIA CUDA and local CPU transcription, optional cloud STT, independent AI cleanup, global hotkeys, and safe auto-paste.",
+      "A private Windows dictation workspace with local CPU, NVIDIA CUDA and Vulkan transcription, optional cloud STT, independent text cleanup, global hotkeys, and safe paste.",
     longDescription:
       "PrimeDictate turns speech into polished text anywhere on Windows. Start recording with a global shortcut, transcribe locally through the bundled whisper.cpp Vulkan runtime, NVIDIA CUDA, or an efficient CPU engine, optionally refine the result with a separately selected AI model, and paste it back into the original application without disrupting the clipboard. Cloud transcription through Groq, OpenAI, or Gemini is explicit and optional; credentials remain protected by Windows Credential Manager.",
     features: [
-      "System-wide push-to-talk or toggle dictation with a configurable global shortcut",
-      "Bundled and SHA-256-verified whisper.cpp Vulkan runtime for AMD RDNA 2 and newer GPUs",
-      "NVIDIA CUDA, local multi-core CPU, and optional Groq, OpenAI, or Gemini transcription",
+      "Global shortcut: Configurable Push-to-Talk or Toggle dictation in any Windows application",
+      "Local acceleration: SHA-256-verified whisper.cpp Vulkan runtime for compatible AMD, Intel, and NVIDIA GPUs",
+      "Flexible engines: NVIDIA CUDA, local multi-core CPU, or optional Groq, OpenAI, and Gemini transcription",
       "Independent transcription and post-transcription cleanup providers and models",
       "Rule-based local cleanup plus optional Ollama, LM Studio, Gemini, Groq, OpenAI, and Grok processing",
       "Safe active-window paste with optional clipboard restoration",
-      "Chunked and cancellable audio/video file transcription",
+      "Media workflow: Chunked, cancellable audio/video transcription with TXT, SRT, VTT, and JSON exports",
       "Local-first defaults with explicit permission required for cloud fallback",
       "API credentials protected by Windows Credential Manager",
       "Searchable local transcript history that can be disabled",
-      "Floating recording overlay, system tray controls, and startup integration",
-      "Responsive premium control center designed for Windows 10 and 11",
+      "Desktop controls: Floating recording overlay, state-aware system tray menu, and startup integration",
+      "Quality and diagnostics: Adaptive voice detection, redacted rotating logs, and privacy-safe diagnostic bundles",
     ],
     capabilities: [
       {
-        title: "Verified AMD Vulkan Acceleration",
+        title: "Verified Vulkan Acceleration",
         description:
           "Ships a pinned whisper.cpp v1.9.2 runtime, verifies every binary against a SHA-256 manifest, and confirms the Vulkan backend and detected GPU before use.",
       },
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       {
         title: "Long-Form Media Workflow",
         description:
-          "Decodes audio and video in bounded chunks with progress reporting and cancellation instead of loading an entire media file into memory.",
+          "Decodes audio and video in overlapping bounded chunks, removes boundary duplicates, and exports timed SRT, VTT, and JSON results.",
       },
       {
         title: "Durable Windows Integration",
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     ],
     highlights: [
       "Version 1.0",
-      "AMD RDNA 2 verified",
+      "CPU · CUDA · Vulkan",
       "Local-first privacy",
       "GPL-3.0",
     ],
@@ -121,7 +121,7 @@ export const projects: Project[] = [
     requirements: [
       "Windows 10 or Windows 11 (64-bit)",
       "Microphone for live dictation",
-      "Current Vulkan-capable graphics driver for AMD / Vulkan acceleration",
+      "Current compatible driver when using CUDA or Vulkan acceleration",
       "Internet connection only for model downloads or optional cloud providers",
     ],
     languages: ["Turkish", "English", "Automatic speech-language detection"],
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     downloadUrl: "https://github.com/MaximusPrime/PrimeDictate/releases",
     downloadLabel: "Download for Windows",
     releaseNotes:
-      "PrimeDictate 1.0 introduces verified AMD Vulkan transcription, CUDA and CPU engines, Groq/OpenAI/Gemini cloud STT, independent cleanup models, safe auto-paste, protected credentials, and a premium responsive control center.",
+      "PrimeDictate 1.0 delivers local CPU/CUDA/Vulkan transcription, optional Groq/OpenAI/Gemini STT, independent cleanup, safe paste, timed media exports, protected credentials, diagnostics, and a refined responsive control center.",
     cover: "/products/primedictate/cover.webp",
     logo: "/products/primedictate/logo.webp",
     gallery: [
