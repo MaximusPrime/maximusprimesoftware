@@ -153,7 +153,6 @@ export const projects: Project[] = [
     gallery: [
       "/products/primedictate/gallery-01.webp",
       "/products/primedictate/gallery-02.webp",
-      "/products/primedictate/gallery-03.webp",
     ],
     accent: "from-violet-400/20 to-indigo-600/5",
     icon: "dictate",
