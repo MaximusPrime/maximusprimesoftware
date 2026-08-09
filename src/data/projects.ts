@@ -279,7 +279,7 @@ export const projects: Project[] = [
       "Real-time CPU, GPU, RAM, storage, network, battery, and FPS monitoring",
       "Professional RTSS frame analytics: FPS, frame time, average, min, max, 1% low, and 0.1% low",
       "Prime HW Monitor with searchable, expandable motherboard, CPU, GPU, storage, network, and cooling sensors",
-      "Game overlays: Game One, Two, Three, responsive Game Four Compact Telemetry + transparent Emerald / Cyan / Amber HUDs",
+      "Game overlays: Game One, Two, Three, responsive Game Four Compact + transparent Emerald / Cyan / Amber HUDs",
       "7 radial widgets + dashboard and FPS dashboard widgets with sparklines",
       "Taskbar-aligned metrics with multi-monitor placement and click-through",
       "Built-in internet speed test (MB/s and Mbps)",
