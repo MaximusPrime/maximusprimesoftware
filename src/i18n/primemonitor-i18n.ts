@@ -33,6 +33,12 @@ export type PrimeMonitorCopy = {
   hudBody: string;
   hud1Caption: string;
   hud2Caption: string;
+  hud4Title: string;
+  hud4Body: string;
+  hud4Badge: string;
+  hud4Tags: string[];
+  hud4WideCaption: string;
+  hud4NarrowCaption: string;
   hudPoints: { title: string; body: string }[];
   archEyebrow: string;
   archTitle: string;
@@ -118,7 +124,7 @@ const en: PrimeMonitorCopy = {
     },
     {
       title: "Desktop & game widgets",
-      body: "Responsive load, temperature, clock, power, memory, and FPS analytics — seven radial widgets, dedicated FPS displays, sparklines, saved sizing, snapping, topmost, opacity, and clickability.",
+      body: "Responsive load, temperature, power, memory, and FPS analytics — including the large-value Game Four RTSS-style HUD, seven radial widgets, saved sizing, snapping, topmost, opacity, and clickability.",
     },
     {
       title: "18 themes & live editor",
@@ -147,6 +153,12 @@ const en: PrimeMonitorCopy = {
     "Two fixed-layout transparent HUDs keep performance data readable without heavy cards. Choose Emerald, Cyan, or Amber styling independently from the application theme.",
   hud1Caption: "Game 1 Transparent",
   hud2Caption: "Game 2 Transparent",
+  hud4Title: "Game Four · Compact Telemetry",
+  hud4Body: "Large FPS and frame-time values sit beside aligned GPU, CPU, RAM, and VRAM readings. Resize once: the same HUD automatically shifts from a wide row layout to a compact stacked view.",
+  hud4Badge: "RTSS-style responsive HUD",
+  hud4Tags: ["FPS · Frame time", "CPU · GPU", "RAM · VRAM"],
+  hud4WideCaption: "Wide layout",
+  hud4NarrowCaption: "Compact layout",
   hudPoints: [
     {
       title: "Clean, fitted typography",
@@ -214,6 +226,9 @@ const en: PrimeMonitorCopy = {
     g23: "Classic analog clock widget",
     g24: "Digital clock widget",
     g25: "Network and latency quality widget",
+    g26: "Game Four — wide compact telemetry",
+    g27: "Game Four — narrow responsive telemetry",
+    g28: "Unified context menus and widget controls",
   },
   startEyebrow: "Ready in minutes",
   startTitle: "Requirements & quick start",
@@ -329,7 +344,7 @@ const tr: PrimeMonitorCopy = {
     },
     {
       title: "Masaüstü ve oyun widget’ları",
-      body: "Yük, sıcaklık, frekans, güç, bellek ve FPS analitiği — yedi radyal widget, özel FPS ekranları, sparklines, kayıtlı boyut, yapışma, en üstte, opaklık ve tıklanabilirlik.",
+      body: "Yük, sıcaklık, güç, bellek ve FPS analitiği — büyük değerli RTSS tarzı Game Four HUD, yedi radyal widget, kayıtlı boyut, yapışma, en üstte, opaklık ve tıklanabilirlik.",
     },
     {
       title: "18 tema ve canlı editör",
@@ -358,6 +373,12 @@ const tr: PrimeMonitorCopy = {
     "İki sabit düzenli şeffaf HUD, ağır kartlar olmadan performans verisini okunur tutar. Zümrüt, camgöbeği veya kehribar stillerini uygulama temasından bağımsız seçin.",
   hud1Caption: "Oyun 1 Şeffaf",
   hud2Caption: "Oyun 2 Şeffaf",
+  hud4Title: "Game Four · Kompakt Telemetri",
+  hud4Body: "Büyük FPS ve kare süresi değerleri; hizalı GPU, CPU, RAM ve VRAM okumalarıyla yan yana durur. Widget yeniden boyutlandırıldığında aynı HUD geniş satır görünümünden kompakt dikey düzene otomatik geçer.",
+  hud4Badge: "RTSS tarzı responsive HUD",
+  hud4Tags: ["FPS · Kare süresi", "CPU · GPU", "RAM · VRAM"],
+  hud4WideCaption: "Geniş düzen",
+  hud4NarrowCaption: "Kompakt düzen",
   hudPoints: [
     {
       title: "Temiz, uyumlu tipografi",
@@ -424,6 +445,9 @@ const tr: PrimeMonitorCopy = {
     g23: "Klasik analog saat widget’ı",
     g24: "Dijital saat widget’ı",
     g25: "Ağ ve gecikme kalitesi widget’ı",
+    g26: "Game Four — geniş kompakt telemetri",
+    g27: "Game Four — dar responsive telemetri",
+    g28: "Birleşik sağ tık menüleri ve widget kontrolleri",
   },
   startEyebrow: "Dakikalar içinde hazır",
   startTitle: "Gereksinimler ve hızlı başlangıç",
@@ -566,6 +590,12 @@ const zh: PrimeMonitorCopy = {
   hudBody: "两套固定布局透明 HUD，无需厚重卡片即可清晰显示性能数据。可独立于应用主题选择翠绿、青色或琥珀样式。",
   hud1Caption: "游戏 1 透明",
   hud2Caption: "游戏 2 透明",
+  hud4Title: "Game Four · 紧凑遥测",
+  hud4Body: "大号 FPS 与帧时间数值和对齐的 GPU、CPU、内存及显存读数并列显示。调整窗口大小时，同一个 HUD 会自动从宽行布局切换为紧凑堆叠视图。",
+  hud4Badge: "RTSS 风格响应式 HUD",
+  hud4Tags: ["FPS · 帧时间", "CPU · GPU", "内存 · 显存"],
+  hud4WideCaption: "宽屏布局",
+  hud4NarrowCaption: "紧凑布局",
   hudPoints: [
     {
       title: "干净贴合的排版",
@@ -631,6 +661,9 @@ const zh: PrimeMonitorCopy = {
     g23: "经典模拟时钟小组件",
     g24: "数字时钟小组件",
     g25: "网络与延迟质量小组件",
+    g26: "Game Four — 宽屏紧凑遥测",
+    g27: "Game Four — 窄屏响应式遥测",
+    g28: "统一右键菜单与小组件控制",
   },
   startEyebrow: "几分钟即可就绪",
   startTitle: "系统要求与快速开始",

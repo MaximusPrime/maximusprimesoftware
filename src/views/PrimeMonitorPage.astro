@@ -45,6 +45,9 @@ const gallery = [
   { src: `${ASSET}/classicclock.webp`, cat: "widgets", key: "g23" },
   { src: `${ASSET}/digitalclock.webp`, cat: "widgets", key: "g24" },
   { src: `${ASSET}/networklatency.webp`, cat: "widgets", key: "g25" },
+  { src: `${ASSET}/game4-compact-wide.webp`, cat: "widgets", key: "g26" },
+  { src: `${ASSET}/game4-compact-narrow.webp`, cat: "widgets", key: "g27" },
+  { src: `${ASSET}/context-menus.webp`, cat: "settings", key: "g28" },
   { src: `${SCREENSHOT}/Radialwidget1.png`, cat: "widgets", key: "g06" },
   { src: `${SCREENSHOT}/Radialwidget2.png`, cat: "widgets", key: "g07" },
   { src: `${SCREENSHOT}/Radialwidget6.png`, cat: "widgets", key: "g08" },
@@ -253,6 +256,33 @@ const filters = [
         <figcaption class="mt-3 text-center text-xs font-medium text-steel-500">{pm.hud2Caption}</figcaption>
       </figure>
     </div>
+
+    <article class="relative mt-8 overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-cyan-500/[0.08] via-navy-900/55 to-emerald-500/[0.06] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.32)] sm:p-7">
+      <div class="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true"></div>
+      <div class="relative grid items-center gap-7 lg:grid-cols-[0.72fr_1.28fr]">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+            {pm.hud4Badge}
+          </div>
+          <h3 class="mt-4 font-display text-2xl font-semibold text-white sm:text-3xl">{pm.hud4Title}</h3>
+          <p class="mt-3 text-sm leading-6 text-steel-300">{pm.hud4Body}</p>
+          <div class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-steel-400">
+            {pm.hud4Tags.map((tag) => <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">{tag}</span>)}
+          </div>
+        </div>
+        <div class="grid items-center gap-4 sm:grid-cols-[1.7fr_0.9fr]">
+          <figure class="rounded-2xl border border-white/10 bg-navy-950/70 p-3">
+            <img src={`${ASSET}/game4-compact-wide.webp`} alt={pm.hud4WideCaption} class="w-full object-contain" width="576" height="220" loading="lazy" />
+            <figcaption class="mt-2 text-center text-[11px] font-medium text-steel-500">{pm.hud4WideCaption}</figcaption>
+          </figure>
+          <figure class="rounded-2xl border border-white/10 bg-navy-950/70 p-3">
+            <img src={`${ASSET}/game4-compact-narrow.webp`} alt={pm.hud4NarrowCaption} class="mx-auto w-full max-w-[300px] object-contain" width="300" height="220" loading="lazy" />
+            <figcaption class="mt-2 text-center text-[11px] font-medium text-steel-500">{pm.hud4NarrowCaption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
   </section>
 
   <section id="architecture" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
