@@ -272,12 +272,14 @@ export const projects: Project[] = [
     name: "PrimeMonitor",
     tagline: "High-performance hardware monitoring and FPS analytics for Windows.",
     description:
-      "Glassmorphic desktop monitoring with professional FPS analytics, Prime HW Monitor diagnostics, game overlays, a secure remote dashboard, speed test, and a visual theme editor.",
+      "Glassmorphic hardware monitoring with repeatable benchmark sessions, hotkey workspace profiles, Prime HW Monitor diagnostics, game overlays, and secure remote access.",
     longDescription:
       "PrimeMonitor is a high-performance hardware monitoring tool for Windows 10/11. Unlike generic monitors that rely on intrusive hooks or sluggish polling, it combines Ring-0 sensor access via LibreHardwareMonitorLib, RTSS Shared Memory V2 FPS analytics (without injecting into game processes), demand-driven multi-consumer architecture, and a hardened embedded HTTP/WebSocket server for remote dashboards. Desktop widgets, taskbar overlay, game HUDs, Lively Wallpaper integration, and 18 premium themes ship in a self-contained .NET 10 LTS build.",
     features: [
       "Real-time CPU, GPU, RAM, storage, network, battery, and FPS monitoring",
       "Professional RTSS frame analytics: FPS, frame time, average, min, max, 1% low, and 0.1% low",
+      "Named benchmark sessions with CPU/GPU temperature and power summaries, previous-run comparison, CSV, and report export",
+      "Hotkey workspace profiles for monitor-aware panel, widget, Benchmark Sessions, and Prime HW Monitor arrangements",
       "Prime HW Monitor with searchable, expandable motherboard, CPU, GPU, storage, network, and cooling sensors",
       "Game overlays: Game One, Two, Three, responsive Game Four Compact + transparent Emerald / Cyan / Amber HUDs",
       "7 radial widgets + dashboard and FPS dashboard widgets with sparklines",
@@ -285,7 +287,7 @@ export const projects: Project[] = [
       "Built-in internet speed test (MB/s and Mbps)",
       "Remote web dashboard with WebSocket live stream and password protection",
       "Lively Wallpaper integration for an animated desktop dashboard",
-      "Visual theme editor with 18 premium built-in themes",
+      "Visual theme editor with 18 premium built-in themes and settings-only 100% / 115% text scaling",
       "Smart hardware calibration with automatic peak learning",
       "Hardware history trends (1h / 24h / 7d) with CSV export",
       "System tools: sleep blocker, shutdown timer, Explorer restarter, junk cleaner",
@@ -371,10 +373,15 @@ export const projects: Project[] = [
     downloadUrl: "https://github.com/MaximusPrime/PrimeMonitor/releases",
     downloadLabel: "Download for Windows",
     releaseNotes:
-      "v2.1.0 is PrimeMonitor’s public showcase: professional RTSS frame statistics, Prime HW Monitor diagnostics, synchronized panels and settings, system-disk-aware Web monitoring, dock-safe taskbar telemetry, widgets, themes, history, and secure remote access.",
+      "v2.1.0 is PrimeMonitor’s public showcase: professional benchmark sessions, hotkey workspace profiles, RTSS frame statistics, Prime HW Monitor diagnostics, synchronized settings, dock-safe taskbar telemetry, themes, history, and secure remote access.",
     cover: "/products/primemonitor/cover.webp",
     logo: "/products/primemonitor/logo.webp",
-    gallery: Array.from({ length: 16 }, (_, i) => `/products/primemonitor/gallery-${String(i + 2).padStart(2, "0")}.webp`),
+    gallery: [
+      "/products/primemonitor/benchmark-sessions.webp",
+      "/products/primemonitor/workspace-profiles.webp",
+      "/products/primemonitor/settings-panel.webp",
+      ...Array.from({ length: 16 }, (_, i) => `/products/primemonitor/gallery-${String(i + 2).padStart(2, "0")}.webp`),
+    ],
     accent: "from-emerald-400/20 to-teal-600/5",
     icon: "monitor",
     featured: true,

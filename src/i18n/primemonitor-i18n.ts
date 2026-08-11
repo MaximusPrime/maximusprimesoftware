@@ -89,7 +89,7 @@ const en: PrimeMonitorCopy = {
   heroLine1: "Precision monitoring.",
   heroLine2: "Beautifully presented.",
   heroBody:
-    "Hardware readings, RTSS-powered FPS analysis, taskbar metrics, game overlays, desktop widgets, history, and secure remote access — in one portable Windows application.",
+    "Hardware readings, repeatable benchmark sessions, hotkey workspace profiles, taskbar metrics, game overlays, desktop widgets, history, and secure remote access — in one portable Windows application.",
   trustGpl: "GPL v3",
   trustPortable: "Portable",
   trustPlatform: "Windows 10/11 x64",
@@ -106,7 +106,7 @@ const en: PrimeMonitorCopy = {
     },
     {
       title: "Serious FPS analysis",
-      body: "Read FPS and frame pacing from RTSS shared memory without injecting code into the game process. Track average, min, max, 1% low, 0.1% low, and frame time.",
+      body: "Read FPS and frame pacing through RTSS without game injection, then save repeatable sessions with average, min, 1% low, 0.1% low, hardware peaks, comparisons, and exports.",
     },
     {
       title: "Secure remote dashboard",
@@ -125,6 +125,14 @@ const en: PrimeMonitorCopy = {
     {
       title: "Desktop & game widgets",
       body: "Responsive load, temperature, power, memory, and FPS analytics — including the large-value Game Four RTSS-style HUD, seven radial widgets, saved sizing, snapping, topmost, opacity, and clickability.",
+    },
+    {
+      title: "Benchmark sessions & reports",
+      body: "Run a named, validated gameplay segment; capture frame statistics and hardware summaries; compare it with the previous session; then export CSV or a concise report.",
+    },
+    {
+      title: "Hotkey workspace profiles",
+      body: "Open a saved combination of panels, widgets, Benchmark Sessions, and Prime HW Monitor with one hotkey, including monitor-aware positions and behavior overrides.",
     },
     {
       title: "18 themes & live editor",
@@ -229,6 +237,9 @@ const en: PrimeMonitorCopy = {
     g26: "Game Four — wide layout",
     g27: "Game Four — narrow responsive layout",
     g28: "Unified context menus and widget controls",
+    g29: "Benchmark Sessions — guided measurement, history, comparison, and exports",
+    g30: "Workspace Profiles — hotkeys, selected surfaces, behavior, and multi-monitor layout editing",
+    g31: "System settings — RTSS readiness, Benchmark Sessions, Prime HW Monitor, and accessible scaling",
   },
   startEyebrow: "Ready in minutes",
   startTitle: "Requirements & quick start",
@@ -309,7 +320,7 @@ const tr: PrimeMonitorCopy = {
   heroLine1: "Hassas izleme.",
   heroLine2: "Zarif sunum.",
   heroBody:
-    "Donanım ölçümleri, RTSS destekli FPS analizi, görev çubuğu bilgileri, oyun performansı ekranları, masaüstü bileşenleri, geçmiş ve güvenli uzaktan erişim — tek taşınabilir Windows uygulamasında.",
+    "Donanım ölçümleri, tekrarlanabilir benchmark oturumları, kısayollu çalışma alanı profilleri, görev çubuğu bilgileri, oyun performansı ekranları, masaüstü bileşenleri, geçmiş ve güvenli uzaktan erişim — tek taşınabilir Windows uygulamasında.",
   trustGpl: "GPL v3",
   trustPortable: "Taşınabilir",
   trustPlatform: "Windows 10/11 x64",
@@ -326,7 +337,7 @@ const tr: PrimeMonitorCopy = {
     },
     {
       title: "Ciddi FPS analizi",
-      body: "Oyuna kod eklemeden RTSS üzerinden FPS ve kare sürelerini izler. Ortalama, en düşük, en yüksek, %1 düşük ve %0,1 düşük değerlerini gösterir.",
+      body: "Oyuna kod eklemeden RTSS üzerinden FPS ve kare sürelerini izler; ortalama, minimum, %1/%0,1 düşük, donanım özetleri, karşılaştırma ve dışa aktarmayla tekrarlanabilir oturumlar kaydeder.",
     },
     {
       title: "Güvenli uzak pano",
@@ -345,6 +356,14 @@ const tr: PrimeMonitorCopy = {
     {
       title: "Masaüstü ve oyun widget’ları",
       body: "Yük, sıcaklık, güç, bellek ve FPS analitiği — büyük değerli RTSS tarzı Game Four HUD, yedi radyal widget, kayıtlı boyut, yapışma, en üstte, opaklık ve tıklanabilirlik.",
+    },
+    {
+      title: "Benchmark oturumları ve raporlar",
+      body: "Adlandırılmış ve doğrulanan bir oyun bölümünü ölçün; FPS ile donanım özetlerini kaydedin, önceki oturumla karşılaştırın ve CSV veya sade rapor dışa aktarın.",
+    },
+    {
+      title: "Kısayollu çalışma alanı profilleri",
+      body: "Panel, widget, Benchmark Oturumları ve Prime HW Monitor kombinasyonunu; monitöre duyarlı konumlar ve davranış tercihleriyle tek kısayoldan açın.",
     },
     {
       title: "18 tema ve canlı editör",
@@ -448,6 +467,9 @@ const tr: PrimeMonitorCopy = {
     g26: "Game Four — geniş düzen",
     g27: "Game Four — dar responsive düzen",
     g28: "Birleşik sağ tık menüleri ve widget kontrolleri",
+    g29: "Benchmark Oturumları — yönlendirmeli ölçüm, geçmiş, karşılaştırma ve dışa aktarma",
+    g30: "Çalışma Alanı Profilleri — kısayollar, seçili yüzeyler, davranış ve çoklu monitör yerleşimi",
+    g31: "Sistem ayarları — RTSS, Benchmark Oturumları, Prime HW Monitor ve erişilebilir ölçeklendirme",
   },
   startEyebrow: "Dakikalar içinde hazır",
   startTitle: "Gereksinimler ve hızlı başlangıç",
@@ -528,7 +550,7 @@ const zh: PrimeMonitorCopy = {
   heroLine1: "精密监控。",
   heroLine2: "优雅呈现。",
   heroBody:
-    "经过校验的硬件读数、按需轮询、基于 RTSS 的 FPS 分析、任务栏指标、游戏 HUD、小组件、历史记录与安全的远程面板——都在一个便携的 Windows 应用中。",
+    "经过校验的硬件读数、可重复的基准测试会话、快捷键工作区配置、任务栏指标、游戏 HUD、小组件、历史记录与安全远程面板——都在一个便携的 Windows 应用中。",
   trustGpl: "GPL v3",
   trustPortable: "便携",
   trustPlatform: "Windows 10/11 x64",
@@ -545,7 +567,7 @@ const zh: PrimeMonitorCopy = {
     },
     {
       title: "专业 FPS 分析",
-      body: "从 RTSS 共享内存读取 FPS 与帧节奏，无需注入游戏进程。跟踪平均、最小、最大、1% low、0.1% low 与帧时间。",
+      body: "通过 RTSS 读取 FPS 与帧节奏且不注入游戏，并保存包含平均、最小、1%/0.1% low、硬件摘要、对比和导出的可重复会话。",
     },
     {
       title: "安全远程面板",
@@ -563,6 +585,14 @@ const zh: PrimeMonitorCopy = {
     {
       title: "桌面与游戏小组件",
       body: "负载、温度、频率、功耗、内存与 FPS 分析——七个径向组件、专用 FPS 显示、迷你走势、保存尺寸、吸附、置顶、透明度与可点击性。",
+    },
+    {
+      title: "基准测试会话与报告",
+      body: "运行命名且经过校验的游戏片段，记录帧统计与硬件摘要，与上一会话比较，并导出 CSV 或简明报告。",
+    },
+    {
+      title: "快捷键工作区配置",
+      body: "通过一个快捷键打开保存的面板、小组件、基准测试会话和 Prime HW Monitor 组合，并恢复显示器感知位置与行为。",
     },
     {
       title: "18 套主题与实时编辑器",
@@ -664,6 +694,9 @@ const zh: PrimeMonitorCopy = {
     g26: "Game Four — 宽屏布局",
     g27: "Game Four — 窄屏响应式布局",
     g28: "统一右键菜单与小组件控制",
+    g29: "基准测试会话——引导式测量、历史、对比与导出",
+    g30: "工作区配置——快捷键、所选界面、行为与多显示器布局编辑",
+    g31: "系统设置——RTSS、基准测试会话、Prime HW Monitor 与无障碍缩放",
   },
   startEyebrow: "几分钟即可就绪",
   startTitle: "系统要求与快速开始",
