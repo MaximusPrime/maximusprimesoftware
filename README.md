@@ -56,29 +56,30 @@ npm run preview
 
 Output: `dist/`
 
-## Cloudflare Workers (Static Assets) — deploy checklist
+## Cloudflare Pages — deploy checklist
 
 | Setting | Value |
 |--------|--------|
-| Worker name | `maximusprimesoftware` (matches `wrangler.jsonc`) |
+| Project name | `maximusprimesoftware` (matches `wrangler.jsonc`) |
+| Framework preset | Astro |
 | Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
+| Build output directory | `dist` |
 | Root directory | `/` (repo root) |
-| Optional build env var | `PUBLIC_SITE_URL=https://maximusprimesoftware.<subdomain>.workers.dev` (or custom domain) |
 
 ### First deploy
 
 1. Repo: [`MaximusPrime/maximusprimesoftware`](https://github.com/MaximusPrime/maximusprimesoftware)
-2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Import a repository**
+2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** tab → **Connect to Git**
 3. Select the repo; apply the table above
-4. Smoke-test: home, product detail (opens at top), gallery carousel, About, Contact, 404
-5. Optional later: **Custom domains** → your own domain (update `PUBLIC_SITE_URL` accordingly)
+4. Live site: `https://maximusprimesoftware.pages.dev/`
+5. Smoke-test: home, product detail (opens at top), gallery carousel, About, Contact, 404
+6. Optional later: **Custom domains** → your own domain
 
 ### Manual Wrangler deploy
 
 ```bash
 npm run build
-npx wrangler deploy
+npx wrangler pages deploy dist --project-name=maximusprimesoftware
 ```
 
 ## Project structure
