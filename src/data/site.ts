@@ -4,7 +4,7 @@ export const site = {
   tagline: "Independent software, thoughtfully built for Windows.",
   description:
     "Maximus Prime Software is the personal studio of an independent developer creating focused Windows applications.",
-  url: "https://maximusprimesoftware.pages.dev",
+  url: import.meta.env.PUBLIC_SITE_URL || "https://maximusprimesoftware.workers.dev",
   /** Independent developer profile on GitHub */
   github: "https://github.com/MaximusPrime",
   githubHandle: "MaximusPrime",

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://maximusprimesoftware.pages.dev/sitemap-index.xml
