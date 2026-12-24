@@ -4,6 +4,7 @@
  * (BaseLayout Header/Footer, gold/navy UI). Official public URL for the product.
  * Copy is fully localized via primemonitor-i18n (en / tr / zh).
  */
+import { primeMonitorGallery as gallery } from "../data/primeMonitorGallery";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
@@ -22,8 +23,7 @@ const project = getLocalizedProject("primemonitor", lang)!;
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== "primemonitor").slice(0, 3);
 
 const ASSET = "/products/primemonitor";
-const SHOT = ASSET;
-const SCREENSHOT = "/primemonitor/screenshots";
+const guide = lang === "tr" ? "PrimeMonitor Kullanıcı Kılavuzu.md" : "PrimeMonitor User Guide.md";
 const downloadUrl = project.downloadUrl ?? "https://github.com/MaximusPrime/PrimeMonitor/releases";
 const githubUrl = project.github ?? "https://github.com/MaximusPrime/PrimeMonitor";
 
@@ -33,39 +33,6 @@ const highlightAccents = [
   "text-violet-300 bg-violet-500/10 ring-violet-500/25",
 ];
 
-const gallery = [
-  { src: `${SCREENSHOT}/AnaPanel.png`, cat: "panels", key: "g01" },
-  { src: `${ASSET}/benchmark-sessions.webp`, cat: "panels", key: "g29" },
-  { src: `${SCREENSHOT}/overview2.png`, cat: "panels", key: "g02" },
-  { src: `${SCREENSHOT}/overview3.png`, cat: "panels", key: "g03" },
-  { src: `${SCREENSHOT}/overview5.png`, cat: "panels", key: "g04" },
-  { src: `${SCREENSHOT}/DashboardWidget.png`, cat: "widgets", key: "g05" },
-  { src: `${ASSET}/systemsummary.webp`, cat: "widgets", key: "g20" },
-  { src: `${ASSET}/minimalclock.webp`, cat: "widgets", key: "g21" },
-  { src: `${ASSET}/calendar.webp`, cat: "widgets", key: "g22" },
-  { src: `${ASSET}/classicclock.webp`, cat: "widgets", key: "g23" },
-  { src: `${ASSET}/digitalclock.webp`, cat: "widgets", key: "g24" },
-  { src: `${ASSET}/networklatency.webp`, cat: "widgets", key: "g25" },
-  { src: `${ASSET}/game4-compact-wide.webp`, cat: "widgets", key: "g26" },
-  { src: `${ASSET}/game4-compact-narrow.webp`, cat: "widgets", key: "g27" },
-  { src: `${ASSET}/context-menus.webp`, cat: "settings", key: "g28" },
-  { src: `${ASSET}/workspace-profiles.webp`, cat: "settings", key: "g30" },
-  { src: `${ASSET}/settings-panel.webp`, cat: "settings", key: "g31" },
-  { src: `${SCREENSHOT}/Radialwidget1.png`, cat: "widgets", key: "g06" },
-  { src: `${SCREENSHOT}/Radialwidget2.png`, cat: "widgets", key: "g07" },
-  { src: `${SCREENSHOT}/Radialwidget6.png`, cat: "widgets", key: "g08" },
-  { src: `${SCREENSHOT}/FPSWidget.png`, cat: "widgets", key: "g09" },
-  { src: `${SCREENSHOT}/FPSWidgetRadial.png`, cat: "widgets", key: "g10" },
-  { src: `${SCREENSHOT}/GameOne.png`, cat: "widgets", key: "g11" },
-  { src: `${SCREENSHOT}/GameThree.png`, cat: "widgets", key: "g12" },
-  { src: `${SCREENSHOT}/settingsthemeeditor.png`, cat: "settings", key: "g13" },
-  { src: `${SCREENSHOT}/settingsmonitoritems.png`, cat: "settings", key: "g14" },
-  { src: `${SCREENSHOT}/settingsthresholds.png`, cat: "settings", key: "g15" },
-  { src: `${SCREENSHOT}/SettingsTaskbar.png`, cat: "settings", key: "g16" },
-  { src: `${SCREENSHOT}/overview9.png`, cat: "web", key: "g17" },
-  { src: `${SCREENSHOT}/web.png`, cat: "web", key: "g18" },
-  { src: `${SCREENSHOT}/hardwareinfo.png`, cat: "panels", key: "g19" },
-];
 
 const filters = [
   { id: "all", label: pm.filterAll },
@@ -79,7 +46,7 @@ const filters = [
 <BaseLayout
   title={project.name}
   description={project.description}
-  image={`${SHOT}/cover.webp`}
+  image={`${ASSET}/cover.webp`}
   lang={lang}
 >
   <div class="sticky top-[3.65rem] z-40 border-b border-white/5 bg-navy-950/85 backdrop-blur-xl sm:top-[3.75rem]">
@@ -137,6 +104,7 @@ const filters = [
             {pm.viewSource}
           </a>
         </div>
+        <p class="mt-4 max-w-xl text-sm leading-6 text-steel-300">{pm.previewNote} <a href={`${githubUrl}/blob/main/RELEASE_NOTES.md`} class="text-gold-300 underline underline-offset-4">{pm.releaseNotes}</a></p>
         <div class="mt-6 flex flex-wrap gap-4 text-xs font-medium text-steel-500">
           <span class="inline-flex items-center gap-1.5"><span class="text-gold-400">✓</span> {pm.trustGpl}</span>
           <span class="inline-flex items-center gap-1.5"><span class="text-gold-400">✓</span> {pm.trustPortable}</span>
@@ -148,7 +116,7 @@ const filters = [
         <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-gold-500/15 via-emerald-500/5 to-sky-500/10 blur-2xl" aria-hidden="true"></div>
         <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-navy-900/50 p-4 shadow-[0_28px_80px_rgba(0,0,0,0.45)] glass">
           <img
-            src={`${SHOT}/cover.webp`}
+            src={`${ASSET}/cover.webp`}
             alt={pm.heroShotAlt}
             class="mx-auto max-h-[min(70vh,640px)] w-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.55)]"
             width="234"
@@ -223,11 +191,11 @@ const filters = [
     <div class="mt-10 grid items-center gap-6 lg:grid-cols-[1fr_1.1fr_1fr]">
       <figure class="rounded-2xl border border-white/10 bg-navy-900/40 p-4 glass transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:bg-navy-900/80 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
         <img
-          src={`${SCREENSHOT}/GameOne.png`}
+          src={`${ASSET}/game-1.webp`}
           alt={pm.hud1Caption}
           class="mx-auto max-h-80 w-auto object-contain"
-          width="334"
-          height="480"
+          width="380"
+          height="380"
           loading="lazy"
         />
         <figcaption class="mt-3 text-center text-xs font-medium text-steel-500">{pm.hud1Caption}</figcaption>
@@ -249,43 +217,17 @@ const filters = [
       </div>
       <figure class="rounded-2xl border border-white/10 bg-navy-900/40 p-4 glass transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:bg-navy-900/80 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
         <img
-          src={`${SCREENSHOT}/GameThree.png`}
+          src={`${ASSET}/game-2.webp`}
           alt={pm.hud2Caption}
           class="mx-auto max-h-80 w-auto object-contain"
-          width="248"
-          height="580"
+          width="420"
+          height="270"
           loading="lazy"
         />
         <figcaption class="mt-3 text-center text-xs font-medium text-steel-500">{pm.hud2Caption}</figcaption>
       </figure>
     </div>
 
-    <article class="relative mt-8 overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-cyan-500/[0.08] via-navy-900/55 to-emerald-500/[0.06] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.32)] sm:p-7">
-      <div class="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true"></div>
-      <div class="relative grid items-center gap-7 lg:grid-cols-[0.72fr_1.28fr]">
-        <div>
-          <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-300">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-            {pm.hud4Badge}
-          </div>
-          <h3 class="mt-4 font-display text-2xl font-semibold text-white sm:text-3xl">{pm.hud4Title}</h3>
-          <p class="mt-3 text-sm leading-6 text-steel-300">{pm.hud4Body}</p>
-          <div class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-steel-400">
-            {pm.hud4Tags.map((tag) => <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">{tag}</span>)}
-          </div>
-        </div>
-        <div class="grid items-center gap-4 sm:grid-cols-[1.7fr_0.9fr]">
-          <figure class="rounded-2xl border border-white/10 bg-navy-950/70 p-3">
-            <img src={`${ASSET}/game4-compact-wide.webp`} alt={pm.hud4WideCaption} class="w-full object-contain" width="576" height="220" loading="lazy" />
-            <figcaption class="mt-2 text-center text-[11px] font-medium text-steel-500">{pm.hud4WideCaption}</figcaption>
-          </figure>
-          <figure class="rounded-2xl border border-white/10 bg-navy-950/70 p-3">
-            <img src={`${ASSET}/game4-compact-narrow.webp`} alt={pm.hud4NarrowCaption} class="mx-auto w-full max-w-[300px] object-contain" width="300" height="220" loading="lazy" />
-            <figcaption class="mt-2 text-center text-[11px] font-medium text-steel-500">{pm.hud4NarrowCaption}</figcaption>
-          </figure>
-        </div>
-      </div>
-    </article>
   </section>
 
   <section id="architecture" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -319,6 +261,7 @@ const filters = [
           <button
             type="button"
             data-pm-filter={f.id}
+            aria-pressed={i === 0}
             class:list={[
               "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition",
               i === 0
@@ -334,7 +277,7 @@ const filters = [
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         gallery.map((item) => {
-          const caption = pm.galleryCaptions[item.key] ?? item.key;
+          const caption = pm.galleryCaptions[item.key];
           return (
             <button
               type="button"
@@ -412,7 +355,7 @@ const filters = [
         {pm.latestRelease}
       </a>
       <a
-        href="https://github.com/MaximusPrime/PrimeMonitor/blob/main/PrimeMonitor%20User%20Guide.md"
+        href={`${githubUrl}/blob/main/${encodeURIComponent(guide)}`}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold-500/30"
@@ -420,7 +363,7 @@ const filters = [
         {pm.userGuide}
       </a>
       <a
-        href="https://github.com/MaximusPrime/PrimeMonitor/blob/main/RELEASE_NOTES.md"
+        href={`${githubUrl}/blob/main/RELEASE_NOTES.md`}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold-500/30"
@@ -546,7 +489,7 @@ const filters = [
       >
         ×
       </button>
-      <img id="pm-lightbox-img" src="" alt="" class="max-h-[80vh] max-w-full object-contain" />
+      <img id="pm-lightbox-img" alt="" class="max-h-[80vh] max-w-full object-contain" />
       <p id="pm-lightbox-caption" class="mt-2 text-center text-sm text-steel-400"></p>
     </div>
   </dialog>
@@ -561,6 +504,7 @@ const filters = [
         btn.addEventListener("click", () => {
           const selected = btn.getAttribute("data-pm-filter");
           filters.forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
             b.classList.remove("border-gold-500/40", "bg-gold-500/15", "text-gold-300");
             b.classList.add("border-white/10", "bg-white/[0.03]", "text-steel-400");
           });

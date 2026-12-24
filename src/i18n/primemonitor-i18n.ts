@@ -1,3 +1,4 @@
+import type { PrimeMonitorShot } from "../data/primeMonitorGallery";
 import type { Lang } from "./config";
 
 export type PrimeMonitorCopy = {
@@ -29,16 +30,11 @@ export type PrimeMonitorCopy = {
   featuresBody: string;
   surfaces: { title: string; body: string }[];
   hudEyebrow: string;
+  previewNote: string;
   hudTitle: string;
   hudBody: string;
   hud1Caption: string;
   hud2Caption: string;
-  hud4Title: string;
-  hud4Body: string;
-  hud4Badge: string;
-  hud4Tags: string[];
-  hud4WideCaption: string;
-  hud4NarrowCaption: string;
   hudPoints: { title: string; body: string }[];
   archEyebrow: string;
   archTitle: string;
@@ -52,7 +48,7 @@ export type PrimeMonitorCopy = {
   filterWidgets: string;
   filterSettings: string;
   filterWeb: string;
-  galleryCaptions: Record<string, string>;
+  galleryCaptions: Record<PrimeMonitorShot, string>;
   startEyebrow: string;
   startTitle: string;
   requirementsTitle: string;
@@ -89,7 +85,7 @@ const en: PrimeMonitorCopy = {
   heroLine1: "Precision monitoring.",
   heroLine2: "Beautifully presented.",
   heroBody:
-    "Hardware readings, repeatable benchmark sessions, hotkey workspace profiles, taskbar metrics, game overlays, desktop widgets, history, and secure remote access — in one portable Windows application.",
+    "Track CPU and GPU load on the taskbar, compare FPS across gaming sessions, and switch between work and play with a hotkey. Choose from nine widgets and 18 themes.",
   trustGpl: "GPL v3",
   trustPortable: "Portable",
   trustPlatform: "Windows 10/11 x64",
@@ -109,7 +105,7 @@ const en: PrimeMonitorCopy = {
       body: "Read FPS and frame pacing through RTSS without game injection, then save repeatable sessions with average, min, 1% low, 0.1% low, hardware peaks, comparisons, and exports.",
     },
     {
-      title: "Secure remote dashboard",
+      title: "Password-protected web dashboard",
       body: "View selected metrics from phones, tablets, and browsers on your local network through password-protected remote access.",
     },
   ],
@@ -120,11 +116,11 @@ const en: PrimeMonitorCopy = {
   surfaces: [
     {
       title: "Main panel & taskbar",
-      body: "Vertical or horizontal panel layouts, compact taskbar-aligned metrics, multi-monitor placement, separate label/value typography, hover details, click-through, and configurable double-click actions.",
+      body: "Choose a vertical or horizontal panel. Set label and value colors separately for each taskbar metric and choose which display shows it.",
     },
     {
       title: "Desktop & game widgets",
-      body: "Responsive load, temperature, power, memory, and FPS analytics — including the large-value Game Four RTSS-style HUD, seven radial widgets, saved sizing, snapping, topmost, opacity, and clickability.",
+      body: "Nine widgets cover System Activity, Network & Ping, CPU and GPU gauges, two clocks, a calendar and two game overlays.",
     },
     {
       title: "Benchmark sessions & reports",
@@ -144,7 +140,7 @@ const en: PrimeMonitorCopy = {
     },
     {
       title: "Network tools & web UI",
-      body: "Upload/download speed tests, daily traffic, and a responsive live dashboard for another device or Lively Wallpaper.",
+      body: "Track daily uploads and downloads separately. Counters reset at local midnight or from Traffic History without losing the full day’s totals.",
     },
     {
       title: "Auditable data sources",
@@ -156,30 +152,15 @@ const en: PrimeMonitorCopy = {
     },
   ],
   hudEyebrow: "Game widgets",
-  hudTitle: "Complete game metrics in one compact view",
-  hudBody:
-    "Game 1 and Game 3 combine processor, graphics, memory, and performance readings in clear layouts designed for quick in-game scanning.",
-  hud1Caption: "Game 1 widget",
-  hud2Caption: "Game 3 widget",
-  hud4Title: "Game Four · Compact",
-  hud4Body: "Large FPS and frame-time values sit beside aligned GPU, CPU, RAM, and VRAM readings. Resize once: the same HUD automatically shifts from a wide row layout to a compact stacked view.",
-  hud4Badge: "RTSS-style responsive HUD",
-  hud4Tags: ["FPS · Frame time", "CPU · GPU", "RAM · VRAM"],
-  hud4WideCaption: "Wide layout",
-  hud4NarrowCaption: "Compact layout",
+  previewNote: "This page previews the main branch. The v2.1.0 download may differ.",
+  hudTitle: "Two ways to track game performance",
+  hudBody: "Use Game 1 to compare session statistics or Game 2 to see how FPS changes alongside hardware load. The examples use sample readings.",
+  hud1Caption: "Game 1 · Session statistics",
+  hud2Caption: "Game 2 · FPS history and frame time",
   hudPoints: [
-    {
-      title: "Clean, fitted typography",
-      body: "Labels adapt to available width and stay inside the HUD at every supported scale.",
-    },
-    {
-      title: "Interaction when you want it",
-      body: "Clickable or click-through, topmost, saved positions. Always-on-top works with windowed and borderless fullscreen.",
-    },
-    {
-      title: "Independent visual identity",
-      body: "Transparent HUD palettes stay stable while the rest of the app follows your theme.",
-    },
+    { title: "Game 1", body: "Compare current FPS with the average, minimum, maximum, 1% low and 0.1% low." },
+    { title: "Game 2", body: "Four hardware rows show CPU, GPU, RAM and VRAM. The graph tracks the last 60 FPS samples." },
+    { title: "RTSS on demand", body: "RTSS activates when FPS data is requested. Live readings clear after the game exits." },
   ],
   archEyebrow: "Accuracy & idle efficiency",
   archTitle: "Consistent readings across every view",
@@ -201,7 +182,7 @@ const en: PrimeMonitorCopy = {
   ],
   galleryEyebrow: "Real application screenshots",
   galleryTitle: "Explore PrimeMonitor",
-  galleryBody: "Filter the gallery and open any image for a closer look.",
+  galleryBody: "Select a category and open a screenshot to enlarge it. Game and network widgets show sample readings.",
   filterAll: "All",
   filterPanels: "Panels",
   filterWidgets: "Widgets",
@@ -210,33 +191,23 @@ const en: PrimeMonitorCopy = {
   badge: "High-Performance Hardware & System Telemetry",
   galleryCaptions: {
     g01: "Main hardware panel",
-    g02: "Two-row taskbar metrics",
     g03: "Transparent taskbar metrics",
-    g04: "Tray menu and widget controls",
-    g05: "Dashboard widget",
     g06: "CPU radial widget",
     g07: "GPU radial widget",
-    g08: "Multi-metric radial widget",
-    g09: "FPS analytics widget",
-    g10: "Radial FPS widget",
-    g11: "Game 1 widget",
-    g12: "Game 3 widget",
+    g11: "Game 1 · Session statistics",
+    g12: "Game 2 · FPS history and frame time",
+    g32: "Internet speed test",
+    g33: "Lively Wallpaper integration",
     g13: "Theme and color editor",
     g14: "Monitor item settings",
-    g15: "Sensor threshold settings",
-    g16: "Taskbar settings",
     g17: "Monitor history and performance graph",
     g18: "Remote web dashboard",
     g19: "Prime HW Monitor — searchable detailed sensor catalog",
     g20: "System summary and top-process telemetry widget",
+    g25: "Network & Ping · Upload and download charts",
     g21: "Minimal clock widget",
     g22: "Monthly calendar widget",
-    g23: "Classic analog clock widget",
     g24: "Digital clock widget",
-    g25: "Network and latency quality widget",
-    g26: "Game Four — wide layout",
-    g27: "Game Four — narrow responsive layout",
-    g28: "Unified context menus and widget controls",
     g29: "Benchmark Sessions — guided measurement, history, comparison, and exports",
     g30: "Workspace Profiles — hotkeys, selected surfaces, behavior, and multi-monitor layout editing",
     g31: "System settings — RTSS readiness, Benchmark Sessions, Prime HW Monitor, and accessible scaling",
@@ -264,8 +235,8 @@ const en: PrimeMonitorCopy = {
   releaseNotes: "Release notes",
   securityEyebrow: "Local-first & open",
   securityTitle: "You control what is exposed",
-  securityBody:
-    "PrimeMonitor is GPL v3 open-source software. Desktop monitoring remains local. Remote access is optional and configurable; external-interface listening requires password protection.",
+  securityBody: "Monitoring runs locally. For phone access, set a password and use a trusted private network. HTTP traffic is unencrypted.",
+
   securityTags: [
     "Password-gated remote access",
     "Protection against abusive access",
@@ -275,6 +246,7 @@ const en: PrimeMonitorCopy = {
   faqEyebrow: "Common questions",
   faqTitle: "FAQ",
   faq: [
+    { q: "Can I move my settings?", a: "Export a .pmsettings file from Settings → System and import it on the other PC. Save custom themes and history separately. The destination keeps its own web password." },
     {
       q: "Is PrimeMonitor free?",
       a: "Yes. PrimeMonitor is free and open-source software distributed under the GNU GPL v3 license.",
@@ -320,7 +292,7 @@ const tr: PrimeMonitorCopy = {
   heroLine1: "Hassas izleme.",
   heroLine2: "Zarif sunum.",
   heroBody:
-    "Donanım ölçümleri, tekrarlanabilir benchmark oturumları, kısayollu çalışma alanı profilleri, görev çubuğu bilgileri, oyun performansı ekranları, masaüstü bileşenleri, geçmiş ve güvenli uzaktan erişim — tek taşınabilir Windows uygulamasında.",
+    "Görev çubuğundan işlemci ve ekran kartı yükünü takip edin, oyun oturumlarındaki FPS değerlerini karşılaştırın. Dokuz widget ve 18 temayla kendi düzeninizi kurun. Çalışma ve oyun profilleri arasında tek kısayolla geçiş yapın.",
   trustGpl: "GPL v3",
   trustPortable: "Taşınabilir",
   trustPlatform: "Windows 10/11 x64",
@@ -340,7 +312,7 @@ const tr: PrimeMonitorCopy = {
       body: "Oyuna kod eklemeden RTSS üzerinden FPS ve kare sürelerini izler; ortalama, minimum, %1/%0,1 düşük, donanım özetleri, karşılaştırma ve dışa aktarmayla tekrarlanabilir oturumlar kaydeder.",
     },
     {
-      title: "Güvenli uzak pano",
+      title: "Parola korumalı web ekranı",
       body: "Seçtiğiniz ölçümleri yerel ağdaki telefon, tablet ve tarayıcılarda parola korumasıyla güvenli biçimde görüntüler.",
     },
   ],
@@ -351,11 +323,11 @@ const tr: PrimeMonitorCopy = {
   surfaces: [
     {
       title: "Ana panel ve görev çubuğu",
-      body: "Dikey veya yatay panel, kompakt görev çubuğu ölçümleri, çoklu monitör yerleşimi, ayrı etiket/değer tipografisi, hover detayları, tıklama geçişi ve yapılandırılabilir çift tıklama.",
+      body: "Dikey veya yatay paneli seçin. Görev çubuğundaki her öğenin başlığını ve değerini ayrı renklendirin, paneli istediğiniz monitöre yerleştirin.",
     },
     {
       title: "Masaüstü ve oyun widget’ları",
-      body: "Yük, sıcaklık, güç, bellek ve FPS analitiği — büyük değerli RTSS tarzı Game Four HUD, yedi radyal widget, kayıtlı boyut, yapışma, en üstte, opaklık ve tıklanabilirlik.",
+      body: "Dokuz widget arasından seçin. Sistem Aktivitesi, Ağ ve Ping, CPU ve GPU göstergeleri, iki saat, takvim ve iki oyun görünümüyle kendi düzeninizi kurun.",
     },
     {
       title: "Benchmark oturumları ve raporlar",
@@ -375,7 +347,7 @@ const tr: PrimeMonitorCopy = {
     },
     {
       title: "Ağ araçları ve web arayüzü",
-      body: "Yükleme/indirme hız testleri, günlük trafik ve başka bir cihaz veya Lively Wallpaper için canlı pano.",
+      body: "Günlük yükleme ve indirmeyi ayrı izleyin. Sayaçlar gece yarısında sıfırlanır. Trafik Geçmişi menüsünden gün içinde sıfırlasanız da günün toplamı korunur.",
     },
     {
       title: "Denetlenebilir veri kaynakları",
@@ -386,31 +358,16 @@ const tr: PrimeMonitorCopy = {
       body: "Anakart, CPU, GPU, bellek, depolama, ağ, soğutma, kontrolcü ve pil sensörlerinin tamamını güvenli canlı tanılama görünümünde arayın, genişletin ve inceleyin.",
     },
   ],
-  hudEyebrow: "Oyun widgetleri",
-  hudTitle: "Tüm oyun metrikleri tek kompakt görünümde",
-  hudBody:
-    "Game 1 ve Game 3; işlemci, ekran kartı, bellek ve performans değerlerini oyun sırasında hızla okunabilen net düzenlerde birleştirir.",
-  hud1Caption: "Game 1 widget",
-  hud2Caption: "Game 3 widget",
-  hud4Title: "Game Four · Compact",
-  hud4Body: "Büyük FPS ve kare süresi değerleri; hizalı GPU, CPU, RAM ve VRAM okumalarıyla yan yana durur. Widget yeniden boyutlandırıldığında aynı HUD geniş satır görünümünden kompakt dikey düzene otomatik geçer.",
-  hud4Badge: "RTSS tarzı responsive HUD",
-  hud4Tags: ["FPS · Kare süresi", "CPU · GPU", "RAM · VRAM"],
-  hud4WideCaption: "Geniş düzen",
-  hud4NarrowCaption: "Kompakt düzen",
+  hudEyebrow: "Oyun widget’ları",
+  previewNote: "Bu sayfada geliştirme sürümü tanıtılıyor. İndirilebilir v2.1.0 sürümünde bazı özellikler farklı olabilir.",
+  hudTitle: "Oyun performansı için iki görünüm",
+  hudBody: "Game 1 ile oturum istatistiklerini karşılaştırın. Game 2 ile donanım yükünü ve FPS değişimini birlikte izleyin. Görsellerde örnek veriler kullanılmıştır.",
+  hud1Caption: "Game 1 · Oturum istatistikleri",
+  hud2Caption: "Game 2 · FPS grafiği ve kare süresi",
   hudPoints: [
-    {
-      title: "Temiz, uyumlu tipografi",
-      body: "Etiketler mevcut genişliğe uyum sağlar ve desteklenen her ölçekte HUD içinde kalır.",
-    },
-    {
-      title: "İstediğinizde etkileşim",
-      body: "Tıklanabilir veya tıklama geçişli kullanım, en üstte tutma ve kayıtlı konum desteği. Pencereli ve kenarlıksız tam ekran modlarında çalışır.",
-    },
-    {
-      title: "Bağımsız görsel kimlik",
-      body: "Şeffaf HUD paletleri sabit kalır; uygulamanın geri kalanı temanızı izler.",
-    },
+    { title: "Game 1", body: "Anlık FPS’yi ortalama, en düşük, en yüksek, %1 ve %0,1 düşük FPS değerleriyle karşılaştırın." },
+    { title: "Game 2", body: "CPU, GPU, RAM ve VRAM değerlerini dört satırda görün. Alttaki grafik son 60 FPS ölçümünü gösterir." },
+    { title: "İhtiyaç halinde RTSS", body: "FPS verisi gerektiğinde RTSS devreye girer. Oyun kapandığında canlı FPS ve kare süresi temizlenir." },
   ],
   archEyebrow: "Doğruluk ve boşta verimlilik",
   archTitle: "Her görünümde tutarlı ölçümler",
@@ -432,7 +389,7 @@ const tr: PrimeMonitorCopy = {
   ],
   galleryEyebrow: "Gerçek uygulama ekran görüntüleri",
   galleryTitle: "PrimeMonitor’u keşfedin",
-  galleryBody: "Galeriyi filtreleyin ve herhangi bir görseli yakından açın.",
+  galleryBody: "Bir kategori seçin ve büyütmek istediğiniz görsele tıklayın. Oyun ve ağ widget’larında örnek ölçümler kullanılmıştır.",
   filterAll: "Tümü",
   filterPanels: "Paneller",
   filterWidgets: "Widget’lar",
@@ -440,33 +397,23 @@ const tr: PrimeMonitorCopy = {
   filterWeb: "Web ve araçlar",
   galleryCaptions: {
     g01: "Ana donanım paneli",
-    g02: "İki satırlı görev çubuğu metrikleri",
     g03: "Şeffaf görev çubuğu metrikleri",
-    g04: "Sistem tepsisi menüsü ve widget kontrolleri",
-    g05: "Gösterge paneli widget’ı",
     g06: "CPU radyal widget’ı",
     g07: "GPU radyal widget’ı",
-    g08: "Çoklu metrik radyal widget’ı",
-    g09: "FPS analiz widget’ı",
-    g10: "Radyal FPS widget’ı",
-    g11: "Game 1 widget",
-    g12: "Game 3 widget",
+    g11: "Game 1 · Oturum istatistikleri",
+    g12: "Game 2 · FPS grafiği ve kare süresi",
+    g32: "İnternet hız testi",
+    g33: "Lively Wallpaper entegrasyonu",
     g13: "Tema ve renk editörü",
     g14: "İzleme öğeleri ayarları",
-    g15: "Sensör eşik ayarları",
-    g16: "Görev çubuğu ayarları",
     g17: "İzleme geçmişi ve performans grafiği",
     g18: "Uzaktan web gösterge paneli",
     g19: "Prime HW Monitor — aranabilir ayrıntılı sensör kataloğu",
     g20: "Sistem özeti ve en çok kaynak kullanan işlemler widget’ı",
+    g25: "Ağ ve Ping · Yükleme ve indirme grafikleri",
     g21: "Minimal saat widget’ı",
     g22: "Aylık takvim widget’ı",
-    g23: "Klasik analog saat widget’ı",
     g24: "Dijital saat widget’ı",
-    g25: "Ağ ve gecikme kalitesi widget’ı",
-    g26: "Game Four — geniş düzen",
-    g27: "Game Four — dar responsive düzen",
-    g28: "Birleşik sağ tık menüleri ve widget kontrolleri",
     g29: "Benchmark Oturumları — yönlendirmeli ölçüm, geçmiş, karşılaştırma ve dışa aktarma",
     g30: "Çalışma Alanı Profilleri — kısayollar, seçili yüzeyler, davranış ve çoklu monitör yerleşimi",
     g31: "Sistem ayarları — RTSS, Benchmark Oturumları, Prime HW Monitor ve erişilebilir ölçeklendirme",
@@ -494,8 +441,8 @@ const tr: PrimeMonitorCopy = {
   releaseNotes: "Sürüm notları",
   securityEyebrow: "Yerel öncelikli ve açık",
   securityTitle: "Ne açığa çıkacağını siz kontrol edersiniz",
-  securityBody:
-    "PrimeMonitor GPL v3 açık kaynak yazılımdır. Masaüstü izleme yerel kalır. Uzak erişim isteğe bağlı ve yapılandırılabilirdir; dış arayüz dinleme parola koruması gerektirir.",
+  securityBody: "İzleme bilgisayarınızda çalışır. Telefondan erişmek için parola belirleyin ve güvendiğiniz özel bir ağ kullanın. HTTP trafiği şifrelenmez.",
+
   securityTags: [
     "Parola korumalı uzak erişim",
     "Kötüye kullanıma karşı erişim koruması",
@@ -505,6 +452,7 @@ const tr: PrimeMonitorCopy = {
   faqEyebrow: "Sık sorulanlar",
   faqTitle: "SSS",
   faq: [
+    { q: "Ayarlarımı başka bir bilgisayara taşıyabilir miyim?", a: "Ayarlar → Sistem bölümünden .pmsettings yedeği alın ve diğer bilgisayarda içe aktarın. Özel temaları ve geçmişi ayrıca saklayın. Hedef bilgisayarın web parolası korunur." },
     {
       q: "PrimeMonitor ücretsiz mi?",
       a: "Evet. PrimeMonitor, GNU GPL v3 lisansı altında dağıtılan ücretsiz ve açık kaynak bir yazılımdır.",
@@ -550,7 +498,7 @@ const zh: PrimeMonitorCopy = {
   heroLine1: "精密监控。",
   heroLine2: "优雅呈现。",
   heroBody:
-    "经过校验的硬件读数、可重复的基准测试会话、快捷键工作区配置、任务栏指标、游戏 HUD、小组件、历史记录与安全远程面板——都在一个便携的 Windows 应用中。",
+    "在任务栏查看 CPU 和 GPU 负载，对比不同游戏会话的帧率。使用九款小组件和 18 款主题定制布局，一键切换工作和游戏配置。",
   trustGpl: "GPL v3",
   trustPortable: "便携",
   trustPlatform: "Windows 10/11 x64",
@@ -570,7 +518,7 @@ const zh: PrimeMonitorCopy = {
       body: "通过 RTSS 读取 FPS 与帧节奏且不注入游戏，并保存包含平均、最小、1%/0.1% low、硬件摘要、对比和导出的可重复会话。",
     },
     {
-      title: "安全远程面板",
+      title: "受密码保护的网页面板",
       body: "在局域网将选定指标流式传输到手机、平板与浏览器，支持密码保护、限流、CSP 头与恒定时间密码比较。",
     },
   ],
@@ -580,11 +528,11 @@ const zh: PrimeMonitorCopy = {
   surfaces: [
     {
       title: "主面板与任务栏",
-      body: "纵向或横向面板、紧凑任务栏指标、多显示器放置、独立标签/数值字体、悬停详情、点击穿透与可配置双击操作。",
+      body: "选择横向或纵向面板，指定显示器，并为任务栏中每个指标的标签和数值单独配色。",
     },
     {
       title: "桌面与游戏小组件",
-      body: "负载、温度、频率、功耗、内存与 FPS 分析——七个径向组件、专用 FPS 显示、迷你走势、保存尺寸、吸附、置顶、透明度与可点击性。",
+      body: "九款小组件包括系统活动、网络与延迟、CPU 和 GPU 仪表、两款时钟、日历以及两款游戏浮窗。",
     },
     {
       title: "基准测试会话与报告",
@@ -604,7 +552,7 @@ const zh: PrimeMonitorCopy = {
     },
     {
       title: "网络工具与 Web 界面",
-      body: "上传/下载测速、每日流量，以及供另一设备或 Lively Wallpaper 使用的实时面板。",
+      body: "分别查看每日上传和下载量。计数器在本地午夜归零，也可从流量历史菜单手动重置，全天记录仍会保留。",
     },
     {
       title: "可审计的数据来源",
@@ -616,29 +564,15 @@ const zh: PrimeMonitorCopy = {
     },
   ],
   hudEyebrow: "游戏小组件",
-  hudTitle: "在一个紧凑视图中查看完整游戏指标",
-  hudBody: "Game 1 和 Game 3 将处理器、显卡、内存和性能读数整合到清晰布局中，便于在游戏中快速查看。",
-  hud1Caption: "Game 1 小组件",
-  hud2Caption: "Game 3 小组件",
-  hud4Title: "Game Four · Compact",
-  hud4Body: "大号 FPS 与帧时间数值和对齐的 GPU、CPU、内存及显存读数并列显示。调整窗口大小时，同一个 HUD 会自动从宽行布局切换为紧凑堆叠视图。",
-  hud4Badge: "RTSS 风格响应式 HUD",
-  hud4Tags: ["FPS · 帧时间", "CPU · GPU", "内存 · 显存"],
-  hud4WideCaption: "宽屏布局",
-  hud4NarrowCaption: "紧凑布局",
+  previewNote: "本页展示主分支的开发版本，部分功能与可下载的 v2.1.0 版本有所不同。",
+  hudTitle: "两种游戏性能视图",
+  hudBody: "使用 Game 1 对比本次游戏的各项统计，或用 Game 2 同时查看硬件负载和 FPS 变化。截图使用示例数据。",
+  hud1Caption: "Game 1 · 会话统计",
+  hud2Caption: "Game 2 · FPS 曲线与帧时间",
   hudPoints: [
-    {
-      title: "干净贴合的排版",
-      body: "标签会适应可用宽度，并在所有支持缩放级别保持在 HUD 内。",
-    },
-    {
-      title: "需要时再交互",
-      body: "支持点击、点击穿透、窗口置顶和位置记忆；适用于窗口化与无边框全屏模式。",
-    },
-    {
-      title: "独立视觉身份",
-      body: "透明 HUD 配色保持稳定，应用其余部分跟随你的主题。",
-    },
+    { title: "Game 1", body: "对比当前 FPS、平均值、最低值、最高值、1% Low 和 0.1% Low。" },
+    { title: "Game 2", body: "四行显示 CPU、GPU、内存和显存，底部曲线记录最近 60 次 FPS 采样。" },
+    { title: "按需启动 RTSS", body: "需要 FPS 数据时会启动 RTSS。退出游戏后，实时帧率和帧时间会清空。" },
   ],
   archEyebrow: "精度与空闲效率",
   archTitle: "一条校验过的按需流水线",
@@ -659,7 +593,7 @@ const zh: PrimeMonitorCopy = {
   ],
   galleryEyebrow: "真实应用截图",
   galleryTitle: "探索 PrimeMonitor",
-  galleryBody: "筛选图库并打开任意图片查看细节。",
+  galleryBody: "选择分类并点击截图放大。游戏和网络小组件使用示例数据。",
   filterAll: "全部",
   filterPanels: "面板",
   filterWidgets: "小组件",
@@ -667,33 +601,23 @@ const zh: PrimeMonitorCopy = {
   filterWeb: "Web 与工具",
   galleryCaptions: {
     g01: "主硬件面板",
-    g02: "双行任务栏指标",
     g03: "透明任务栏指标",
-    g04: "托盘菜单与小组件控制",
-    g05: "仪表盘小组件",
     g06: "CPU 环形小组件",
     g07: "GPU 环形小组件",
-    g08: "多指标环形小组件",
-    g09: "FPS 分析小组件",
-    g10: "环形 FPS 小组件",
-    g11: "Game 1 小组件",
-    g12: "Game 3 小组件",
+    g11: "Game 1 · 会话统计",
+    g12: "Game 2 · FPS 曲线与帧时间",
+    g32: "网络测速",
+    g33: "Lively Wallpaper 集成",
     g13: "主题与颜色编辑器",
     g14: "监控项目设置",
-    g15: "传感器阈值设置",
-    g16: "任务栏设置",
     g17: "监控历史与性能图表",
     g18: "远程 Web 仪表盘",
     g19: "Prime HW Monitor — 可搜索的详细传感器目录",
     g20: "系统摘要与高资源占用进程小组件",
+    g25: "网络与延迟 · 上传和下载曲线",
     g21: "极简时钟小组件",
     g22: "月历小组件",
-    g23: "经典模拟时钟小组件",
     g24: "数字时钟小组件",
-    g25: "网络与延迟质量小组件",
-    g26: "Game Four — 宽屏布局",
-    g27: "Game Four — 窄屏响应式布局",
-    g28: "统一右键菜单与小组件控制",
     g29: "基准测试会话——引导式测量、历史、对比与导出",
     g30: "工作区配置——快捷键、所选界面、行为与多显示器布局编辑",
     g31: "系统设置——RTSS、基准测试会话、Prime HW Monitor 与无障碍缩放",
@@ -716,16 +640,17 @@ const zh: PrimeMonitorCopy = {
     { title: "可选：连接 RTSS", body: "需要 FPS 与帧时间指标时安装 RTSS。" },
   ],
   latestRelease: "最新版本",
-  userGuide: "用户指南",
+  userGuide: "用户指南（英文）",
   releaseNotes: "发布说明",
   securityEyebrow: "本地优先且开放",
   securityTitle: "由你控制暴露内容",
-  securityBody:
-    "PrimeMonitor 是 GPL v3 开源软件。桌面监控保持本地。远程访问可选且可配置；监听外部接口需要密码保护。",
+  securityBody: "监控在本机运行。如需用手机访问，请设置密码并使用可信的专用网络。HTTP 流量未经加密。",
+
   securityTags: ["密码保护的远程访问", "限流与 CSP", "可审计源码", "本地硬件监控"],
   faqEyebrow: "常见问题",
   faqTitle: "FAQ",
   faq: [
+    { q: "可以迁移设置吗？", a: "在设置 → 系统中导出 .pmsettings 文件，再在另一台电脑上导入。请单独保存自定义主题和历史记录。目标设备的网页密码保持不变。" },
     {
       q: "PrimeMonitor 免费吗？",
       a: "是。PrimeMonitor 是在 GNU GPL v3 许可下分发的免费开源软件。",

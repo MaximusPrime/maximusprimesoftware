@@ -192,7 +192,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "Sistem",
       tagline: "Windows için akıcı donanım izleme ve ayrıntılı FPS analizi.",
       description:
-        "Benchmark oturumları, kısayollu çalışma alanı profilleri, oyun performansı ekranları, Prime HW Monitor ve güvenli uzak erişim sunan kapsamlı donanım izleme aracı.",
+        "CPU ve GPU kullanımını izleyin, oyun oturumlarını karşılaştırın ve tek kısayolla düzen değiştirin. Dokuz widget arasından seçim yapın, görev çubuğundaki her öğeyi ayrı renklendirin.",
       longDescription:
         "PrimeMonitor, Windows 10/11 bilgisayarınızın işlemci, ekran kartı, bellek, depolama, ağ ve oyun performansını tek yerde izlemenizi sağlar. Yalnızca açık ekranların ihtiyaç duyduğu sensörleri okuyarak kaynak kullanımını düşük tutar. RTSS desteğiyle oyuna kod eklemeden FPS ve kare süresi verilerini gösterir; masaüstü bileşenleri, görev çubuğu ölçümleri ve parola korumalı web paneliyle bilgilerinize istediğiniz ekrandan ulaşmanızı sağlar.",
       features: [
@@ -201,9 +201,9 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Donanım özetleri, önceki oturum karşılaştırması, CSV ve rapor dışa aktarmalı adlandırılmış benchmark oturumları",
         "Panel, widget, Benchmark Oturumları ve Prime HW Monitor için monitöre duyarlı kısayol profilleri",
         "Anakarttan soğutmaya ayrıntılı, aranabilir ve genişletilebilir Prime HW Monitor sensör kataloğu",
-        "Dört oyun görünümü: büyük değerli responsive Game Four Compact ve zümrüt, camgöbeği veya kehribar renkli şeffaf performans ekranları",
-        "Yedi radyal masaüstü bileşeni ile FPS ve genel bakış ekranları",
-        "Çoklu monitör desteğine ve tıklama geçişine sahip görev çubuğu ölçümleri",
+        "Game 1 ile oturum istatistikleri, Game 2 ile FPS grafiği ve kare süresi",
+        "Sistem Aktivitesi, Ağ ve Ping, CPU ve GPU göstergeleri, saatler ve takvim dahil dokuz widget",
+        "Görev çubuğunda her öğe için ayrı başlık ve değer renkleri, çoklu monitör desteği ve tıklama geçirgenliği",
         "Yerleşik internet hız testi (MB/s ve Mbps)",
         "Telefon ve tabletlerden açılabilen parola korumalı web paneli",
         "Hareketli masaüstü paneli için Lively Wallpaper entegrasyonu",
@@ -266,7 +266,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       category: "系统",
       tagline: "面向 Windows 的高性能硬件监控与专业 FPS 分析。",
       description:
-        "玻璃拟态硬件监控，配备可重复基准测试会话、快捷键工作区配置、Prime HW Monitor、游戏 HUD 与安全远程访问。",
+        "监控 CPU 和 GPU 使用率，对比游戏表现，用快捷键切换布局。可选九款小组件，还能为每个任务栏指标单独配色。",
       longDescription:
         "PrimeMonitor 是一款专为 Windows 10/11 设计的高性能、功耗感知型硬件监控工具。通过 LibreHardwareMonitorLib 实现 Ring-0 级内核传感器访问，集成不注入游戏进程的 RTSS Shared Memory V2 FPS 分析，采用按需驱动的多消费者架构以及加固的嵌入式 HTTP/WebSocket 服务器。具备创新的内存优化（ArrayPool）以消除垃圾回收卡顿，以及动态驱动管理以允许 GPU 进入低功耗 D3 睡眠状态。",
       features: [
@@ -275,9 +275,9 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "带硬件摘要、上次会话对比、CSV 与报告导出的命名基准测试会话",
         "面向面板、小组件、基准测试会话与 Prime HW Monitor 的显示器感知快捷键配置",
         "可搜索、可展开的 Prime HW Monitor，覆盖主板、CPU、GPU、存储、网络与散热传感器",
-        "四种游戏覆盖层：响应式 Game Four Compact + 透明翡翠/青色/琥珀色 HUD",
-        "7 个径向组件 + 带有走势图的仪表板和 FPS 组件",
-        "支持多显示器放置和点击穿透的任务栏指标",
+        "Game 1 显示会话统计，Game 2 显示 FPS 曲线和帧时间",
+        "九款小组件，包括系统活动、网络延迟、CPU 和 GPU 仪表、时钟及日历",
+        "任务栏支持为每个指标的标签和数值单独配色，支持多显示器和点击穿透",
         "内置网络测速工具（MB/s 和 Mbps）",
         "带有 WebSocket 实时流和密码保护的远程 Web 仪表板",
         "支持 Lively Wallpaper 动态桌面仪表板",

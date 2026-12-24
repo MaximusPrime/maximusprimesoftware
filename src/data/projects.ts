@@ -1,3 +1,4 @@
+import { primeMonitorGallery } from "./primeMonitorGallery";
 export type ProjectStatus = "available" | "coming-soon";
 
 export type SpecRow = {
@@ -272,7 +273,7 @@ export const projects: Project[] = [
     name: "PrimeMonitor",
     tagline: "High-performance hardware monitoring and FPS analytics for Windows.",
     description:
-      "Glassmorphic hardware monitoring with repeatable benchmark sessions, hotkey workspace profiles, Prime HW Monitor diagnostics, game overlays, and secure remote access.",
+      "Track CPU and GPU usage, compare gaming sessions and switch layouts with a hotkey. Choose from nine widgets and customize taskbar colors per metric.",
     longDescription:
       "PrimeMonitor is a high-performance hardware monitoring tool for Windows 10/11. Unlike generic monitors that rely on intrusive hooks or sluggish polling, it combines Ring-0 sensor access via LibreHardwareMonitorLib, RTSS Shared Memory V2 FPS analytics (without injecting into game processes), demand-driven multi-consumer architecture, and a hardened embedded HTTP/WebSocket server for remote dashboards. Desktop widgets, taskbar overlay, game HUDs, Lively Wallpaper integration, and 18 premium themes ship in a self-contained .NET 10 LTS build.",
     features: [
@@ -281,9 +282,9 @@ export const projects: Project[] = [
       "Named benchmark sessions with CPU/GPU temperature and power summaries, previous-run comparison, CSV, and report export",
       "Hotkey workspace profiles for monitor-aware panel, widget, Benchmark Sessions, and Prime HW Monitor arrangements",
       "Prime HW Monitor with searchable, expandable motherboard, CPU, GPU, storage, network, and cooling sensors",
-      "Game overlays: Game One, Two, Three, responsive Game Four Compact + transparent Emerald / Cyan / Amber HUDs",
-      "7 radial widgets + dashboard and FPS dashboard widgets with sparklines",
-      "Taskbar-aligned metrics with multi-monitor placement and click-through",
+      "Game 1 session statistics and Game 2 with FPS history and frame time",
+      "Nine widgets including System Activity, Network & Ping, CPU and GPU gauges, clocks and a calendar",
+      "Taskbar metrics with independent label and value colors, click-through and multi-monitor placement",
       "Built-in internet speed test (MB/s and Mbps)",
       "Remote web dashboard with WebSocket live stream and password protection",
       "Lively Wallpaper integration for an animated desktop dashboard",
@@ -344,8 +345,8 @@ export const projects: Project[] = [
     requirements: [
       "Windows 10 / 11 (64-bit)",
       "No separate runtime (self-contained .NET 10 LTS)",
-      "Administrator elevation for kernel sensor driver (WinRing0.sys)",
-      "RTSS recommended for FPS monitoring (auto-detected)",
+      "Administrator approval for low-level sensor access with PawnIO",
+      "RTSS required for FPS and frame time only",
     ],
     languages: [
       "English",
@@ -376,12 +377,7 @@ export const projects: Project[] = [
       "v2.1.0 is PrimeMonitor’s public showcase: professional benchmark sessions, hotkey workspace profiles, RTSS frame statistics, Prime HW Monitor diagnostics, synchronized settings, dock-safe taskbar telemetry, themes, history, and secure remote access.",
     cover: "/products/primemonitor/cover.webp",
     logo: "/products/primemonitor/logo.webp",
-    gallery: [
-      "/products/primemonitor/benchmark-sessions.webp",
-      "/products/primemonitor/workspace-profiles.webp",
-      "/products/primemonitor/settings-panel.webp",
-      ...Array.from({ length: 16 }, (_, i) => `/products/primemonitor/gallery-${String(i + 2).padStart(2, "0")}.webp`),
-    ],
+    gallery: primeMonitorGallery.map(({ src }) => src),
     accent: "from-emerald-400/20 to-teal-600/5",
     icon: "monitor",
     featured: true,
