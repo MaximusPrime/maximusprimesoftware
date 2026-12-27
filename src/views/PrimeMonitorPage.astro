@@ -23,7 +23,7 @@ const project = getLocalizedProject("primemonitor", lang)!;
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== "primemonitor").slice(0, 3);
 
 const ASSET = "/products/primemonitor";
-const guide = lang === "tr" ? "PrimeMonitor Kullanıcı Kılavuzu.md" : "PrimeMonitor User Guide.md";
+const guide = "PrimeMonitor User Guide.md";
 const downloadUrl = project.downloadUrl ?? "https://github.com/MaximusPrime/PrimeMonitor/releases";
 const githubUrl = project.github ?? "https://github.com/MaximusPrime/PrimeMonitor";
 
@@ -38,6 +38,7 @@ const filters = [
   { id: "all", label: pm.filterAll },
   { id: "panels", label: pm.filterPanels },
   { id: "widgets", label: pm.filterWidgets },
+  { id: "menus", label: pm.filterMenus },
   { id: "settings", label: pm.filterSettings },
   { id: "web", label: pm.filterWeb },
 ] as const;
@@ -49,7 +50,7 @@ const filters = [
   image={`${ASSET}/cover.webp`}
   lang={lang}
 >
-  <div class="sticky top-[3.65rem] z-40 border-b border-white/5 bg-navy-950/85 backdrop-blur-xl sm:top-[3.75rem]">
+  <div class="md:sticky top-[3.65rem] z-40 border-b border-white/5 bg-navy-950/85 backdrop-blur-xl sm:top-[3.75rem]">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
       <a href={localePath("/projects", lang)} class="text-xs font-medium text-steel-500 transition hover:text-gold-300">
         {t("products.back")}
@@ -104,7 +105,7 @@ const filters = [
             {pm.viewSource}
           </a>
         </div>
-        <p class="mt-4 max-w-xl text-sm leading-6 text-steel-300">{pm.previewNote} <a href={`${githubUrl}/blob/main/RELEASE_NOTES.md`} class="text-gold-300 underline underline-offset-4">{pm.releaseNotes}</a></p>
+        <p class="mt-4 max-w-xl text-sm leading-6 text-steel-300">{pm.previewNote} <a href="#updates" class="text-gold-300 underline underline-offset-4">{pm.updateTitle}</a></p>
         <div class="mt-6 flex flex-wrap gap-4 text-xs font-medium text-steel-500">
           <span class="inline-flex items-center gap-1.5"><span class="text-gold-400">✓</span> {pm.trustGpl}</span>
           <span class="inline-flex items-center gap-1.5"><span class="text-gold-400">✓</span> {pm.trustPortable}</span>
@@ -115,14 +116,15 @@ const filters = [
       <div class="relative mx-auto w-full max-w-sm lg:max-w-none">
         <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-gold-500/15 via-emerald-500/5 to-sky-500/10 blur-2xl" aria-hidden="true"></div>
         <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-navy-900/50 p-4 shadow-[0_28px_80px_rgba(0,0,0,0.45)] glass">
-          <img
-            src={`${ASSET}/cover.webp`}
-            alt={pm.heroShotAlt}
-            class="mx-auto max-h-[min(70vh,640px)] w-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.55)]"
-            width="234"
-            height="1011"
-            loading="eager"
-          />
+          <div class="flex items-center justify-center gap-3 rounded-2xl bg-navy-950/70 p-3 sm:gap-5">
+            <img src={`${ASSET}/cover.webp`} alt={pm.heroShotAlt}
+              class="h-auto w-[38%] max-w-[136px]" width="234" height="1011" loading="eager" />
+            <div class="flex w-[56%] max-w-[217px] flex-col gap-3">
+              <img src={`${ASSET}/context-menu.webp`} alt={pm.galleryCaptions.g34}
+                class="h-auto w-full" width="217" height="534" loading="eager" />
+              <a href="#gallery" class="text-center text-xs font-semibold text-gold-300 hover:underline">{pm.navGallery} →</a>
+            </div>
+          </div>
           <div class="mt-4 grid gap-2 sm:grid-cols-2">
             <div class="rounded-xl border border-white/10 bg-navy-950/60 px-3 py-2.5">
               <p class="text-[11px] font-semibold text-gold-300">{pm.heroCard1Title}</p>
@@ -160,7 +162,7 @@ const filters = [
     </div>
   </section>
 
-  <section id="features" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+  <section id="features" class="mx-auto max-w-6xl scroll-mt-36 px-4 py-12 sm:px-6">
     <div class="mx-auto max-w-2xl text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pm.featuresEyebrow}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white">{pm.featuresTitle}</h2>
@@ -182,7 +184,7 @@ const filters = [
     </div>
   </section>
 
-  <section id="hud" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+  <section id="hud" class="mx-auto max-w-6xl scroll-mt-36 px-4 py-12 sm:px-6">
     <div class="mx-auto max-w-2xl text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pm.hudEyebrow}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white">{pm.hudTitle}</h2>
@@ -230,26 +232,7 @@ const filters = [
 
   </section>
 
-  <section id="architecture" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pm.archEyebrow}</p>
-      <h2 class="mt-2 font-display text-3xl font-semibold text-white">{pm.archTitle}</h2>
-      <p class="mt-3 text-sm text-steel-400">{pm.archBody}</p>
-    </div>
-    <div class="mt-10 grid gap-4 md:grid-cols-3">
-      {
-        pm.archSteps.map((step, i) => (
-          <div class="relative rounded-2xl border border-gold-500/15 bg-gradient-to-b from-gold-500/5 to-transparent p-6 transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
-            <span class="font-display text-3xl font-bold text-gold-500/40">{i + 1}</span>
-            <h3 class="mt-2 font-display text-base font-semibold text-white">{step.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-steel-400">{step.body}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section id="gallery" class="mx-auto max-w-6xl px-4 py-12 sm:px-6" data-pm-gallery>
+  <section id="gallery" class="mx-auto max-w-6xl scroll-mt-36 px-4 py-12 sm:px-6" data-pm-gallery>
     <div class="mx-auto max-w-2xl text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pm.galleryEyebrow}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white">{pm.galleryTitle}</h2>
@@ -305,7 +288,17 @@ const filters = [
     </div>
   </section>
 
-  <section id="start" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+  <section id="updates" class="mx-auto max-w-6xl scroll-mt-36 px-4 py-8 sm:px-6">
+    <div class="rounded-3xl border border-emerald-400/20 bg-emerald-400/[0.04] p-6 sm:p-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-emerald-300">PrimeMonitor v{project.version}</p>
+      <h2 class="mt-2 font-display text-2xl font-semibold text-white">{pm.updateTitle}</h2>
+      <ul class="mt-5 grid gap-5 text-sm leading-6 text-steel-300 md:grid-cols-3">
+        {pm.updates.map((text) => <li class="border-l-2 border-emerald-400/40 pl-4">{text}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="start" class="mx-auto max-w-6xl scroll-mt-36 px-4 py-12 sm:px-6">
     <div class="mx-auto max-w-2xl text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pm.startEyebrow}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white">{pm.startTitle}</h2>
@@ -388,7 +381,26 @@ const filters = [
     </div>
   </section>
 
-  <section id="faq" class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+  <section id="architecture" class="mx-auto max-w-6xl scroll-mt-36 px-4 py-12 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pm.archEyebrow}</p>
+      <h2 class="mt-2 font-display text-3xl font-semibold text-white">{pm.archTitle}</h2>
+      <p class="mt-3 text-sm text-steel-400">{pm.archBody}</p>
+    </div>
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      {
+        pm.archSteps.map((step, i) => (
+          <div class="relative rounded-2xl border border-gold-500/15 bg-gradient-to-b from-gold-500/5 to-transparent p-6 transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
+            <span class="font-display text-3xl font-bold text-gold-500/40">{i + 1}</span>
+            <h3 class="mt-2 font-display text-base font-semibold text-white">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-steel-400">{step.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="faq" class="mx-auto max-w-6xl scroll-mt-36 px-4 py-12 sm:px-6">
     <div class="mx-auto max-w-2xl text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pm.faqEyebrow}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white">{pm.faqTitle}</h2>
@@ -432,7 +444,7 @@ const filters = [
 
   {
     others.length > 0 && (
-      <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <section class="mx-auto max-w-6xl scroll-mt-36 px-4 py-12 sm:px-6">
         <h2 class="font-display text-2xl font-semibold text-white">{t("products.otherApps")}</h2>
         <div class="mt-6 grid gap-4 sm:grid-cols-3">
           {others.map((item) => (
@@ -478,9 +490,10 @@ const filters = [
 
   <dialog
     id="pm-lightbox"
+    aria-labelledby="pm-lightbox-caption"
     class="fixed inset-0 z-50 m-0 h-full max-h-none w-full max-w-none bg-navy-950/90 p-4 backdrop:bg-transparent open:flex open:items-center open:justify-center"
   >
-    <div class="relative max-h-[90vh] max-w-5xl rounded-2xl border border-white/10 bg-navy-900 p-3 shadow-2xl">
+    <div class="relative max-h-[90vh] min-w-0 max-w-5xl rounded-2xl border border-white/10 bg-navy-900 p-3 shadow-2xl">
       <button
         type="button"
         id="pm-lightbox-close"
@@ -489,7 +502,7 @@ const filters = [
       >
         ×
       </button>
-      <img id="pm-lightbox-img" alt="" class="max-h-[80vh] max-w-full object-contain" />
+      <img id="pm-lightbox-img" alt="" class="mx-auto max-h-[72vh] max-w-full object-contain" />
       <p id="pm-lightbox-caption" class="mt-2 text-center text-sm text-steel-400"></p>
     </div>
   </dialog>

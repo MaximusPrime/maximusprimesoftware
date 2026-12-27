@@ -275,7 +275,7 @@ export const projects: Project[] = [
     description:
       "Track CPU and GPU usage, compare gaming sessions and switch layouts with a hotkey. Choose from nine widgets and customize taskbar colors per metric.",
     longDescription:
-      "PrimeMonitor is a high-performance hardware monitoring tool for Windows 10/11. Unlike generic monitors that rely on intrusive hooks or sluggish polling, it combines Ring-0 sensor access via LibreHardwareMonitorLib, RTSS Shared Memory V2 FPS analytics (without injecting into game processes), demand-driven multi-consumer architecture, and a hardened embedded HTTP/WebSocket server for remote dashboards. Desktop widgets, taskbar overlay, game HUDs, Lively Wallpaper integration, and 18 premium themes ship in a self-contained .NET 10 LTS build.",
+      "PrimeMonitor brings live hardware readings to the Windows desktop, taskbar and web dashboard. Compare frame times with RTSS, inspect sensor history in Prime HW Monitor and switch multi-monitor layouts with a hotkey.",
     features: [
       "Real-time CPU, GPU, RAM, storage, network, battery, and FPS monitoring",
       "Professional RTSS frame analytics: FPS, frame time, average, min, max, 1% low, and 0.1% low",
@@ -317,9 +317,9 @@ export const projects: Project[] = [
           "Uses ArrayPool<byte>, cached mappings, and reusable buffers on hot data and socket paths to reduce allocation pressure.",
       },
       {
-        title: "Dynamic D3 Sleep Awareness",
+        title: "Background monitoring",
         description:
-          "Releases NVML/ADL handles completely when GPU widgets are closed, allowing modern graphic cards to enter low-power D3 sleep states.",
+          "Temperature alerts and traffic logging can run independently of visible panels. Disable unused checks in Settings.",
       },
       {
         title: "Hardened Embedded Server",
@@ -328,7 +328,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      "Version 2.1.0 Stable",
+      "Version 2.1.1 Stable",
       "Published by Maximus Prime Software",
       "GPL v3 license",
       "8 languages out of the box",
@@ -365,7 +365,7 @@ export const projects: Project[] = [
     ],
     category: "System",
     status: "available",
-    version: "2.1.0",
+    version: "2.1.1",
     license: "GPL-3.0",
     platform: "Windows 10 / 11 (x64)",
     publisher: "Maximus Prime Software",
@@ -374,7 +374,7 @@ export const projects: Project[] = [
     downloadUrl: "https://github.com/MaximusPrime/PrimeMonitor/releases",
     downloadLabel: "Download for Windows",
     releaseNotes:
-      "v2.1.0 is PrimeMonitor’s public showcase: professional benchmark sessions, hotkey workspace profiles, RTSS frame statistics, Prime HW Monitor diagnostics, synchronized settings, dock-safe taskbar telemetry, themes, history, and secure remote access.",
+      "Version 2.1.1 improves foreground game tracking, proportional Game 2 resizing, sensor pinning and individual temperature alerts.",
     cover: "/products/primemonitor/cover.webp",
     logo: "/products/primemonitor/logo.webp",
     gallery: primeMonitorGallery.map(({ src }) => src),

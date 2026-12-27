@@ -48,6 +48,9 @@ export type PrimeMonitorCopy = {
   filterWidgets: string;
   filterSettings: string;
   filterWeb: string;
+  filterMenus: string;
+  updateTitle: string;
+  updates: string[];
   galleryCaptions: Record<PrimeMonitorShot, string>;
   startEyebrow: string;
   startTitle: string;
@@ -82,10 +85,9 @@ const en: PrimeMonitorCopy = {
   download: "Download",
   downloadWindows: "Download for Windows",
   viewSource: "View source",
-  heroLine1: "Precision monitoring.",
-  heroLine2: "Beautifully presented.",
-  heroBody:
-    "Track CPU and GPU load on the taskbar, compare FPS across gaming sessions, and switch between work and play with a hotkey. Choose from nine widgets and 18 themes.",
+  heroLine1: "Your hardware at a glance.",
+  heroLine2: "Every frame in detail.",
+  heroBody: "Keep temperatures on the taskbar, track frame times while you play and compare runs after the game. Switch between desktop layouts with one hotkey.",
   trustGpl: "GPL v3",
   trustPortable: "Portable",
   trustPlatform: "Windows 10/11 x64",
@@ -136,7 +138,7 @@ const en: PrimeMonitorCopy = {
     },
     {
       title: "History & diagnostics",
-      body: "Review load, temperature, power, clock, FPS, network, and storage trends over 1 hour, 24 hours, or 7 days, then export history to CSV.",
+      body: "Compare temperature, load, power, clock speed and FPS over one hour, 24 hours or seven days. Export the readings to CSV.",
     },
     {
       title: "Network tools & web UI",
@@ -148,11 +150,11 @@ const en: PrimeMonitorCopy = {
     },
     {
       title: "Prime HW Monitor",
-      body: "Search, expand, and inspect the complete motherboard, CPU, GPU, memory, storage, network, cooling, controller, and battery sensor catalog in a safe live diagnostic view.",
+      body: "Find a sensor, compare two readings with the same unit on one chart, or pin a reading to your panel. Record samples to CSV.",
     },
   ],
   hudEyebrow: "Game widgets",
-  previewNote: "This page previews the main branch. The v2.1.0 download may differ.",
+  previewNote: "Screenshots show the current development build. The released menus may look different.",
   hudTitle: "Two ways to track game performance",
   hudBody: "Use Game 1 to compare session statistics or Game 2 to see how FPS changes alongside hardware load. The examples use sample readings.",
   hud1Caption: "Game 1 · Session statistics",
@@ -182,14 +184,26 @@ const en: PrimeMonitorCopy = {
   ],
   galleryEyebrow: "Real application screenshots",
   galleryTitle: "Explore PrimeMonitor",
-  galleryBody: "Select a category and open a screenshot to enlarge it. Game and network widgets show sample readings.",
+  galleryBody: "Select a category, then open an image for a closer look. Sensor readings, benchmark results and network speeds include sample data.",
   filterAll: "All",
   filterPanels: "Panels",
   filterWidgets: "Widgets",
   filterSettings: "Settings",
   filterWeb: "Web & tools",
   badge: "High-Performance Hardware & System Telemetry",
+  filterMenus: "Menus",
+  updateTitle: "What’s new in 2.1.1",
+  updates: [
+    "Game 2 keeps its 16:11 shape as you resize it. Live FPS follows the foreground game, even when another app reports a higher frame rate.",
+    "Pin a sensor to its device and check Diagnostics to see which metrics share a sensor. Set separate temperature alerts for the CPU, GPU, motherboard and disk.",
+    "Turn off traffic recording in System settings to pause daily counters while keeping your saved history.",
+  ],
   galleryCaptions: {
+    g34: "Main panel and tray menu",
+    g35: "More · Benchmark Sessions and system tools",
+    g36: "Taskbar menu · Light Theme Mode and Item colors",
+    g37: "Taskbar layout, display and colors",
+    g38: "Notifications, fullscreen exceptions and quiet hours",
     g01: "Main hardware panel",
     g03: "Transparent taskbar metrics",
     g06: "CPU radial widget",
@@ -216,22 +230,22 @@ const en: PrimeMonitorCopy = {
   startTitle: "Requirements & quick start",
   requirementsTitle: "Requirements",
   requirements: [
-    "Windows 10 or Windows 11, 64-bit",
+    "Windows 10 version 1809 or later, or Windows 11 (64-bit)",
     "No separate .NET install for self-contained releases",
     "RTSS optional — only required for FPS metrics",
-    "Administrator approval may be needed for low-level sensors",
+    "Administrator approval at startup",
   ],
   requirementsNote:
     "Core hardware monitoring, widgets, history, taskbar metrics, and network tools work without RTSS.",
   quickStartTitle: "Quick start",
   quickStart: [
-    { title: "Download", body: "Get the latest package from GitHub Releases." },
-    { title: "Extract and run", body: "Portable builds need no traditional installation." },
-    { title: "Choose your surfaces", body: "Enable the panel, widgets, taskbar, or remote dashboard." },
+    { title: "Download", body: "Choose the installer or portable ZIP from GitHub Releases." },
+    { title: "Install or run from the ZIP", body: "Run Setup or extract the entire ZIP to a writable folder and open PrimeMonitor.exe." },
+    { title: "Choose your readings", body: "Right-click the panel or tray icon. Open Settings → Monitor Items to choose readings separately for the panel, taskbar and web dashboard." },
     { title: "Optional: connect RTSS", body: "Install RTSS when you want FPS and frame-time metrics." },
   ],
   latestRelease: "Latest release",
-  userGuide: "User guide",
+  userGuide: "User guide (English)",
   releaseNotes: "Release notes",
   securityEyebrow: "Local-first & open",
   securityTitle: "You control what is exposed",
@@ -246,6 +260,14 @@ const en: PrimeMonitorCopy = {
   faqEyebrow: "Common questions",
   faqTitle: "FAQ",
   faq: [
+    {
+      q: "Where are the right-click shortcuts?",
+      a: "Right-click the main panel or tray icon to open Monitor Items, Workspaces or Settings. Choose More → Benchmark Sessions to compare runs. Right-click the taskbar overlay for Light Theme Mode and Item colors.",
+    },
+    {
+      q: "How do I keep alerts active during a game?",
+      a: "Open Settings → Notifications. Enable hardware alerts and allow critical alerts in fullscreen. You can mute routine messages or schedule quiet hours separately.",
+    },
     { q: "Can I move my settings?", a: "Export a .pmsettings file from Settings → System and import it on the other PC. Save custom themes and history separately. The destination keeps its own web password." },
     {
       q: "Is PrimeMonitor free?",
@@ -289,10 +311,9 @@ const tr: PrimeMonitorCopy = {
   downloadWindows: "Windows için indir",
   viewSource: "Kaynağı gör",
   badge: "Donanım ve Sistem İzleme",
-  heroLine1: "Hassas izleme.",
-  heroLine2: "Zarif sunum.",
-  heroBody:
-    "Görev çubuğundan işlemci ve ekran kartı yükünü takip edin, oyun oturumlarındaki FPS değerlerini karşılaştırın. Dokuz widget ve 18 temayla kendi düzeninizi kurun. Çalışma ve oyun profilleri arasında tek kısayolla geçiş yapın.",
+  heroLine1: "Donanımınızı izleyin.",
+  heroLine2: "Kare sürelerini ölçün.",
+  heroBody: "Sıcaklıkları görev çubuğundan takip edin, oyun sırasında kare sürelerini görün ve oyun sonrasında sonuçları karşılaştırın. Tek kısayolla masaüstü düzeninizi değiştirin.",
   trustGpl: "GPL v3",
   trustPortable: "Taşınabilir",
   trustPlatform: "Windows 10/11 x64",
@@ -343,7 +364,7 @@ const tr: PrimeMonitorCopy = {
     },
     {
       title: "Geçmiş ve tanılama",
-      body: "Yük, sıcaklık, güç, frekans, FPS, ağ ve depolama eğilimlerini 1 saat, 24 saat veya 7 günde incele; geçmişi CSV olarak dışa aktar.",
+      body: "Sıcaklık, yük, güç, frekans ve FPS değerlerini son bir saat, 24 saat veya yedi gün için karşılaştırın. Verileri CSV olarak kaydedin.",
     },
     {
       title: "Ağ araçları ve web arayüzü",
@@ -355,11 +376,11 @@ const tr: PrimeMonitorCopy = {
     },
     {
       title: "Prime HW Monitor",
-      body: "Anakart, CPU, GPU, bellek, depolama, ağ, soğutma, kontrolcü ve pil sensörlerinin tamamını güvenli canlı tanılama görünümünde arayın, genişletin ve inceleyin.",
+      body: "Sensör arayın, aynı birimi kullanan iki ölçümü tek grafikte karşılaştırın veya bir değeri panele sabitleyin. Ölçümleri CSV olarak kaydedin.",
     },
   ],
   hudEyebrow: "Oyun widget’ları",
-  previewNote: "Bu sayfada geliştirme sürümü tanıtılıyor. İndirilebilir v2.1.0 sürümünde bazı özellikler farklı olabilir.",
+  previewNote: "Görseller güncel geliştirme sürümünden alındı. Yayındaki sürümün menüleri farklı görünebilir.",
   hudTitle: "Oyun performansı için iki görünüm",
   hudBody: "Game 1 ile oturum istatistiklerini karşılaştırın. Game 2 ile donanım yükünü ve FPS değişimini birlikte izleyin. Görsellerde örnek veriler kullanılmıştır.",
   hud1Caption: "Game 1 · Oturum istatistikleri",
@@ -389,13 +410,25 @@ const tr: PrimeMonitorCopy = {
   ],
   galleryEyebrow: "Gerçek uygulama ekran görüntüleri",
   galleryTitle: "PrimeMonitor’u keşfedin",
-  galleryBody: "Bir kategori seçin ve büyütmek istediğiniz görsele tıklayın. Oyun ve ağ widget’larında örnek ölçümler kullanılmıştır.",
+  galleryBody: "Görseli büyütmek için bir kategori seçip ekran görüntüsüne tıklayın. Sensör değerleri, hız testi ve benchmark sonuçları örnek veriler içerir.",
   filterAll: "Tümü",
   filterPanels: "Paneller",
   filterWidgets: "Widget’lar",
   filterSettings: "Ayarlar",
   filterWeb: "Web ve araçlar",
+  filterMenus: "Menüler",
+  updateTitle: "2.1.1 ile gelen yenilikler",
+  updates: [
+    "Oyun 2 yeniden boyutlandırılırken 16:11 oranını korur. Başka bir uygulama daha yüksek FPS bildirse bile ön plandaki oyunun kare hızı gösterilir.",
+    "Sensörleri ait oldukları cihaza göre sabitleyin. Aynı sensörü kullanan ölçümleri Tanılama ekranında görün. İşlemci, ekran kartı, anakart ve disk için sıcaklık uyarılarını ayrı ayrı açın.",
+    "Geçmiş kayıtları koruyarak günlük sayaçları duraklatmak için Sistem ayarlarından trafik kaydını kapatın.",
+  ],
   galleryCaptions: {
+    g34: "Ana panel ve sistem tepsisi menüsü",
+    g35: "Daha Fazla · Benchmark oturumları ve sistem araçları",
+    g36: "Görev çubuğu menüsü · Açık tema ve öğe renkleri",
+    g37: "Görev çubuğu düzeni, ekran seçimi ve renkler",
+    g38: "Bildirimler, tam ekran istisnaları ve sessiz saatler",
     g01: "Ana donanım paneli",
     g03: "Şeffaf görev çubuğu metrikleri",
     g06: "CPU radyal widget’ı",
@@ -422,22 +455,22 @@ const tr: PrimeMonitorCopy = {
   startTitle: "Gereksinimler ve hızlı başlangıç",
   requirementsTitle: "Gereksinimler",
   requirements: [
-    "Windows 10 veya Windows 11, 64-bit",
+    "Windows 10 sürüm 1809 veya üzeri ya da Windows 11 (64 bit)",
     "Bağımsız sürümler için ayrı .NET kurulumu gerekmez",
     "RTSS isteğe bağlı — yalnızca FPS metrikleri için gerekir",
-    "Düşük seviye sensörler için yönetici onayı gerekebilir",
+    "Başlangıçta yönetici onayı",
   ],
   requirementsNote:
     "Temel donanım izleme, widget’lar, geçmiş, görev çubuğu ölçümleri ve ağ araçları RTSS olmadan çalışır.",
   quickStartTitle: "Hızlı başlangıç",
   quickStart: [
-    { title: "İndir", body: "En son paketi GitHub Releases’ten alın." },
-    { title: "Çıkar ve çalıştır", body: "Taşınabilir sürümler klasik kurulum gerektirmez." },
-    { title: "Yüzeylerinizi seçin", body: "Panel, widget, görev çubuğu veya uzak panoyu etkinleştirin." },
+    { title: "İndir", body: "GitHub Releases üzerinden kurulum dosyasını veya taşınabilir ZIP paketini seçin." },
+    { title: "Kurun veya ZIP’ten çalıştırın", body: "Kurulumu çalıştırın veya ZIP dosyasının tamamını yazma izniniz olan bir klasöre çıkarıp PrimeMonitor.exe dosyasını açın." },
+    { title: "İzlenecek öğeleri seçin", body: "Panele veya sistem tepsisi simgesine sağ tıklayın. Ayarlar → İzleme Öğeleri bölümünden panel, görev çubuğu ve web ekranı için ayrı ölçümler seçin." },
     { title: "İsteğe bağlı: RTSS bağla", body: "FPS ve kare süresi metrikleri için RTSS kurun." },
   ],
   latestRelease: "Son sürüm",
-  userGuide: "Kullanıcı kılavuzu",
+  userGuide: "Kullanıcı kılavuzu (İngilizce)",
   releaseNotes: "Sürüm notları",
   securityEyebrow: "Yerel öncelikli ve açık",
   securityTitle: "Ne açığa çıkacağını siz kontrol edersiniz",
@@ -452,6 +485,14 @@ const tr: PrimeMonitorCopy = {
   faqEyebrow: "Sık sorulanlar",
   faqTitle: "SSS",
   faq: [
+    {
+      q: "Sağ tık menüsünden neler yapabilirim?",
+      a: "Ana panele veya sistem tepsisi simgesine sağ tıklayıp İzleme Öğeleri, Çalışma Alanları ya da Ayarlar’ı açın. Oyun sonuçlarını karşılaştırmak için Daha Fazla → Benchmark Oturumları’nı seçin. Görev çubuğundaki ölçümlere sağ tıklayarak açık temayı ve öğe renklerini ayarlayabilirsiniz.",
+    },
+    {
+      q: "Oyun sırasında kritik uyarıları nasıl açık tutarım?",
+      a: "Ayarlar → Bildirimler bölümünde donanım uyarılarını açın ve tam ekranda kritik uyarılara izin verin. Diğer bildirimleri sessize alabilir veya sessiz saatleri ayrıca belirleyebilirsiniz.",
+    },
     { q: "Ayarlarımı başka bir bilgisayara taşıyabilir miyim?", a: "Ayarlar → Sistem bölümünden .pmsettings yedeği alın ve diğer bilgisayarda içe aktarın. Özel temaları ve geçmişi ayrıca saklayın. Hedef bilgisayarın web parolası korunur." },
     {
       q: "PrimeMonitor ücretsiz mi?",
@@ -495,10 +536,9 @@ const zh: PrimeMonitorCopy = {
   downloadWindows: "下载 Windows 版",
   viewSource: "查看源码",
   badge: "免费开源",
-  heroLine1: "精密监控。",
-  heroLine2: "优雅呈现。",
-  heroBody:
-    "在任务栏查看 CPU 和 GPU 负载，对比不同游戏会话的帧率。使用九款小组件和 18 款主题定制布局，一键切换工作和游戏配置。",
+  heroLine1: "硬件状态一目了然。",
+  heroLine2: "每帧表现清晰可见。",
+  heroBody: "在任务栏查看温度，在游戏中跟踪帧时间，结束后对比多次测试结果。使用快捷键即可切换桌面布局。",
   trustGpl: "GPL v3",
   trustPortable: "便携",
   trustPlatform: "Windows 10/11 x64",
@@ -548,7 +588,7 @@ const zh: PrimeMonitorCopy = {
     },
     {
       title: "历史与诊断",
-      body: "查看 1 小时、24 小时或 7 天的负载、温度、功耗、频率、FPS、网络与存储趋势，并导出 CSV。",
+      body: "对比过去 1 小时、24 小时或 7 天的温度、负载、功耗、频率和帧率数据，并导出 CSV。",
     },
     {
       title: "网络工具与 Web 界面",
@@ -560,11 +600,11 @@ const zh: PrimeMonitorCopy = {
     },
     {
       title: "Prime HW Monitor",
-      body: "在安全的实时诊断视图中搜索、展开并检查主板、CPU、GPU、内存、存储、网络、散热、控制器与电池传感器目录。",
+      body: "搜索传感器，在同一图表中对比两个相同单位的读数，或将读数固定到面板。支持 CSV 记录。",
     },
   ],
   hudEyebrow: "游戏小组件",
-  previewNote: "本页展示主分支的开发版本，部分功能与可下载的 v2.1.0 版本有所不同。",
+  previewNote: "截图来自当前开发版本，已发布版本的菜单可能略有不同。",
   hudTitle: "两种游戏性能视图",
   hudBody: "使用 Game 1 对比本次游戏的各项统计，或用 Game 2 同时查看硬件负载和 FPS 变化。截图使用示例数据。",
   hud1Caption: "Game 1 · 会话统计",
@@ -593,13 +633,25 @@ const zh: PrimeMonitorCopy = {
   ],
   galleryEyebrow: "真实应用截图",
   galleryTitle: "探索 PrimeMonitor",
-  galleryBody: "选择分类并点击截图放大。游戏和网络小组件使用示例数据。",
+  galleryBody: "选择分类并点击截图放大。传感器读数、网速和基准测试结果包含示例数据。",
   filterAll: "全部",
   filterPanels: "面板",
   filterWidgets: "小组件",
   filterSettings: "设置",
   filterWeb: "Web 与工具",
+  filterMenus: "菜单",
+  updateTitle: "2.1.1 版本更新",
+  updates: [
+    "调整游戏 2 组件大小时保持 16:11 比例。即使其他应用报告更高的帧率，实时 FPS 仍会跟踪前台游戏。",
+    "固定指定设备的传感器，在诊断中查看共享同一传感器的指标。可单独启用 CPU、GPU、主板和磁盘温度警报。",
+    "在系统设置中关闭流量记录即可暂停每日统计，已保存的历史记录会保留。",
+  ],
   galleryCaptions: {
+    g34: "主面板和系统托盘菜单",
+    g35: "更多 · 基准测试和系统工具",
+    g36: "任务栏菜单 · 浅色模式和指标颜色",
+    g37: "任务栏布局、显示器和颜色",
+    g38: "通知、全屏例外和静默时段",
     g01: "主硬件面板",
     g03: "透明任务栏指标",
     g06: "CPU 环形小组件",
@@ -626,17 +678,17 @@ const zh: PrimeMonitorCopy = {
   startTitle: "系统要求与快速开始",
   requirementsTitle: "系统要求",
   requirements: [
-    "Windows 10 或 Windows 11，64 位",
+    "Windows 10 1809 或更高版本，或 Windows 11（64 位）",
     "自包含版本无需单独安装 .NET",
     "RTSS 可选——仅 FPS 指标需要",
-    "底层传感器可能需要管理员授权",
+    "启动时需授予管理员权限",
   ],
   requirementsNote: "核心硬件监控、小组件、历史、任务栏指标与网络工具无需 RTSS 即可工作。",
   quickStartTitle: "快速开始",
   quickStart: [
-    { title: "下载", body: "从 GitHub Releases 获取最新包。" },
-    { title: "解压并运行", body: "便携版无需传统安装。" },
-    { title: "选择界面", body: "启用面板、小组件、任务栏或远程面板。" },
+    { title: "下载", body: "从 GitHub Releases 选择安装程序或便携版 ZIP。" },
+    { title: "安装或解压运行", body: "运行安装程序，或将 ZIP 完整解压到可写文件夹，再运行 PrimeMonitor.exe。" },
+    { title: "选择界面", body: "右键点击面板或托盘图标，在设置 → 监控项目中分别选择面板、任务栏和网页的指标。" },
     { title: "可选：连接 RTSS", body: "需要 FPS 与帧时间指标时安装 RTSS。" },
   ],
   latestRelease: "最新版本",
@@ -650,6 +702,14 @@ const zh: PrimeMonitorCopy = {
   faqEyebrow: "常见问题",
   faqTitle: "FAQ",
   faq: [
+    {
+      q: "右键菜单有哪些快捷操作？",
+      a: "右键点击主面板或托盘图标即可打开监控项目、工作区或设置。在更多 → 基准测试会话中对比测试结果。右键点击任务栏上的读数可调整浅色模式和指标颜色。",
+    },
+    {
+      q: "如何在游戏中保留关键警报？",
+      a: "在设置 → 通知中启用硬件警报，并允许全屏时显示关键警报。还可单独关闭普通通知或设置静默时段。",
+    },
     { q: "可以迁移设置吗？", a: "在设置 → 系统中导出 .pmsettings 文件，再在另一台电脑上导入。请单独保存自定义主题和历史记录。目标设备的网页密码保持不变。" },
     {
       q: "PrimeMonitor 免费吗？",

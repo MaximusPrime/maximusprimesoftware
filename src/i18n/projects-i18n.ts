@@ -194,7 +194,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       description:
         "CPU ve GPU kullanımını izleyin, oyun oturumlarını karşılaştırın ve tek kısayolla düzen değiştirin. Dokuz widget arasından seçim yapın, görev çubuğundaki her öğeyi ayrı renklendirin.",
       longDescription:
-        "PrimeMonitor, Windows 10/11 bilgisayarınızın işlemci, ekran kartı, bellek, depolama, ağ ve oyun performansını tek yerde izlemenizi sağlar. Yalnızca açık ekranların ihtiyaç duyduğu sensörleri okuyarak kaynak kullanımını düşük tutar. RTSS desteğiyle oyuna kod eklemeden FPS ve kare süresi verilerini gösterir; masaüstü bileşenleri, görev çubuğu ölçümleri ve parola korumalı web paneliyle bilgilerinize istediğiniz ekrandan ulaşmanızı sağlar.",
+        "PrimeMonitor ile donanım değerlerini masaüstünde, görev çubuğunda ve web ekranında izleyin. RTSS ile oyun oturumlarını karşılaştırın, Prime HW Monitor’de sensör geçmişini inceleyin ve ekran düzeninizi tek kısayolla değiştirin.",
       features: [
         "Gerçek zamanlı CPU, GPU, RAM, depolama, ağ, pil ve FPS izleme",
         "RTSS ile FPS, kare süresi, ortalama, min, max, %1 düşük ve %0,1 düşük analizi",
@@ -237,7 +237,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "Sürüm 2.1.0 Kararlı",
+        "Sürüm 2.1.1 Kararlı",
         "Maximus Prime Software tarafından yayınlandı",
         "GPL v3 lisansı",
         "Hazır 8 dil desteği",
@@ -268,7 +268,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
       description:
         "监控 CPU 和 GPU 使用率，对比游戏表现，用快捷键切换布局。可选九款小组件，还能为每个任务栏指标单独配色。",
       longDescription:
-        "PrimeMonitor 是一款专为 Windows 10/11 设计的高性能、功耗感知型硬件监控工具。通过 LibreHardwareMonitorLib 实现 Ring-0 级内核传感器访问，集成不注入游戏进程的 RTSS Shared Memory V2 FPS 分析，采用按需驱动的多消费者架构以及加固的嵌入式 HTTP/WebSocket 服务器。具备创新的内存优化（ArrayPool）以消除垃圾回收卡顿，以及动态驱动管理以允许 GPU 进入低功耗 D3 睡眠状态。",
+        "在桌面、任务栏和网页上查看硬件读数。通过 RTSS 对比游戏帧时间，在 Prime HW Monitor 中查看传感器历史记录，并用快捷键切换多显示器布局。",
       features: [
         "实时 CPU、GPU、RAM、存储、网络、电池和 FPS 监控",
         "通过 RTSS 分析 FPS、帧时间、平均、最小、最大、1% low 与 0.1% low",
@@ -306,7 +306,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "版本 2.1.0 稳定版",
+        "版本 2.1.1 稳定版",
         "由 Maximus Prime Software 发行",
         "GPL v3 开源许可",
         "开箱即用支持 8 种语言",
