@@ -102,3 +102,8 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Match the capture window bounds at any rendered size (365 × 433 source). */
+img[src$="/products/primelens/cover.webp"]:not([data-carousel-thumb] img) {
+  clip-path: inset(0.6% 1% 0.4% 1.35% round 4.2% / 3.55%);
+}
