@@ -21,7 +21,7 @@ const carouselProjects = [
 const carouselItems = [...carouselProjects, ...carouselProjects, ...carouselProjects];
 ---
 
-<section class="relative overflow-hidden py-14">
+<section class="relative overflow-hidden pb-12 pt-6 lg:pt-8">
   <div class="mb-5 text-center px-4">
     <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("home.productLine")}</p>
     <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
@@ -76,8 +76,6 @@ const carouselItems = [...carouselProjects, ...carouselProjects, ...carouselProj
     viewport.scrollLeft = oneSetWidth;
     new ResizeObserver(() => { oneSetWidth = stride() * cardsPerSet; }).observe(track);
 
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-
     let last = performance.now();
     let remainder = 0;
     function autoScroll(now: number) {
@@ -87,7 +85,7 @@ const carouselItems = [...carouselProjects, ...carouselProjects, ...carouselProj
       if (!isDown && !viewport.matches(":has(:focus-visible)")) {
         if (viewport.scrollLeft >= oneSetWidth * 2) viewport.scrollLeft -= oneSetWidth;
         else if (viewport.scrollLeft < 8) viewport.scrollLeft += oneSetWidth;
-        if ((import.meta.env.DEV || !reduced.matches) && !viewport.matches(":hover")) {
+        if (!viewport.matches(":hover")) {
           remainder += elapsed * .048;
           const before = viewport.scrollLeft;
           viewport.scrollLeft += remainder;
