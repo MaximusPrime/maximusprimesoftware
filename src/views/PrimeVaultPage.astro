@@ -22,8 +22,8 @@ const project = getLocalizedProject("primevault", lang)!;
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== "primevault").slice(0, 3);
 
 const ASSET = "/products/primevault";
-const downloadUrl = "https://github.com/MaximusPrime/PrimeVault/releases";
-const repositoryUrl = "https://github.com/MaximusPrime/PrimeVault";
+const downloadUrl = project.downloadUrl ?? "https://github.com/MaximusPrime/PrimeVaultPersonalSafe/releases";
+const repositoryUrl = project.github ?? "https://github.com/MaximusPrime/PrimeVaultPersonalSafe";
 
 const highlightAccents = [
   "text-gold-300 bg-gold-500/10 ring-gold-500/25",

@@ -7,8 +7,8 @@ Professional English marketing site for **Maximus Prime Software**. Built for **
 Prime Vault is a local-first encrypted personal finance vault for Windows. It combines double-entry bookkeeping, multi-currency accounts, debt and recurring-payment tracking, rich reports, encrypted local storage, and optional client-side encrypted synchronization.
 
 - [Product page](https://maximusprimesoftware.pages.dev/projects/primevault/)
-- [Source code](https://github.com/MaximusPrime/PrimeVault)
-- [Releases](https://github.com/MaximusPrime/PrimeVault/releases)
+- [Source code](https://github.com/MaximusPrime/PrimeVaultPersonalSafe)
+- [Releases](https://github.com/MaximusPrime/PrimeVaultPersonalSafe/releases)
 
 ## Stack
 
@@ -60,7 +60,7 @@ Output: `dist/`
 
 | Setting | Value |
 |--------|--------|
-| Project name | `maximusprimesoftware` (matches `wrangler.jsonc`) |
+| Project name | `maximusprimesoftware-web` (matches `wrangler.jsonc`) |
 | Framework preset | Astro |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
@@ -68,7 +68,7 @@ Output: `dist/`
 
 ### First deploy
 
-1. Repo: [`MaximusPrime/maximusprimesoftware`](https://github.com/MaximusPrime/maximusprimesoftware)
+1. Repo: [`MaximusPrime/MaximusPrimeSoftware-Web`](https://github.com/MaximusPrime/MaximusPrimeSoftware-Web)
 2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** tab → **Connect to Git**
 3. Select the repo; apply the table above
 4. Live site: `https://maximusprimesoftware.pages.dev/`
@@ -79,7 +79,7 @@ Output: `dist/`
 
 ```bash
 npm run build
-npx wrangler pages deploy dist --project-name=maximusprimesoftware
+npx wrangler pages deploy dist --project-name=maximusprimesoftware-web
 ```
 
 ## Project structure
