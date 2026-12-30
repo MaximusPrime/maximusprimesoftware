@@ -6,7 +6,7 @@ Professional marketing site for **Maximus Prime Software**. Built with **Astro**
 
 Prime Vault is a local-first encrypted personal finance vault for Windows. It combines double-entry bookkeeping, multi-currency accounts, debt and recurring-payment tracking, rich reports, encrypted local storage, and optional client-side encrypted synchronization.
 
-- [Product page](https://maximusprime.github.io/MaximusPrimeSoftware-Web/projects/primevault/)
+- [Product page](https://maximusprime.github.io/projects/primevault/)
 - [Source code](https://github.com/MaximusPrime/PrimeVaultPersonalSafe)
 - [Releases](https://github.com/MaximusPrime/PrimeVaultPersonalSafe/releases)
 
@@ -60,8 +60,8 @@ Output: `dist/`
 
 Automatically built and deployed to GitHub Pages on every push to `main` via `.github/workflows/deploy.yml`:
 
-- Repo: [`MaximusPrime/MaximusPrimeSoftware-Web`](https://github.com/MaximusPrime/MaximusPrimeSoftware-Web)
-- Live site: `https://maximusprime.github.io/MaximusPrimeSoftware-Web/`
+- Repo: [`MaximusPrime/maximusprime.github.io`](https://github.com/MaximusPrime/maximusprime.github.io)
+- Live site: `https://maximusprime.github.io/`
 - Build command: `npm run build`
 - Output directory: `dist`
 

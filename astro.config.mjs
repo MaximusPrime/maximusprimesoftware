@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || "https://maximusprime.github.io",
-  base: process.env.PUBLIC_BASE_PATH || "/MaximusPrimeSoftware-Web",
+  base: process.env.PUBLIC_BASE_PATH || "/",
 
   vite: {
     plugins: [tailwindcss()]
