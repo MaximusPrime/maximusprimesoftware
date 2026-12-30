@@ -1,0 +1,44 @@
+
+  .hero-copy { container-type: inline-size; }
+  .hero-copy h1 {
+    font: 690 clamp(32px, 12cqi, 68px)/1.08 system-ui, sans-serif;
+    letter-spacing: -.065em;
+  }
+  .hero-copy h1:lang(en) { font-size: clamp(28px, 9.6cqi, 60px); }
+  .hero-description {
+    max-width: 48ch;
+    font: 400 clamp(16px, 1.4vw, 17px)/1.65 system-ui, sans-serif;
+    color: #aec0d8;
+    text-wrap: pretty;
+  }
+  .hero-logo img {
+    width: 93%;
+    max-width: 22.25rem;
+  }
+  .hero-logo {
+    animation: logo-drift 5.2s ease-in-out -1.3s infinite;
+  }
+  .hero-logo::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: calc(2rem + 2px);
+      padding: 2px;
+      pointer-events: none;
+      background: conic-gradient(from var(--hero-angle), transparent 0deg, #e9ad3838 42deg, #ffe3a0bc 66deg, transparent 108deg, transparent 190deg, #efb95470 236deg, transparent 288deg);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: hero-light 10s linear infinite;
+      transition: translate .5s;
+    }
+    .hero-logo:has(.group:hover)::after { translate: 0 -6px; }
+  @property --hero-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @keyframes hero-light { to { --hero-angle: 360deg; } }
+  @keyframes logo-drift {
+    0%, 100% { transform: translateY(10px); }
+    50% { transform: translateY(-10px); }
+  }

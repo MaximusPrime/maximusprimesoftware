@@ -1,0 +1,27 @@
+---
+const gradients = {
+  clipboard: '#8aeaff, #6eaeff 60%, #a5a2ff',
+  dictate: '#e3caff, #b99aff 60%, #a4adff',
+  lens: '#aacaff, #c2a3ff 60%, #edbaff',
+  translate: '#dbbcff, #aaaaff 60%, #89ddff',
+  monitor: '#90eaff, #99baff 60%, #bba4ff',
+  vault: '#ffebad, #facc72 60%, #efa646',
+};
+interface Props {
+  product: keyof typeof gradients;
+  title: string;
+  accent: string;
+  description: string;
+}
+const { product, title, accent, description } = Astro.props;
+---
+<h2 class="headline">{title}<br/><span style={{ '--colors': gradients[product] }}>{accent}</span></h2>
+<p class="intro-text">{description}</p>
+<style>
+  .headline, .intro-text { font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+  .headline { margin:25px 0; color:#f8fafc; font-size:clamp(42px,4.9vw,68px); font-weight:690; line-height:1.04; letter-spacing:-.065em; text-wrap:initial; }
+  .headline span { background:linear-gradient(110deg,var(--colors)); background-clip:text; color:transparent; }
+  .intro-text { font-size:17px; line-height:1.65; color:#aec0d8; max-width:46ch; }
+  @media(max-width:900px){.headline{font-size:clamp(36px,8.5vw,60px)}}
+  @media(max-width:480px){.intro-text{font-size:16px}}
+</style>

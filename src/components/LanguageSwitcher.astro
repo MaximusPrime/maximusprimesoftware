@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/^\/404\/?$/, "/");
 ---
 
 <div class="relative" data-lang-switcher>

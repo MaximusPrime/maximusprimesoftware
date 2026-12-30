@@ -22,6 +22,7 @@ const {
 
 const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
 const base = Astro.site?.href ?? site.url;
+const is404 = /^\/404\/?$/.test(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, base).toString();
 const ogImage = new URL(withBase(image), base).toString();
 const bare = stripLangFromPath(Astro.url.pathname);
@@ -35,13 +36,13 @@ const bare = stripLangFromPath(Astro.url.pathname);
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0a0e17" />
-    <link rel="canonical" href={canonical} />
+    {is404 ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {
-      !bare.startsWith("/projects/primevault/") && locales.map((code) => (
+      !is404 && !bare.startsWith("/projects/primevault/") && locales.map((code) => (
         <link rel="alternate" hreflang={htmlLang[code]} href={new URL(localePath(bare, code), base).toString()} />
       ))
     }
-    {!bare.startsWith("/projects/primevault/") && <link rel="alternate" hreflang="x-default" href={new URL(localePath(bare, defaultLang), base).toString()} />}
+    {!is404 && !bare.startsWith("/projects/primevault/") && <link rel="alternate" hreflang="x-default" href={new URL(localePath(bare, defaultLang), base).toString()} />}
     <link rel="icon" href={withBase("/favicon.ico?v=3")} sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon-32x32.png?v=3")} />
     <link rel="icon" type="image/png" sizes="192x192" href={withBase("/favicon-192x192.png?v=3")} />

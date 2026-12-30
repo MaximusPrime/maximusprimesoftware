@@ -1,33 +1,27 @@
 import type { Lang } from "./config";
-import type { ProductCopy } from "./clipboardprime-i18n";
 
-export function getPrimeLensCopy(lang: Lang): ProductCopy {
-  if (lang === "tr") {
-    return {
-      heroKicker: "Ekrandaki Metinleri Yerinde Çevirin",
-      heroSub: "Monitörünüzdeki veya aktif penceredeki metni yerel OCR ile algılayın; çeviriyi özgün ekran düzeninin üzerinde, tam yerinde görüntüleyin.",
-      windowsBtn: "Windows",
-      portableBtn: "Taşınabilir Sürüm (.exe)",
-      websiteBtn: "Ürün Dokümanları",
-      githubBtn: "GitHub Deposu",
-    };
-  }
-  if (lang === "zh") {
-    return {
-      heroKicker: "直接在屏幕原位翻译文本",
-      heroSub: "使用本地 OCR 识别显示器或活动窗口中的文字，并将译文直接覆盖在原始屏幕布局的对应位置。",
-      windowsBtn: "Windows",
-      portableBtn: "便携版 (.exe)",
-      websiteBtn: "产品文档",
-      githubBtn: "GitHub 源代码",
-    };
-  }
-  return {
-    heroKicker: "Translate On-Screen Text In Place",
-    heroSub: "Detect text on a monitor or active window with local OCR, then display the translation directly over its original position and layout.",
-    windowsBtn: "Windows",
-    portableBtn: "Portable Edition (.exe)",
-    websiteBtn: "Product Docs",
-    githubBtn: "GitHub Repository",
+export function getPrimeLensCopy(lang: Lang) {
+  return lang === "tr" ? {
+    heroKicker: "Çeviriyi metnin olduğu yerde okuyun.",
+    heroSub: "Bir uygulama menüsünü, hata mesajını veya belgedeki bir paragrafı seçin. PrimeLens çeviriyi doğrudan seçtiğiniz metnin üzerinde gösterir. Kopyalayıp başka bir pencereye geçmeniz gerekmez.",
+    websiteBtn: "Kullanım rehberi",
+    steps: [
+      ["Alanı seçin", "Ctrl + Alt + T ile çevirmek istediğiniz alanı çizin veya bir monitör seçin. Açık pencerenin tamamı için Ctrl + Alt + W tuşlarına basın."],
+      ["Orijinaliyle karşılaştırın", "Çeviriyi okurken boşluk tuşunu basılı tutun. Orijinal metni görürsünüz. Tuşu bıraktığınızda çeviri geri gelir."],
+      ["İstediğiniz kısmı alın", "Bir bölümü seçip Ctrl + C ile kopyalayın. Seçim yapmazsanız çevirinin tamamı kopyalanır. Esc ile ekranınıza dönün."],
+    ],
+    privacy: "PrimeLens yazıyı bilgisayarınızda tanır. Web çevirisinde tanınan metin ve dil bilgileri çeviri hizmetine gönderilir. Otomatik mod da yerel çeviri mümkün olmadığında web’e geçebilir. Özel belgeler için İngilizce ve Türkçe arasında çevrimdışı çeviriyi seçebilirsiniz.",
+    offline: "Tepsi simgesine çift tıklayarak ayarları açın. Hedef dili seçin, ardından gelişmiş ayarlarda OCR dilini ekrandaki metnin diline ayarlayın. Çevrimdışı modeller bölümünden İngilizce–Türkçe paketini indirip Bergamot çevrimdışı modunu seçin. İlk indirme için internet gerekir. Bu modda çeviri yapılamazsa metin web’e gönderilmez.",
+  } : {
+    heroKicker: "Read translations right where the text appears.",
+    heroSub: "Select a menu, an error message or a paragraph in a document. PrimeLens places the translation over the original text so you can keep reading without switching windows.",
+    websiteBtn: "Quick guide",
+    steps: [
+      ["Choose an area", "Press Ctrl + Alt + T to draw a rectangle or choose a monitor. Press Ctrl + Alt + W to translate the active window."],
+      ["Compare the original", "Hold the space bar to see the original text. Release it to return to the translation."],
+      ["Keep what you need", "Select a passage and press Ctrl + C to copy it. With nothing selected, you’ll copy the entire translation. Press Esc to close it."],
+    ],
+    privacy: "PrimeLens reads text on your computer. Web translation sends the extracted text and language settings to the translation service. Automatic mode can also use the web when local translation is unavailable. For private documents, choose offline translation between English and Turkish.",
+    offline: "Double-click the tray icon to open Settings. Choose the target language, then set the OCR language under Advanced settings to match the original. Install the English–Turkish pack under Offline models and select Bergamot · Offline. The initial download requires internet access. In this mode, failed translations never fall back to the web.",
   };
 }

@@ -15,6 +15,9 @@ export type PrimeMonitorCopy = {
   heroLine1: string;
   heroLine2: string;
   heroBody: string;
+  benefits: [string, string][];
+  guideTitle: string;
+  steps: [string, string][];
   trustGpl: string;
   trustPortable: string;
   trustPlatform: string;
@@ -76,6 +79,18 @@ export type PrimeMonitorCopy = {
 };
 
 const en: PrimeMonitorCopy = {
+  benefits: [
+    ["Watch temperatures", "Keep CPU and GPU temperatures in sight on your Windows taskbar."],
+    ["Spot stutters", "Check FPS and frame-time graphs to see when your game slowed down."],
+    ["Compare settings", "Compare sessions before and after changing your graphics settings."],
+    ["Check your phone", "Follow live readings on a phone or tablet on the same network without minimizing your game."],
+  ],
+  guideTitle: "Choose what appears on your taskbar",
+  steps: [
+    ["Pick your readings", "Open Settings → Monitor Items and choose the taskbar tab. Select readings such as CPU temperature and memory usage."],
+    ["Set the order", "Move your most useful readings to the top. The main panel and web dashboard can each show a different set."],
+    ["Choose a position", "In Settings → Taskbar, pick a monitor and position. Your readings stay visible when you hide the main panel."],
+  ],
   navAria: "PrimeMonitor sections",
   navFeatures: "Features",
   navHud: "Game HUDs",
@@ -204,7 +219,6 @@ const en: PrimeMonitorCopy = {
     g36: "Taskbar menu · Light Theme Mode and Item colors",
     g37: "Taskbar layout, display and colors",
     g38: "Notifications, fullscreen exceptions and quiet hours",
-    g01: "Main hardware panel",
     g03: "Transparent taskbar metrics",
     g06: "CPU radial widget",
     g07: "GPU radial widget",
@@ -291,7 +305,7 @@ const en: PrimeMonitorCopy = {
     },
     {
       q: "Can I monitor from my phone?",
-      a: "Yes. Enable the optional web server and open the local address from a phone or tablet on the network. Configure a password before exposing it beyond localhost.",
+      a: "In Settings → Web Display, set a password, enable Listen on all interfaces and select Apply. Open the displayed address on your phone. Use a trusted private network because the connection is unencrypted.",
     },
   ],
   ctaTitle: "See the machine behind the experience.",
@@ -301,6 +315,18 @@ const en: PrimeMonitorCopy = {
 };
 
 const tr: PrimeMonitorCopy = {
+  benefits: [
+    ["Sıcaklıkları izleyin", "İşlemci ve ekran kartı sıcaklıklarını görev çubuğundan takip edin."],
+    ["Takılmaları inceleyin", "FPS ve kare süresi grafiklerinde oyunun hangi anlarda yavaşladığını görün."],
+    ["Ayarları karşılaştırın", "Grafik ayarlarını değiştirmeden önceki ve sonraki oyun oturumlarını karşılaştırın."],
+    ["Telefondan takip edin", "Oyunu küçültmeden canlı değerleri aynı ağdaki telefon veya tabletinizden izleyin."],
+  ],
+  guideTitle: "Görev çubuğunuzda hangi değerleri görmek istersiniz?",
+  steps: [
+    ["Ölçümleri seçin", "Ayarlar → İzleme Öğeleri bölümünde görev çubuğu sekmesini açın. İşlemci sıcaklığı ve bellek kullanımı gibi değerleri seçin."],
+    ["Sırayı belirleyin", "En sık baktığınız değerleri başa taşıyın. Ana panelde ve web ekranında farklı ölçümler gösterebilirsiniz."],
+    ["Konumu ayarlayın", "Ayarlar → Görev Çubuğu bölümünde monitörü ve konumu seçin. Ana paneli gizlediğinizde de ölçümler görünür kalır."],
+  ],
   navAria: "PrimeMonitor bölümleri",
   navFeatures: "Özellikler",
   navHud: "Oyun HUD",
@@ -413,7 +439,7 @@ const tr: PrimeMonitorCopy = {
   galleryBody: "Görseli büyütmek için bir kategori seçip ekran görüntüsüne tıklayın. Sensör değerleri, hız testi ve benchmark sonuçları örnek veriler içerir.",
   filterAll: "Tümü",
   filterPanels: "Paneller",
-  filterWidgets: "Widget’lar",
+  filterWidgets: "Widgetler",
   filterSettings: "Ayarlar",
   filterWeb: "Web ve araçlar",
   filterMenus: "Menüler",
@@ -429,7 +455,6 @@ const tr: PrimeMonitorCopy = {
     g36: "Görev çubuğu menüsü · Açık tema ve öğe renkleri",
     g37: "Görev çubuğu düzeni, ekran seçimi ve renkler",
     g38: "Bildirimler, tam ekran istisnaları ve sessiz saatler",
-    g01: "Ana donanım paneli",
     g03: "Şeffaf görev çubuğu metrikleri",
     g06: "CPU radyal widget’ı",
     g07: "GPU radyal widget’ı",
@@ -516,7 +541,7 @@ const tr: PrimeMonitorCopy = {
     },
     {
       q: "Telefondan izleyebilir miyim?",
-      a: "Evet. İsteğe bağlı web sunucusunu açın ve ağdaki telefon veya tabletle yerel adresi açın. Localhost dışına açmadan önce parola yapılandırın.",
+      a: "Web ekranı ayarlarında parola belirleyin, tüm ağ arayüzlerinde dinlemeyi etkinleştirin ve değişiklikleri uygulayın. Gösterilen adresi telefonunuzda açın. Bağlantı şifrelenmediği için bu özelliği yalnızca güvendiğiniz özel ağlarda kullanın.",
     },
   ],
   ctaTitle: "Deneyimin arkasındaki makineyi görün.",
@@ -525,224 +550,8 @@ const tr: PrimeMonitorCopy = {
   close: "Kapat",
 };
 
-const zh: PrimeMonitorCopy = {
-  navAria: "PrimeMonitor 章节",
-  navFeatures: "功能",
-  navHud: "游戏 HUD",
-  navGallery: "图库",
-  navStart: "开始使用",
-  navFaq: "常见问题",
-  download: "下载",
-  downloadWindows: "下载 Windows 版",
-  viewSource: "查看源码",
-  badge: "免费开源",
-  heroLine1: "硬件状态一目了然。",
-  heroLine2: "每帧表现清晰可见。",
-  heroBody: "在任务栏查看温度，在游戏中跟踪帧时间，结束后对比多次测试结果。使用快捷键即可切换桌面布局。",
-  trustGpl: "GPL v3",
-  trustPortable: "便携",
-  trustPlatform: "Windows 10/11 x64",
-  heroShotAlt: "PrimeMonitor 纵向主硬件面板",
-  heroCard1Title: "按需传感器",
-  heroCard1Body: "仅轮询活动界面所需的指标",
-  heroCard2Title: "RTSS Shared Memory V2",
-  heroCard2Body: "不向游戏进程注入代码",
-  highlightsAria: "核心优势",
-  highlights: [
-    {
-      title: "校验过的测量",
-      body: "语义化传感器选择、标准单位、物理范围检查与最后有效值保护，避免短暂驱动噪声变成误导性界面读数。",
-    },
-    {
-      title: "专业 FPS 分析",
-      body: "通过 RTSS 读取 FPS 与帧节奏且不注入游戏，并保存包含平均、最小、1%/0.1% low、硬件摘要、对比和导出的可重复会话。",
-    },
-    {
-      title: "受密码保护的网页面板",
-      body: "在局域网将选定指标流式传输到手机、平板与浏览器，支持密码保护、限流、CSP 头与恒定时间密码比较。",
-    },
-  ],
-  featuresEyebrow: "一个应用，多种界面",
-  featuresTitle: "围绕你的监控方式构建",
-  featuresBody: "从始终可见的任务栏条带到深度历史分析，每个界面共享同一高效的硬件生产者与视觉系统。",
-  surfaces: [
-    {
-      title: "主面板与任务栏",
-      body: "选择横向或纵向面板，指定显示器，并为任务栏中每个指标的标签和数值单独配色。",
-    },
-    {
-      title: "桌面与游戏小组件",
-      body: "九款小组件包括系统活动、网络与延迟、CPU 和 GPU 仪表、两款时钟、日历以及两款游戏浮窗。",
-    },
-    {
-      title: "基准测试会话与报告",
-      body: "运行命名且经过校验的游戏片段，记录帧统计与硬件摘要，与上一会话比较，并导出 CSV 或简明报告。",
-    },
-    {
-      title: "快捷键工作区配置",
-      body: "通过一个快捷键打开保存的面板、小组件、基准测试会话和 Prime HW Monitor 组合，并恢复显示器感知位置与行为。",
-    },
-    {
-      title: "18 套主题与实时编辑器",
-      body: "实时预览下编辑颜色、字体、尺寸、间距、边框、透明度与任务栏呈现。主题感知的面板与 Web 界面保持一致。",
-    },
-    {
-      title: "历史与诊断",
-      body: "对比过去 1 小时、24 小时或 7 天的温度、负载、功耗、频率和帧率数据，并导出 CSV。",
-    },
-    {
-      title: "网络工具与 Web 界面",
-      body: "分别查看每日上传和下载量。计数器在本地午夜归零，也可从流量历史菜单手动重置，全天记录仍会保留。",
-    },
-    {
-      title: "可审计的数据来源",
-      body: "多语言数据来源页说明每个指标的来源、单位、聚合、校验、新鲜度与 RTSS 行为。",
-    },
-    {
-      title: "Prime HW Monitor",
-      body: "搜索传感器，在同一图表中对比两个相同单位的读数，或将读数固定到面板。支持 CSV 记录。",
-    },
-  ],
-  hudEyebrow: "游戏小组件",
-  previewNote: "截图来自当前开发版本，已发布版本的菜单可能略有不同。",
-  hudTitle: "两种游戏性能视图",
-  hudBody: "使用 Game 1 对比本次游戏的各项统计，或用 Game 2 同时查看硬件负载和 FPS 变化。截图使用示例数据。",
-  hud1Caption: "Game 1 · 会话统计",
-  hud2Caption: "Game 2 · FPS 曲线与帧时间",
-  hudPoints: [
-    { title: "Game 1", body: "对比当前 FPS、平均值、最低值、最高值、1% Low 和 0.1% Low。" },
-    { title: "Game 2", body: "四行显示 CPU、GPU、内存和显存，底部曲线记录最近 60 次 FPS 采样。" },
-    { title: "按需启动 RTSS", body: "需要 FPS 数据时会启动 RTSS。退出游戏后，实时帧率和帧时间会清空。" },
-  ],
-  archEyebrow: "精度与空闲效率",
-  archTitle: "一条校验过的按需流水线",
-  archBody: "每个界面消费同一套标准化测量状态，而不是各自创建轮询或换算逻辑。",
-  archSteps: [
-    {
-      title: "活动界面声明需求",
-      body: "面板、小组件、任务栏与 Web 会话请求确切的指标键。",
-    },
-    {
-      title: "选择、规范化、校验",
-      body: "按语义选择可信传感器，转换到标准单位，做范围检查，并保护免受无效瞬态影响。",
-    },
-    {
-      title: "一份快照向外分发",
-      body: "本地界面与授权 WebSocket 客户端使用同一校验状态；未使用的源组保持休眠。",
-    },
-  ],
-  galleryEyebrow: "真实应用截图",
-  galleryTitle: "探索 PrimeMonitor",
-  galleryBody: "选择分类并点击截图放大。传感器读数、网速和基准测试结果包含示例数据。",
-  filterAll: "全部",
-  filterPanels: "面板",
-  filterWidgets: "小组件",
-  filterSettings: "设置",
-  filterWeb: "Web 与工具",
-  filterMenus: "菜单",
-  updateTitle: "2.2.2 版本更新",
-  updates: [
-    "自适应亮度在深色 Windows 主题下于后台线程采样任务栏背景，采用独立阈值防止闪烁，并在隐藏或全屏时自动暂停。",
-    "任务栏面板背景可在菜单或设置中切换，在浅色或明亮任务栏上自动启用，并支持 0% 不透明度与清晰文字。",
-    "应用内“更新并重启”会下载匹配的安装包，安装前校验文件大小与 SHA-256，并在“关于”页面支持可选每日检查。",
-  ],
-  galleryCaptions: {
-    g34: "主面板和系统托盘菜单",
-    g35: "更多 · 基准测试和系统工具",
-    g36: "任务栏菜单 · 浅色模式和指标颜色",
-    g37: "任务栏布局、显示器和颜色",
-    g38: "通知、全屏例外和静默时段",
-    g01: "主硬件面板",
-    g03: "透明任务栏指标",
-    g06: "CPU 环形小组件",
-    g07: "GPU 环形小组件",
-    g11: "Game 1 · 会话统计",
-    g12: "Game 2 · FPS 曲线与帧时间",
-    g32: "网络测速",
-    g33: "Lively Wallpaper 集成",
-    g13: "主题与颜色编辑器",
-    g14: "监控项目设置",
-    g17: "监控历史与性能图表",
-    g18: "远程 Web 仪表盘",
-    g19: "Prime HW Monitor — 可搜索的详细传感器目录",
-    g20: "系统摘要与高资源占用进程小组件",
-    g25: "网络与延迟 · 上传和下载曲线",
-    g21: "极简时钟小组件",
-    g22: "月历小组件",
-    g24: "数字时钟小组件",
-    g29: "基准测试会话——引导式测量、历史、对比与导出",
-    g30: "工作区配置——快捷键、所选界面、行为与多显示器布局编辑",
-    g31: "系统设置——RTSS、基准测试会话、Prime HW Monitor 与无障碍缩放",
-  },
-  startEyebrow: "几分钟即可就绪",
-  startTitle: "系统要求与快速开始",
-  requirementsTitle: "系统要求",
-  requirements: [
-    "Windows 10 1809 或更高版本，或 Windows 11（64 位）",
-    "自包含版本无需单独安装 .NET",
-    "RTSS 可选——仅 FPS 指标需要",
-    "启动时需授予管理员权限",
-  ],
-  requirementsNote: "核心硬件监控、小组件、历史、任务栏指标与网络工具无需 RTSS 即可工作。",
-  quickStartTitle: "快速开始",
-  quickStart: [
-    { title: "下载", body: "从 GitHub Releases 选择安装程序或便携版 ZIP。" },
-    { title: "安装或解压运行", body: "运行安装程序，或将 ZIP 完整解压到可写文件夹，再运行 PrimeMonitor.exe。" },
-    { title: "选择界面", body: "右键点击面板或托盘图标，在设置 → 监控项目中分别选择面板、任务栏和网页的指标。" },
-    { title: "可选：连接 RTSS", body: "需要 FPS 与帧时间指标时安装 RTSS。" },
-  ],
-  latestRelease: "最新版本",
-  userGuide: "用户指南（英文）",
-  releaseNotes: "发布说明",
-  securityEyebrow: "本地优先且开放",
-  securityTitle: "由你控制暴露内容",
-  securityBody: "监控在本机运行。如需用手机访问，请设置密码并使用可信的专用网络。HTTP 流量未经加密。",
 
-  securityTags: ["密码保护的远程访问", "限流与 CSP", "可审计源码", "本地硬件监控"],
-  faqEyebrow: "常见问题",
-  faqTitle: "FAQ",
-  faq: [
-    {
-      q: "右键菜单有哪些快捷操作？",
-      a: "右键点击主面板或托盘图标即可打开监控项目、工作区或设置。在更多 → 基准测试会话中对比测试结果。右键点击任务栏上的读数可调整浅色模式和指标颜色。",
-    },
-    {
-      q: "如何在游戏中保留关键警报？",
-      a: "在设置 → 通知中启用硬件警报，并允许全屏时显示关键警报。还可单独关闭普通通知或设置静默时段。",
-    },
-    { q: "可以迁移设置吗？", a: "在设置 → 系统中导出 .pmsettings 文件，再在另一台电脑上导入。请单独保存自定义主题和历史记录。目标设备的网页密码保持不变。" },
-    {
-      q: "PrimeMonitor 免费吗？",
-      a: "是。PrimeMonitor 是在 GNU GPL v3 许可下分发的免费开源软件。",
-    },
-    {
-      q: "必须安装 RTSS 吗？",
-      a: "仅 FPS 与帧时间统计需要。硬件传感器、小组件、任务栏、历史、测速等工具不依赖 RTSS。",
-    },
-    {
-      q: "FPS 监控会向游戏注入代码吗？",
-      a: "不会。PrimeMonitor 读取 RTSS 通过 Shared Memory V2 发布的数据。兼容性仍取决于游戏、RTSS 与反作弊环境。",
-    },
-    {
-      q: "能与 MSI Afterburner 一起用吗？",
-      a: "可以。两者可同时读取同一 RTSS 共享内存 FPS 流。Afterburner 可继续超频与风扇控制；PrimeMonitor 不会修改这些设置。",
-    },
-    {
-      q: "全屏游戏时小组件为什么消失？",
-      a: "小组件是标准 Windows 桌面窗口。窗口化与无边框全屏支持置顶；独占全屏无法在游戏上方显示标准小组件。",
-    },
-    {
-      q: "能用手机监控吗？",
-      a: "可以。启用可选 Web 服务器，用局域网内手机或平板打开本地地址。在暴露到 localhost 之外前请配置密码。",
-    },
-  ],
-  ctaTitle: "看见体验背后的机器。",
-  ctaBody: "下载 PrimeMonitor，选择你需要的界面，让监控为你所用。",
-  ctaDownload: "下载最新版本",
-  close: "关闭",
-};
-
-const byLang: Record<Lang, PrimeMonitorCopy> = { en, tr, zh };
+const byLang: Record<Lang, PrimeMonitorCopy> = { en, tr };
 
 export function getPrimeMonitorCopy(lang: Lang): PrimeMonitorCopy {
   return byLang[lang] ?? en;

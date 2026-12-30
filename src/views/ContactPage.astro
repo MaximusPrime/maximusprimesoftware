@@ -14,70 +14,105 @@ const t = useTranslations(lang);
 
 <BaseLayout title={t("contact.title")} description={t("contact.metaDesc")} lang={lang}>
   <section class="mx-auto max-w-6xl px-4 pb-8 pt-14 sm:px-6">
-    <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("contact.kicker")}</p>
-    <h1 class="mt-2 font-display text-4xl font-semibold text-white sm:text-5xl">{t("contact.title")}</h1>
-    <p class="mt-4 max-w-2xl text-base leading-relaxed text-steel-400">{t("contact.body")}</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("contact.kicker")}</p>
+      <span class="h-1 w-1 rounded-full bg-gold-500/45" aria-hidden="true"></span>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-gold-500/25 bg-gold-500/[0.08] px-3 py-1 text-xs font-medium tracking-wide text-gold-300">
+        <svg class="h-3.5 w-3.5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
+          <circle cx="12" cy="11" r="2.2" />
+        </svg>
+        {t("about.location")}
+      </span>
+    </div>
+    <h1 class="mt-3 font-display text-4xl font-semibold text-white sm:text-5xl">{t("contact.title")}</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-relaxed text-steel-300">{t("contact.body")}</p>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-    <div class="grid gap-5 md:grid-cols-2">
-      <a href={`mailto:${site.email}`} class="group relative min-w-0 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.055] to-navy-900/30 p-7 transition duration-300 hover:-translate-y-1 hover:border-gold-500/35 hover:shadow-[0_18px_50px_rgba(212,175,55,0.12)] sm:p-8">
-        <div class="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-gold-500/[0.07] blur-3xl transition group-hover:bg-gold-500/[0.12]" aria-hidden="true"></div>
-        <div class="absolute inset-x-7 top-0 h-px bg-gradient-to-r from-gold-400/60 to-transparent sm:inset-x-8" aria-hidden="true"></div>
+  <section class="mx-auto max-w-6xl px-4 pb-20 pt-2 sm:px-6">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <!-- Email Card (AboutPage card style) -->
+      <a
+        href={`mailto:${site.email}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group relative min-w-0 overflow-hidden rounded-3xl glass gold-border p-8 transition-all duration-300 hover:border-gold-500/35 hover:shadow-[0_16px_40px_rgba(212,175,55,0.12)]"
+      >
+        <div class="pointer-events-none absolute -top-12 right-0 h-28 w-28 rounded-full bg-gold-500/10 blur-2xl" aria-hidden="true"></div>
         <div class="relative flex h-full flex-col">
-          <div class="flex items-center justify-between gap-4">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-gold-500/25 bg-gold-500/10 text-gold-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16v12H4z" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-500/25 bg-gold-500/10 text-gold-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16v12H4z" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
             </span>
-            <span class="text-lg text-white/20 transition group-hover:translate-x-1 group-hover:text-gold-300">↗</span>
+            <span class="text-base text-white/25 transition group-hover:translate-x-0.5 group-hover:text-gold-300" aria-hidden="true">↗</span>
           </div>
-          <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-gold-500">{t("contact.email")}</p>
-          <p class="mt-3 break-all font-display text-xl font-semibold text-white transition group-hover:text-gold-300 sm:text-2xl">{site.email}</p>
-          <p class="mt-3 flex-1 text-sm leading-6 text-steel-400">{t("contact.emailBody")}</p>
-          <p class="mt-7 text-sm font-semibold text-gold-400">{t("contact.send")}</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{t("contact.email")}</p>
+          <p class="mt-2 break-all font-display text-xl font-semibold text-white transition group-hover:text-gold-300 sm:text-2xl">
+            {site.email}
+          </p>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-steel-300 sm:text-base">{t("contact.emailBody")}</p>
+          <p class="mt-7 text-sm font-semibold text-gold-400 transition group-hover:text-gold-300">{t("contact.send")}</p>
         </div>
       </a>
 
-      <a href={site.github} target="_blank" rel="noopener noreferrer" class="group relative min-w-0 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.055] to-navy-900/30 p-7 transition duration-300 hover:-translate-y-1 hover:border-gold-500/35 hover:shadow-[0_18px_50px_rgba(212,175,55,0.12)] sm:p-8">
-        <div class="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-gold-500/[0.07] blur-3xl transition group-hover:bg-gold-500/[0.12]" aria-hidden="true"></div>
-        <div class="absolute inset-x-7 top-0 h-px bg-gradient-to-r from-gold-400/60 to-transparent sm:inset-x-8" aria-hidden="true"></div>
+      <!-- GitHub Card (AboutPage card style) -->
+      <a
+        href={site.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group relative min-w-0 overflow-hidden rounded-3xl glass gold-border p-8 transition-all duration-300 hover:border-gold-500/35 hover:shadow-[0_16px_40px_rgba(212,175,55,0.12)]"
+      >
+        <div class="pointer-events-none absolute -top-12 right-0 h-28 w-28 rounded-full bg-gold-500/10 blur-2xl" aria-hidden="true"></div>
         <div class="relative flex h-full flex-col">
-          <div class="flex items-center justify-between gap-4">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-gold-500/25 bg-gold-500/10 text-gold-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-500/25 bg-gold-500/10 text-gold-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+              </svg>
             </span>
-            <span class="text-lg text-white/20 transition group-hover:translate-x-1 group-hover:text-gold-300">↗</span>
+            <span class="text-base text-white/25 transition group-hover:translate-x-0.5 group-hover:text-gold-300" aria-hidden="true">↗</span>
           </div>
-          <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-gold-500">GitHub</p>
-          <p class="mt-3 break-words font-display text-xl font-semibold text-white transition group-hover:text-gold-300 sm:text-2xl">@{site.githubHandle}</p>
-          <p class="mt-3 flex-1 text-sm leading-6 text-steel-400">{t("contact.githubBody")}</p>
-          <p class="mt-7 text-sm font-semibold text-gold-400">{t("contact.open")}</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">GitHub</p>
+          <p class="mt-2 font-display text-xl font-semibold text-white transition group-hover:text-gold-300 sm:text-2xl">
+            {t("contact.githubTitle")}
+          </p>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-steel-300 sm:text-base">{t("contact.githubBody")}</p>
+          <p class="mt-7 text-sm font-semibold text-gold-400 transition group-hover:text-gold-300">{t("contact.open")}</p>
         </div>
       </a>
     </div>
 
-    <div class="mt-5">
-      <a href={site.founder.github} target="_blank" rel="noopener noreferrer" class="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-white/[0.045] to-transparent p-6 transition duration-300 hover:border-gold-500/30 hover:bg-white/[0.05] sm:flex-row sm:items-center sm:justify-between">
-        <div class="absolute inset-y-5 left-0 w-px bg-gold-400/70" aria-hidden="true"></div>
+    <!-- Studio & Founder Identity Card (AboutPage top card style) -->
+    <div class="mt-6 relative overflow-hidden rounded-3xl border border-gold-500/20 bg-gradient-to-br from-navy-800/80 via-navy-900 to-navy-950 p-6 sm:px-8 sm:py-7">
+      <div class="pointer-events-none absolute -right-14 top-0 h-36 w-36 rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true"></div>
+      <div class="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div class="flex items-center gap-4">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold-500/20 bg-gold-500/[0.08] font-display text-sm font-semibold text-gold-300">MP</span>
+          <img
+            src={withBase("/logo.png")}
+            alt="Maximus Prime Software"
+            class="h-14 w-14 shrink-0 rounded-2xl object-cover ring-1 ring-gold-500/35 shadow-[0_0_28px_rgba(212,175,55,0.2)]"
+            width="56"
+            height="56"
+            loading="lazy"
+          />
           <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-steel-500">{t("contact.founder")}</p>
-          <p class="mt-2 font-display text-lg font-semibold text-white transition group-hover:text-gold-300">{site.founder.name}</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{t("contact.founder")}</p>
+            <p class="mt-1 font-display text-lg font-semibold text-white sm:text-xl">
+              {site.founder.name} <span class="font-sans text-sm font-normal text-steel-400">· {t("about.role")}</span>
+            </p>
           </div>
         </div>
-        <p class="mt-4 text-sm text-steel-400 sm:mt-0">@{site.founder.githubHandle} <span class="ml-2 text-gold-400">↗</span></p>
-      </a>
-    </div>
-
-    <div class="mt-8 rounded-2xl border border-white/10 bg-navy-900/40 px-6 py-5 text-sm leading-6 text-steel-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
-      {t("contact.note")}
-    </div>
-
-    <div class="mt-14 flex flex-col items-center text-center">
-      <img src={withBase("/logo.png")} alt="Maximus Prime Software" class="h-20 w-20 rounded-2xl object-cover ring-1 ring-gold-500/35 shadow-[0_0_35px_rgba(212,175,55,0.18)]" width="80" height="80" loading="lazy" />
-      <p class="mt-5 font-display text-xl font-semibold tracking-wide text-white">Maximus Prime Software</p>
-      <div class="mt-3 h-px w-16 bg-gold-400/70" aria-hidden="true"></div>
+        <div class="flex items-center gap-2 text-sm text-gold-300">
+          <svg class="h-4 w-4 shrink-0 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span>{t("about.location")}</span>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

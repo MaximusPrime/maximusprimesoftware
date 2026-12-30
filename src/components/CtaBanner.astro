@@ -5,8 +5,10 @@ import { localePath, useTranslations } from "../i18n/utils";
 
 interface Props {
   lang?: Lang;
+  studio?: boolean;
 }
 
+const { studio = false } = Astro.props;
 const lang = Astro.props.lang ?? "en";
 const t = useTranslations(lang);
 ---
@@ -16,19 +18,19 @@ const t = useTranslations(lang);
     <div class="pointer-events-none absolute -left-20 top-0 h-48 w-48 rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -right-16 bottom-0 h-40 w-40 rounded-full bg-accent-blue/15 blur-3xl" aria-hidden="true"></div>
 
-    <p class="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("cta.kicker")}</p>
+    <p class="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t(studio ? "home.identityKicker" : "cta.kicker")}</p>
     <h2 class="font-display text-2xl font-semibold text-white sm:text-3xl">
-      {t("cta.title")}
+      {t(studio ? "home.identityTitle" : "cta.title")}
     </h2>
     <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-steel-400 sm:text-base">
-      {t("cta.body")}
+      {t(studio ? "home.identityBody" : "cta.body")}
     </p>
     <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
       <a
-        href={localePath("/projects", lang)}
+        href={localePath(studio ? "/about" : "/projects", lang)}
         class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 px-5 py-3 text-sm font-semibold text-navy-950 shadow-[0_8px_30px_rgba(212,175,55,0.25)] transition hover:brightness-110"
       >
-        {t("cta.browse")}
+        {t(studio ? "home.identityCta" : "cta.browse")}
         <span aria-hidden="true">→</span>
       </a>
       <a
@@ -37,7 +39,7 @@ const t = useTranslations(lang);
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold-500/30 hover:bg-white/10"
       >
-        {t("cta.github")}
+        {studio ? "GitHub ↗" : t("cta.github")}
       </a>
     </div>
   </div>

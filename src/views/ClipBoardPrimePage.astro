@@ -1,13 +1,13 @@
 ---
+import ProductHeroCopy from "../components/ProductHeroCopy.astro";
 /**
  * ClipBoardPrime product landing page for Maximus Prime Software main site
- * Fully localized via clipboardprime-i18n (en / tr / zh).
+ * Fully localized via clipboardprime-i18n (en / tr).
  */
+import ClipboardDemo from "../components/ClipboardDemo.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductGallery from "../components/ProductGallery.astro";
 import ProductFeatureGrid from "../components/ProductFeatureGrid.astro";
-import ProductControlGrid from "../components/ProductControlGrid.astro";
-import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
 import { getClipBoardPrimeCopy } from "../i18n/clipboardprime-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
@@ -19,14 +19,27 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const cp = getClipBoardPrimeCopy(lang);
+const copy = getClipBoardPrimeCopy(lang);
 const project = getLocalizedProject("clipboardprime", lang)!;
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== "clipboardprime").slice(0, 3);
 
 const ASSET = withBase("/products/clipboardprime");
-const repositoryUrl = project.github ?? "https://github.com/MaximusPrime/ClipBoardPrime";
-const websiteUrl = "https://MaximusPrime.github.io/ClipBoardPrime";
-
+const tr = lang === "tr";
+const release = `${project.github}/releases/download/v${project.version}`;
+const installer = `${release}/ClipBoardPrime.Setup.Recommended.${project.version}.exe`;
+const portable = `${release}/ClipBoardPrime.Portable.${project.version}.exe`;
+const benefitIcons = [
+  "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",
+  "M15 3l6 6-3 1-5 5v4L5 11h4l5-5zM9 15l-6 6",
+  "M4 3h16v11l-7 7H4zM13 21v-7h7M8 8h8M8 12h3",
+  "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2",
+];
+const sections = [
+  ["features", tr ? "Özellikler" : "Features"],
+  ["guide", copy.guideLabel],
+  ["gallery", tr ? "Galeri" : "Gallery"],
+  ["faq", tr ? "Sık sorulanlar" : "FAQ"],
+];
 ---
 
 <BaseLayout
@@ -41,177 +54,99 @@ const websiteUrl = "https://MaximusPrime.github.io/ClipBoardPrime";
       <a href={localePath("/projects", lang)} class="text-xs font-medium text-steel-500 transition hover:text-gold-300">
         {t("products.back")}
       </a>
-      <nav class="flex flex-wrap items-center gap-1 text-xs font-medium text-steel-400 sm:gap-2" aria-label="ClipBoardPrime navigation">
-        <a href="#features" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Özellikler" : lang === "zh" ? "功能" : "Features"}</a>
-        <a href="#shortcuts" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Kısayollar" : lang === "zh" ? "快捷键" : "Shortcuts"}</a>
-        <a href="#security" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Güvenlik" : lang === "zh" ? "安全" : "Security"}</a>
-        <a href="#gallery" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Ekran Görüntüleri" : lang === "zh" ? "截图" : "Gallery"}</a>
+      <nav class="hidden items-center gap-5 text-xs text-steel-300 md:flex" aria-label="ClipBoardPrime">
+        {sections.map(([id, label]) => <a href={"#" + id} class="hover:text-blue-200">{label}</a>)}
       </nav>
-      <div class="flex items-center gap-2">
-        <a
-          href={repositoryUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 px-3 py-1.5 text-xs font-semibold text-navy-950 transition hover:brightness-110"
-        >
-          GitHub ↗
-        </a>
-      </div>
     </div>
   </div>
 
-  <!-- Hero Header -->
-  <section class="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24 text-center">
-    <div class="relative inline-block">
-      <div class="absolute -inset-6 rounded-full bg-sky-500/10 blur-2xl" aria-hidden="true"></div>
-      <img
-        src={`${ASSET}/logo.webp`}
-        alt="ClipBoardPrime Logo"
-        class="relative mx-auto h-24 w-auto object-contain"
-        width="96"
-        height="96"
-        loading="eager"
-      />
-    </div>
-
-    <h1 class="mt-6 font-display text-4xl font-semibold tracking-tight text-white sm:text-6xl uppercase">
-      <span class="gold-text" lang="en">CLIPBOARD PRIME</span>
-    </h1>
-    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-sky-400 mt-2">
-      {lang === "tr" ? "Kompakt Pano ve Not Yöneticisi" : lang === "zh" ? "轻量剪贴板与笔记管理器" : "Compact Clipboard & Notes Manager"}
-    </p>
-    
-    <h2 class="mt-8 font-display text-2xl font-medium text-white sm:text-3xl max-w-xl mx-auto">
-      {cp.heroKicker}
-    </h2>
-    <p class="mt-4 max-w-xl text-base leading-relaxed text-steel-400 mx-auto sm:text-lg">
-      {cp.heroSub}
-    </p>
-
-    <div class="mt-10 flex flex-wrap justify-center gap-4">
-      <a
-        href={websiteUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2.5 rounded-xl border border-sky-400/40 bg-sky-500/15 px-6 py-3.5 text-sm font-semibold text-sky-200 shadow-[0_0_25px_rgba(14,165,233,0.2)] transition hover:bg-sky-500/25"
-      >
-        🌐 {cp.websiteBtn} →
-      </a>
-      <a
-        href={repositoryUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 px-6 py-3.5 text-sm font-semibold text-navy-950 shadow-[0_8px_30px_rgba(212,175,55,0.25)] transition hover:brightness-110"
-      >
-        {cp.githubBtn} ↗
-      </a>
-    </div>
-
-    <!-- Hero Mockup Window -->
-    <div class="mt-14 max-w-xl mx-auto overflow-hidden rounded-2xl border border-white/10 bg-navy-950/80 shadow-[0_25px_60px_-15px_rgba(14,165,233,0.2)]">
-      <div class="flex items-center justify-between border-b border-white/10 bg-navy-900/60 px-4 py-2 text-xs text-steel-400">
-        <div class="flex items-center gap-2">
-          <span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
-          <span class="h-2.5 w-2.5 rounded-full bg-yellow-500/80"></span>
-          <span class="h-2.5 w-2.5 rounded-full bg-green-500/80"></span>
-          <span class="ml-2 font-mono text-[11px] text-steel-400">ClipBoardPrime v1.0.7</span>
+  <section class="intro">
+    <div class="intro-grid">
+      <div class="min-w-0">
+        <div class="flex items-center gap-3">
+          <img src={project.logo} alt="" width="32" height="32" class="rounded-lg"/>
+          <h1 class="text-lg font-semibold tracking-tight text-white">ClipBoard<span class="text-sky-300">Prime</span></h1>
+          <span class="rounded-full border border-sky-300/20 bg-sky-400/10 px-2 py-1 text-xs text-sky-200">v{project.version}</span>
         </div>
-        <span class="font-mono text-[10px] text-sky-400">Ctrl + Shift + V</span>
+        <ProductHeroCopy product="clipboard" title={copy.heroKicker} accent={copy.heroAccent} description={copy.heroSub} />
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm font-semibold">
+          <a href={installer} class="inline-flex items-center gap-2 rounded-xl bg-sky-300 px-4 py-3.5 text-navy-950 transition hover:bg-sky-200">
+            <svg width="16" height="16" viewBox="0 0 17 17" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm9 0h8v8H9zM0 9h8v8H0zm9 0h8v8H9z"/></svg>
+            {tr ? "Windows için indir" : "Download for Windows"}
+          </a>
+          <a href={project.github} target="_blank" rel="noopener noreferrer" class="py-3 text-sky-100 transition hover:text-sky-300">GitHub ↗</a>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-sky-200">
+          <a href={portable} class="hover:text-white">{tr ? "Taşınabilir sürüm" : "Portable edition"} ↓</a>
+          <a href="#gallery" class="hover:text-white">{tr ? "Galeri" : "Gallery"} →</a>
+          <a href="#guide" class="hover:text-white">{copy.guideLabel} →</a>
+        </div>
+        <p class="mt-5 text-xs text-steel-400">Windows 10 / 11 · x64 <span class="mx-2 text-steel-500">/</span> {tr ? "Ücretsiz ve açık kaynak" : "Free and open source"}</p>
       </div>
-      <img src={`${ASSET}/cover.webp`} alt="ClipBoardPrime Compact History Preview" class="w-full object-contain max-h-[420px]" />
-    </div>
-  </section>
-
-  <!-- Features Grid Section -->
-  <section id="features" class="border-t border-white/5 bg-navy-900/40 py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("products.kickerCapabilities")}</p>
-        <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
-          {lang === "tr" ? "Gelişmiş Pano & Not Yetenekleri" : lang === "zh" ? "高级剪贴板与笔记功能" : "Advanced Clipboard & Notes Features"}
-        </h2>
-      </div>
-
-      <ProductFeatureGrid features={project.features} accent="sky" />
-    </div>
-  </section>
-
-  <!-- Shortcuts Section -->
-  <section id="shortcuts" class="py-20 border-t border-white/5">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-sky-400">{t("products.kickerShortcuts")}</p>
-        <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
-          {lang === "tr" ? "Klavye Kısayolları ve Kontroller" : lang === "zh" ? "键盘快捷键与操作" : "Shortcuts & Keybindings"}
-        </h2>
-      </div>
-
-      <ProductControlGrid controls={project.controls} accent="sky" />
-    </div>
-  </section>
-
-  <!-- Security Section -->
-  <section id="security" class="py-20 border-t border-white/5 bg-navy-900/40">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("products.kickerSecurity")}</p>
-        <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
-          {lang === "tr" ? "Yerel-Öncelikli Güvenlik & Gizlilik" : lang === "zh" ? "本地优先安全与隐私" : "Local-First Security & Privacy"}
-        </h2>
-      </div>
-
-      <div class="mt-12 grid gap-6 sm:grid-cols-2">
-        <article class="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.055] to-navy-900/25 p-7 transition duration-300 hover:-translate-y-1 hover:border-sky-500/35 hover:shadow-[0_18px_50px_rgba(14,165,233,0.12)]">
-          <div class="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-sky-500/[0.08] blur-3xl transition group-hover:bg-sky-500/[0.14]" aria-hidden="true"></div>
-          <div class="relative mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-sky-500/25 bg-sky-500/10 text-sky-300">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3M6 10h12v10H6z" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <h3 class="relative mb-3 font-display text-xl font-semibold text-white">
-            {lang === "tr" ? "AES-256-GCM Şifreleme" : lang === "zh" ? "AES-256-GCM 加密" : "AES-256-GCM Encryption"}
-          </h3>
-          <p class="relative text-sm leading-6 text-steel-300">
-            {lang === "tr"
-              ? "SQLite içinde saklanan hassas metinler, notlar ve kimlik bilgileri AES-256-GCM ile şifrelenir; anahtar korumasında Windows DPAPI kullanılır."
-              : lang === "zh"
-              ? "SQLite 中的敏感文本、笔记和凭据使用 AES-256-GCM 加密，并通过 Windows DPAPI 保护密钥。"
-              : "Sensitive text, notes, and credentials stored in SQLite are encrypted with AES-256-GCM, with key protection provided by Windows DPAPI."}
-          </p>
-        </article>
-        <article class="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.055] to-navy-900/25 p-7 transition duration-300 hover:-translate-y-1 hover:border-gold-500/35 hover:shadow-[0_18px_50px_rgba(212,175,55,0.12)]">
-          <div class="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gold-500/[0.08] blur-3xl transition group-hover:bg-gold-500/[0.14]" aria-hidden="true"></div>
-          <div class="relative mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-gold-500/25 bg-gold-500/10 text-gold-300">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3zM9.5 12l1.7 1.7 3.6-3.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <h3 class="relative mb-3 font-display text-xl font-semibold text-white">
-            {lang === "tr" ? "Sıfır Bulut Telemetrisi" : lang === "zh" ? "零云端遥测" : "Zero Cloud Telemetry"}
-          </h3>
-          <p class="relative text-sm leading-6 text-steel-300">
-            {lang === "tr"
-              ? "ClipBoardPrime yerel öncelikli çalışır; analitik, izleme pikseli veya otomatik bulut senkronizasyonu kullanmaz. Şifreli `.cpbackup` dosyalarının dışa aktarılması yalnızca kullanıcı tarafından başlatılır."
-              : lang === "zh"
-              ? "ClipBoardPrime 采用本地优先设计，不使用分析、追踪像素或自动云同步；加密 `.cpbackup` 文件仅由用户主动导出。"
-              : "ClipBoardPrime is local-first and uses no analytics, tracking pixels, or automatic cloud sync. Encrypted `.cpbackup` exports are initiated only by the user."}
-          </p>
-        </article>
+      <div class="demo-stage">
+        <ClipboardDemo lang={lang} logo={project.logo} />
       </div>
     </div>
   </section>
 
-  <!-- Gallery Section -->
-  <section id="gallery" class="py-20 border-t border-white/5">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="text-center mb-12">
-        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">{t("products.kickerInterface")}</p>
-        <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
-          {t("products.galleryTitle")}
-        </h2>
-      </div>
+  <section id="features" class="panel">
+    <div class="wrap">
+      <h2 class="text-center">{tr ? "ClipBoardPrime ile neler yapabilirsiniz?" : "What can you do with ClipBoardPrime?"}</h2>
+      <ul class="mt-9 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        {copy.benefits.map(([title, description], index) => (
+          <li class="flex gap-3 lg:block">
+            <svg class="size-6 shrink-0 text-blue-300 lg:mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={benefitIcons[index]} />
+            </svg>
+            <div>
+              <h3 class="font-semibold leading-6 text-white">{title}</h3>
+              <p class="mt-1.5 text-sm leading-6 text-steel-300">{description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section id="guide">
+    <div class="wrap">
+      <p class="eyebrow">{copy.guideLabel}</p>
+      <h2>{copy.guideTitle}</h2>
+      <ol class="mt-8 grid gap-7 md:grid-cols-3">
+        {copy.steps.map(([keys,title,body]) => (
+          <li class="border-t border-white/10 pt-6">
+            <kbd class="rounded-md border border-blue-300/25 bg-blue-400/10 px-3 py-1.5 text-sm text-blue-200">{keys}</kbd>
+            <h3 class="mt-5 font-semibold text-white">{title}</h3>
+            <p class="mt-2 text-sm leading-6 text-steel-300">{body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="gallery" class="panel">
+    <div class="wrap">
+      <h2 class="mb-8 text-center">{tr ? "ClipBoardPrime ekranları" : "Inside ClipBoardPrime"}</h2>
       <ProductGallery name={project.name} cover={project.cover} gallery={project.gallery} lang={lang} />
     </div>
   </section>
 
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="mb-7 text-center">{tr ? "Sık sorulan sorular" : "Frequently asked questions"}</h2>
+      <div class="mx-auto max-w-3xl divide-y divide-white/10">
+        {copy.questions.map(([question, answer]) => (
+          <details class="py-5">
+            <summary class="cursor-pointer font-medium text-white hover:text-blue-200">{question}</summary>
+            <p class="body mt-3">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Other Projects -->
-  <section class="border-t border-white/5 bg-navy-900/40 py-16">
+  <section class="border-t border-white/5 py-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <h3 class="font-display text-xl font-semibold text-white mb-8 text-center sm:text-2xl">
         {t("products.otherApps")}
@@ -238,3 +173,21 @@ const websiteUrl = "https://MaximusPrime.github.io/ClipBoardPrime";
     </div>
   </section>
 </BaseLayout>
+<style>
+  .intro { overflow:hidden; background:#080e19; }
+  .intro-grid { width:min(1136px,90%); margin:auto; display:grid; grid-template-columns:1.03fr 1fr; gap:6%; align-items:center; padding-block:clamp(76px,7vw,112px); }
+  .demo-stage { position:relative; isolation:isolate; min-width:0; }
+  @media(min-width:600px){.demo-stage{width:100%;justify-self:center;zoom:.93}}
+  .demo-stage::before,.demo-stage::after { content:""; position:absolute; z-index:-1; inset:-18% -12%; mask-image:radial-gradient(ellipse,#000 46%,transparent 72%); }
+  .demo-stage::before { background:radial-gradient(ellipse at 40% 42%,#155c9988,transparent 66%),radial-gradient(ellipse at 74% 68%,#4435a85c,transparent 55%); }
+  .demo-stage::after { background:radial-gradient(#8eb4ff55 1px,transparent 1px) 0 0 / 18px 18px; }
+  @media(max-width:940px){.intro-grid{grid-template-columns:1fr;gap:44px;max-width:530px;padding-block:48px}}
+
+
+  .wrap { width:min(100% - 2rem,69rem); margin:auto; padding-block:clamp(3rem,5vw,4rem); }
+  .panel { background:rgb(255 255 255 / .015); border-block:1px solid rgb(255 255 255 / .06); }
+  section[id] { scroll-margin-top:7rem; }
+  h2 { color:white; font-size:clamp(1.7rem,3vw,2.25rem); line-height:1.2; font-weight:600; letter-spacing:-.025em; text-wrap:balance; }
+  .body { color:#bdc4d1; line-height:1.75; }
+  .eyebrow { color:#bfdbfe; font-size:.85rem; margin-bottom:.75rem; font-weight:600; }
+</style>

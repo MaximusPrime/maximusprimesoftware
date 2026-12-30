@@ -20,7 +20,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
   primedictate: {
     tr: {
       category: "Verimlilik",
-      tagline: "Sahip olduğunuz donanımla hızlanan, gizlilik odaklı sistem geneli sesli dikte.",
+      tagline: "E-postalarınızı ve mesajlarınızı açık pencereye sesle yazın.",
       description:
         "Yerel CPU, NVIDIA CUDA ve Vulkan transkripsiyonu; isteğe bağlı bulut STT, bağımsız metin düzenleme, global kısayol ve güvenli yapıştırma sunan gizlilik odaklı Windows dikte çalışma alanı.",
       longDescription:
@@ -69,62 +69,13 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { label: "Kontrol merkezini aç", value: "Sistem tepsisi menüsü" },
       ],
     },
-    zh: {
-      category: "效率工具",
-      tagline: "利用现有硬件加速、注重隐私的 Windows 全局语音听写。",
-      description: "注重隐私的 Windows 听写工作区，支持本地 CPU、NVIDIA CUDA 与 Vulkan 转录，可选云端 STT、独立文本处理、全局快捷键和安全粘贴。",
-      longDescription: "PrimeDictate 可在 Windows 的任何应用中将语音转换为精炼文本。使用全局快捷键开始录音，通过内置 whisper.cpp Vulkan、NVIDIA CUDA 或高效 CPU 引擎在本地转录，再按需使用独立选择的 AI 模型润色，并在不破坏剪贴板的情况下粘贴回原应用。Groq、OpenAI 或 Gemini 云转录完全由用户选择，API 密钥由 Windows 凭据管理器保护。",
-      features: [
-        "全局快捷键：在任意 Windows 应用中使用可配置的切换式或按住说话式听写",
-        "本地加速：适用于兼容 AMD、Intel 和 NVIDIA GPU 的 SHA-256 验证 whisper.cpp Vulkan 运行时",
-        "灵活引擎：NVIDIA CUDA、本地多核 CPU，或可选的 Groq、OpenAI 与 Gemini 转录",
-        "转录与转录后润色的服务商和模型完全独立",
-        "本地规则润色，以及可选 Ollama、LM Studio、Gemini、Groq、OpenAI 与 Grok",
-        "安全恢复目标窗口，并可在粘贴后恢复原剪贴板",
-        "媒体工作流：支持分块、取消以及 TXT、SRT、VTT 和 JSON 导出的音视频转录",
-        "默认本地处理，云端回退必须获得明确许可",
-        "API 密钥由 Windows 凭据管理器保护",
-        "可关闭的本地可搜索转录历史",
-        "麦克风听写与媒体文件各自独立的文本润色开关与配置档案",
-        "实时听写期间可选自动静音 Windows 输出并在结束后恢复",
-        "系统托盘一键释放 CUDA/Vulkan 显存以便畅玩游戏",
-        "SHA-256 校验的应用内更新与可选每日更新通知",
-        "桌面控制：浮动录音控件、状态感知系统托盘菜单与开机启动集成",
-        "质量与诊断：自适应语音检测、脱敏轮转日志和隐私安全诊断包",
-      ],
-      capabilities: [
-        { title: "经过验证的 Vulkan 加速", description: "内置固定版本 whisper.cpp v1.9.2，对所有二进制文件执行 SHA-256 校验，并在使用前确认 Vulkan 后端与检测到的 GPU。" },
-        { title: "独立 AI 流水线", description: "将语音识别与文本润色分离，使每个阶段都可选用最合适的本地或云端服务与模型。" },
-        { title: "默认保护隐私", description: "除非用户选择云端 STT 或明确启用云端回退，否则音频始终在设备本地处理。" },
-        { title: "安全桌面自动化", description: "跟踪原始目标窗口；无法安全恢复焦点时不会粘贴，并可恢复先前剪贴板内容。" },
-        { title: "长媒体工作流", description: "通过重叠有界分块处理音视频，消除边界重复，并导出带时间轴的 SRT、VTT 与 JSON。" },
-        { title: "可靠 Windows 集成", description: "提供单实例、系统托盘、可选开机启动、安全设置以及便携版和安装版。" },
-      ],
-      highlights: ["版本 1.2.0", "CPU · CUDA · Vulkan", "本地优先隐私", "GPL-3.0"],
-      techTable: [
-        { label: "桌面界面", value: "Python 3.12 与 PySide6" },
-        { label: "AMD / 跨厂商 GPU", value: "whisper.cpp v1.9.2 + GGML Vulkan" },
-        { label: "NVIDIA GPU", value: "faster-whisper + CUDA / cuDNN" },
-        { label: "本地 CPU", value: "多核 int8 faster-whisper" },
-        { label: "云端 STT", value: "Groq、OpenAI Transcribe 与 Google Gemini Audio" },
-        { label: "凭据存储", value: "Windows 凭据管理器" },
-      ],
-      requirements: ["Windows 10 或 Windows 11（64 位）", "实时听写所需麦克风", "使用 CUDA 或 Vulkan 加速时需要最新兼容显卡驱动", "仅模型下载或可选云服务需要网络连接"],
-      distribution: ["包含已验证 Vulkan 运行时的 Windows 安装程序", "单文件 Windows 便携版", "通过 GitHub 提供源代码与发行文件"],
-      controls: [
-        { label: "开始 / 停止听写", value: "Ctrl + Alt + D（可配置）" },
-        { label: "录音方式", value: "切换或按住说话" },
-        { label: "粘贴结果", value: "自动或手动剪贴板流程" },
-        { label: "打开控制中心", value: "系统托盘菜单" },
-      ],
-    },
   },
   primemonitor: {
     tr: {
       category: "Sistem",
-      tagline: "Windows için akıcı donanım izleme ve ayrıntılı FPS analizi.",
+      tagline: "Windows’ta sıcaklıkları, FPS değerlerini ve sistem performansını izleyin.",
       description:
-        "CPU ve GPU kullanımını izleyin, oyun oturumlarını karşılaştırın ve tek kısayolla düzen değiştirin. Dokuz widget arasından seçim yapın, görev çubuğundaki her öğeyi ayrı renklendirin.",
+        "CPU ve GPU kullanımını izleyin, oyun oturumlarını karşılaştırın ve tek kısayolla düzen değiştirin. Sıcaklıkları ve bellek kullanımını görev çubuğundan takip edin.",
       longDescription:
         "PrimeMonitor ile donanım değerlerini masaüstünde, görev çubuğunda ve web ekranında izleyin. RTSS ile oyun oturumlarını karşılaştırın, Prime HW Monitor’de sensör geçmişini inceleyin ve ekran düzeninizi tek kısayolla değiştirin.",
       features: [
@@ -194,82 +145,12 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Yerel ağ üzerinden uzak kontrol paneli (http://PC-IP:port)",
       ],
     },
-    zh: {
-      category: "系统",
-      tagline: "面向 Windows 的高性能硬件监控与专业 FPS 分析。",
-      description:
-        "监控 CPU 和 GPU 使用率，对比游戏表现，用快捷键切换布局。可选九款小组件，还能为每个任务栏指标单独配色。",
-      longDescription:
-        "在桌面、任务栏和网页上查看硬件读数。通过 RTSS 对比游戏帧时间，在 Prime HW Monitor 中查看传感器历史记录，并用快捷键切换多显示器布局。",
-      features: [
-        "实时 CPU、GPU、RAM、存储、网络、电池和 FPS 监控",
-        "通过 RTSS 分析 FPS、帧时间、平均、最小、最大、1% low 与 0.1% low",
-        "带硬件摘要、上次会话对比、CSV 与报告导出的命名基准测试会话",
-        "面向面板、小组件、基准测试会话与 Prime HW Monitor 的显示器感知快捷键配置",
-        "可搜索、可展开的 Prime HW Monitor，覆盖主板、CPU、GPU、存储、网络与散热传感器",
-        "Game 1 显示会话统计，Game 2 显示 FPS 曲线和帧时间",
-        "九款小组件，包括系统活动、网络延迟、CPU 和 GPU 仪表、时钟及日历",
-        "任务栏支持为每个指标的标签和数值单独配色，支持多显示器和点击穿透",
-        "内置网络测速工具（MB/s 和 Mbps）",
-        "带有 WebSocket 实时流和密码保护的远程 Web 仪表板",
-        "支持 Lively Wallpaper 动态桌面仪表板",
-        "具有 18 种内置高级主题及仅设置窗口使用的 100% / 115% 文本缩放",
-        "具有自动峰值学习功能的智能硬件校准",
-        "带 CSV 导出的硬件历史趋势（1小时 / 24小时 / 7天）",
-        "系统工具：睡眠阻止器、关机定时器、Explorer 重启器、垃圾清理器",
-        "使用电池时的功耗感知自适应轮询",
-        "加固的 Web 服务器：Slowloris 防护、IP 暴力破解锁定、CSP 标头",
-      ],
-      capabilities: [
-        {
-          title: "底层传感器访问",
-          description:
-            "通过 LibreHardwareMonitorLib 查询 MSR、PCIe 配置和 Super I/O 控制器以获取原始物理读数。",
-        },
-        {
-          title: "按需驱动架构",
-          description:
-            "面板、组件、任务栏和 Web 客户端仅声明它们所需的指标——关闭的表面会释放硬件轮询。",
-        },
-        {
-          title: "零注入 FPS",
-          description:
-            "在不将 PrimeMonitor 代码注入游戏的情况下读取 RTSS 共享内存；并在安装时自动检测和启动 RTSS。",
-        },
-      ],
-      highlights: [
-        "版本 2.2.2 稳定版",
-        "由 Maximus Prime Software 发行",
-        "GPL v3 开源许可",
-        "开箱即用支持 8 种语言",
-      ],
-      techTable: [
-        { label: "应用核心", value: ".NET 10.0 LTS (C# / WinForms)" },
-        { label: "绘图引擎", value: "GDI+ 自定义矢量覆盖，HSL 颜色缩放" },
-        { label: "传感器访问", value: "LibreHardwareMonitorLib (Ring-0)" },
-        { label: "FPS 监控", value: "RTSS Shared Memory V2 + Frametime Pipe" },
-        { label: "远程服务器", value: "嵌入式 HTTP & WebSocket" },
-        { label: "Web 界面", value: "HTML5 / CSS3 / Vanilla JS" },
-      ],
-      requirements: [
-        "Windows 10 / 11 (64位)",
-        "无需单独运行库（独立 .NET 10 LTS）",
-        "内核传感器驱动程序需要管理员权限",
-        "建议安装 RTSS 用于 FPS 监控（自动检测）",
-      ],
-      distribution: [
-        "便携式 ZIP — 解压并运行 PrimeMonitor.exe",
-        "可选的 Windows 安装向导",
-        "通过局域网的远程仪表板 (http://PC-IP:port)",
-      ],
-    },
   },
   clipboardprime: {
     tr: {
       category: "Verimlilik",
-      tagline: "Windows için yüksek performanslı, güvenli ve klavye odaklı pano yöneticisi.",
-      description:
-        "Yerel depolamalı, korumalı pano yöneticisi ve not çalışma alanı. Kalıcı pano geçmişini, akıllı kategorizasyonu, hassas içerik korumasını ve yerel Windows yapıştırma otomasyonunu bir araya getirir.",
+      tagline: "Kopyaladıklarınızı bulun, yeniden kullanın ve notlara dönüştürün.",
+      description: "ClipBoardPrime ile Windows’ta pano geçmişinizde arama yapın, metinleri önceki pencereye yapıştırın ve sık kullandığınız yanıtları not olarak saklayın.",
       longDescription:
         "ClipBoardPrime, Windows için pano geçmişi ve not çalışma alanıdır. Kopyaladığınız metinleri, biçimlendirilmiş içerikleri, bağlantıları, e-posta adreslerini, kod parçalarını ve görselleri cihazınızdaki veritabanında saklar. Klavye kısayolları ve hızlı önizleme sayesinde kayıtlarınıza ulaşabilir, seçtiğiniz içeriği doğrudan açık uygulamaya yapıştırabilirsiniz. Hassas içerikler işletim sisteminin korumalı anahtarlarıyla cihazınızda şifrelenir.",
       features: [
@@ -342,90 +223,12 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { label: "Metin Yapıştır", value: "Enter / Çift Tıklama" },
       ],
     },
-    zh: {
-      category: "效率",
-      tagline: "面向 Windows 的高性能、安全且键盘驱动的剪贴板管理器。",
-      description:
-        "本地优先、沙盒安全的剪贴板管理器与个人笔记空间，集成历史记录、智能分类、敏感内容保护与原生 Windows 粘贴自动化。",
-      longDescription:
-        "ClipBoardPrime 是一款专为 Windows 工作流设计的剪贴板管理器和笔记工作区。它在本地 SQLite 数据库中记录文本、富 HTML、URL、邮箱地址、代码片段和图像。借助键盘快捷键、快速预览和原生 Win32 SendInput，可将历史内容直接粘贴到活动应用。渲染器采用沙盒与上下文隔离；检测到的敏感内容会使用 AES-256-GCM 加密，密钥由 Windows DPAPI 支持的 safeStorage 保护。",
-      features: [
-        "监控文本、富 HTML、URL、邮箱地址、代码片段和图像",
-        "智能重复检测：将常用项目移至顶部以防止堆内存膨胀",
-        "使用 Win32 SendInput API 自动安全粘贴到前台活动窗口",
-        "集成的个人笔记空间，支持自定义颜色分类和图标分配",
-        "使用空格键快速预览以选择、复制或编辑全文文本和图像条目",
-        "安全优先架构：Electron 沙盒、严格的上下文隔离以及白名单 IPC 预加载边界",
-        "敏感数据防护：自动检测并遮蔽信用卡号、API 密钥、JWT 和土耳其身份证号",
-        "使用 AES-256-GCM 加密检测到的敏感内容，并通过 Electron safeStorage 保护密钥",
-        "使用 scrypt 密钥派生和 AES-256-GCM 的受密码保护加密备份 (.cpbackup)",
-        "自适应、响应式的玻璃拟态界面，可安全地在活动显示器内恢复其位置与大小",
-        "自定义全局快捷键（默认 Ctrl+Shift+V）与深度键盘驱动导航支持",
-        "通过 54 个单元和端到端自动测试套件验证的、质量保证的代码库",
-      ],
-      capabilities: [
-        {
-          title: "原生 Win32 集成",
-          description:
-            "通过 koffi 调用 Win32 SendInput API 自动直接粘贴到目标窗口，并优雅地释放卡住的修饰键。",
-        },
-        {
-          title: "系统级加密外壳",
-          description:
-            "使用 AES-256-GCM 加密检测到的敏感剪贴板内容，并通过 Windows DPAPI 支持的 Electron safeStorage 保护密钥。",
-        },
-        {
-          title: "智能笔记工作区",
-          description:
-            "将剪贴板历史快速转换为永久笔记，并在单个视图中使用可重排的分类、自定义色彩和全文搜索进行管理。",
-        },
-        {
-          title: "敏感数据遮蔽",
-          description:
-            "内置的分词器识别私钥、卡号和访问令牌，并在历史列表中自动遮蔽它们，以防止旁观窥视。",
-        },
-      ],
-      highlights: [
-        "版本 1.0.7 稳定版",
-        "GPL-3.0 开源许可",
-        "零遥测与云端依赖",
-        "沙盒桌面运行环境",
-      ],
-      techTable: [
-        { label: "应用核心", value: "Electron 桌面外壳" },
-        { label: "存储引擎", value: "基于 better-sqlite3 的 SQLite（参数化预处理查询）" },
-        { label: "原生网桥", value: "koffi（用于 Win32 SendInput API 的 FFI 绑定）" },
-        { label: "密码学", value: "AES-256-GCM、safeStorage API (DPAPI)、scrypt KDF" },
-        { label: "界面布局", value: "原生 HTML5 / CSS3 / ES6，响应式 CSS 变量" },
-        { label: "质量保证", value: "54 个回归测试，Electron E2E 测试运行器" },
-      ],
-      requirements: [
-        "Windows 10 / 11 (64位)",
-        "标准用户账户（无需管理员权限）",
-        "用于存储历史日志和图像资源的本地磁盘空间",
-      ],
-      distribution: [
-        "Windows 安装向导 (.exe)",
-        "便携版（在本地 /data 文件夹中存储数据库和图像）",
-        "安装版与便携版通过 GitHub Releases 分发",
-      ],
-      controls: [
-        { label: "全局切换", value: "Ctrl + Shift + V（可自定义）" },
-        { label: "视图切换", value: "Ctrl + 1（剪贴板）/ Ctrl + 2（笔记）/ Ctrl+Shift+M（切换）" },
-        { label: "快速搜索", value: "Ctrl + F" },
-        { label: "列表导航", value: "Up / Down / Home / End" },
-        { label: "快速预览", value: "空格键 (Space)" },
-        { label: "快捷操作", value: "C (复制) / P (固定) / F (收藏) / Delete (删除) / N (保存为笔记)" },
-        { label: "粘贴文本", value: "Enter / 双击" },
-      ],
-    },
   },
   primetranslate: {
     tr: {
       category: "Verimlilik",
-      tagline: "Yüksek performanslı masaüstü çeviri, hassas ekran OCR ve QR kod çözme.",
-      description:
-        "React ve Rust (Tauri) tabanlı hafif çeviri yardımcısı. Global kısayollar, gerçek zamanlı pano izleme, yerel Windows Media OCR ve gelişmiş OpenAI / Gemini API desteği.",
+      tagline: "Farklı çevirileri tek panelde karşılaştırın.",
+      description: "PrimeTranslate ile seçtiğiniz metni çevirin, ekrandaki yazıyı kopyalayın ve farklı çevirileri dinleyin. Windows’ta QR kodlarını da okuyabilirsiniz.",
       longDescription:
         "PrimeTranslate; metin çevirisi, ekrandan metin okuma ve QR kod taramayı tek, hafif bir Windows uygulamasında birleştirir. Sistem tepsisinde arka planda çalışır ve özelleştirilebilir kısayollarla hızla açılır. Kayıt gerektirmeyen ücretsiz çeviri servislerini kullanabilir veya daha bağlama duyarlı sonuçlar için kendi OpenAI ya da Google Gemini API anahtarınızı ekleyebilirsiniz.",
       features: [
@@ -492,78 +295,12 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { label: "Odak Kapatma", value: "Panel dışına tıklama (Ayarlanabilir)" },
       ],
     },
-    zh: {
-      category: "效率",
-      tagline: "高性能桌面翻译、高精度屏幕 OCR 与智能 QR 码解码工具。",
-      description:
-        "基于 React 和 Rust (Tauri) 的轻量级桌面翻译助手。集成了全局快捷键、实时剪贴板监控、本地 Windows Media OCR 以及先进的 OpenAI / Gemini API 访问支持。",
-      longDescription:
-        "PrimeTranslate 是一款结合了 Rust/Tauri 高性能后端与 React 精致前端的轻量级桌面翻译与屏幕工具包。它将翻译、屏幕 OCR 文本提取与 QR 码扫描无缝融合在免打扰的统一工作区中。应用常驻系统托盘，支持通过自定义全局快捷键瞬间呼出。它不仅支持快速免注册的免费翻译服务（如 Google、Bing、DeepL），还支持配置您自己的 OpenAI 和 Google Gemini API 凭据，以实现高度可定制的、结合上下文的智能翻译。",
-      features: [
-        "通过自定义全局快捷键瞬间开启翻译面板",
-        "实时剪贴板监控：自动将复制的内容导入翻译管道",
-        "高精度屏幕 OCR：几秒钟内提取任意屏幕区域的文本",
-        "支持原生 Windows Media OCR 和本地 WebAssembly 备用引擎",
-        "内置智能 QR 码扫描器：扫描、解码并复制屏幕上的二维码",
-        "AI 驱动翻译：支持配置 OpenAI 和 Google Gemini，具有自定义模型名和 Prompt",
-        "开箱即用免注册引擎：支持 Google、Bing、Yandex 和 DeepL Free",
-        "本地数据库存储的持久翻译日志和即时历史查询",
-        "轻量级桌面占用：Rust 和 Tauri 运行时确保极低内存占用与瞬间加载",
-        "失去焦点自动隐藏：点击面板外区域时自动关闭面板",
-      ],
-      capabilities: [
-        {
-          title: "Tauri 和 Rust 运行时",
-          description:
-            "利用原生 Rust 后端处理底层 OS 钩子、全局快捷键绑定和快速图像捕获，将 UI 留给轻量级 React webview。",
-        },
-        {
-          title: "混合 OCR 引擎",
-          description:
-            "结合 Windows Media OCR API 的性能与基于 WebAssembly 的图像处理，无缝处理多语言文本提取。",
-        },
-        {
-          title: "AI API 编排",
-          description:
-            "支持 OpenAI 兼容和 Gemini 端点，允许自定义温度设置、自定义 prompt 和模型选择以实现上下文翻译。",
-        },
-        {
-          title: "托盘优先 UX 工作流",
-          description:
-            "常驻系统托盘，并支持“失去焦点关闭”工作流，在需要前保持免打扰，非常适合高效工作。",
-        },
-      ],
-      highlights: [
-        "版本 3.3.0 稳定版",
-        "React + Rust (Tauri) 核心",
-        "双 OCR（原生与 WASM）",
-        "OpenAI 和 Gemini 集成",
-      ],
-      techTable: [
-        { label: "核心运行时", value: "Tauri (Rust / HTML5 Webview)" },
-        { label: "前端库", value: "React 结合 NextUI & Tailwind CSS" },
-        { label: "状态管理", value: "Jotai 原子状态模型" },
-        { label: "OCR 技术", value: "Windows.Media.Ocr API 与 WebAssembly 备用" },
-        { label: "数据持久化", value: "Tauri Store 插件用于本地设置和历史日志" },
-        { label: "翻译引擎", value: "Google, Bing, Yandex, DeepL, OpenAI (GPT-4), Gemini" },
-      ],
-      requirements: [
-        "Windows 10 / 11 (64位)",
-        "标准用户权限（不需要管理员权限）",
-        "建议安装系统语言包以提高离线 OCR 准确度",
-      ],
-      distribution: [
-        "独立可执行文件（无需安装即可立即运行）",
-        "系统托盘常驻工作流",
-      ],
-    },
   },
   primelens: {
     tr: {
       category: "Yardımcı Araçlar",
-      tagline: "Ekran üzerinde yerinde çeviri sunan gizlilik odaklı Windows ekran çevirmeni.",
-      description:
-        "DPI uyumlu ekran çevirisi ve kaplama aracı. Yerel OCR çalıştırır, metni yerinde çevirir ve ücretsiz web servisleri veya tamamen çevrimdışı yapay zeka modelleriyle orijinal arayüzün üzerine yerleştirir.",
+      tagline: "Seçtiğiniz metni ekrandan ayrılmadan çevirin.",
+      description: "PrimeLens seçtiğiniz bölgeyi, pencereyi veya ekranı Windows OCR ile okur. Çeviriyi metnin üzerinde gösterir. İngilizce ve Türkçe arasında çevrimdışı çalışabilir.",
       longDescription:
         "PrimeLens, ekrandaki metni yerinde çevirmek için tasarlanmış bir Windows aracıdır. Seçtiğiniz monitör veya açık penceredeki metni Windows OCR ile cihazınızda okur ve çeviriyi özgün düzenin üzerine yerleştirir. Ücretsiz web servislerinin yanı sıra İngilizce ve Türkçe arasında tamamen çevrimdışı çalışan Bergamot çeviri motorunu destekler. Sistem tepsisi ve genel klavye kısayollarıyla hızlıca kullanılabilir.",
       features: [
@@ -575,7 +312,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Ekran yakalama esnekliği: tam monitörü yakalama veya hedef aktif pencereyi seçme",
         "DPI uyumlu çoklu monitör desteğiyle yüksek çözünürlüklü ekranlarda doğru yerleşim",
         "Gizlilik odaklı web modu: ayıklanan metni gönderirken ekran görüntüsü veya telemetri yüklemeyecek şekilde tasarlanmıştır",
-        "Sistem tepsisi deneyimi: tek tıklamayla menüler, çift tıklamayla yakalama tetikleyicileri ve arka planda çalışma",
+        "Tepsi simgesine tek tıklayarak alan seçimini, çift tıklayarak ayarları, sağ tıklayarak menüyü açın",
         "Aktif ekranın üst bölümünde yer alan ölçeklendirme ve yazı tipi araç çubuğu",
       ],
       capabilities: [
@@ -624,90 +361,18 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Taşınabilir yayın (kendi kendini açan yerel kütüphane paketlerini içerir)",
       ],
       controls: [
-        { label: "Alan / Ekran Yakala", value: "Ctrl + Alt + T (Özelleştirilebilir)" },
-        { label: "Aktif Pencereyi Yakala", value: "Ctrl + Alt + W (Özelleştirilebilir)" },
-        { label: "Kaplamayı Kapat", value: "Escape" },
-        { label: "Tepsi Sol Tıklama", value: "Tepsi menüsünü aç / kapat" },
-        { label: "Tepsi Çift Tıklama", value: "Ekran yakalamayı başlat" },
-      ],
-    },
-    zh: {
-      category: "实用工具",
-      tagline: "支持屏幕原位覆盖和离线模型的隐私首选 Windows 屏幕翻译器。",
-      description:
-        "DPI 敏感的屏幕翻译覆盖工具。在本地执行 OCR，将翻译结果直接原位覆盖在原始屏幕布局上，支持免费 Web 服务或完全离线的神经网络模型。",
-      longDescription:
-        "PrimeLens 是一款将隐私与效率放在首位的专业 Windows 屏幕翻译工具。无需将屏幕截图上传到远程云端，它能够捕获指定监视器或活动窗口，通过本地 Windows OCR 提取文本，并使用 DPI 自适应层将翻译结果直接原位绘制覆盖在屏幕原始版式上。它不仅支持免 API 密钥的 Web 翻译（Google GTX / MyMemory），还支持通过 Bergamot 神经网络翻译引擎进行完全离线的本地翻译（目前支持英土互译），全部由系统托盘与全局快捷键静默驱动。",
-      features: [
-        "直接在屏幕上翻译文本，并将结果原位覆盖在原始布局之上",
-        "执行高速度本地 OCR，并具备自动多脚本字符识别功能",
-        "基于嵌入式 Bergamot 神经网络翻译引擎的完全离线翻译模式",
-        "英土互译离线包，安装时通过 SHA-256 算法进行完整性校验",
-        "使用 Google GTX 和 MyMemory API 的免费 Web 翻译（无需 API 密钥）",
-        "灵活的屏幕捕获：捕获完整监视器或聚焦于当前前台窗口",
-        "DPI 自适应、多显示器支持：覆盖层完美契合高分辨率显示器布局",
-        "隐私首选：Web 模式下仅发送提取出的文本，从不上传截图或遥测数据",
-        "系统托盘体验：单键托盘菜单、双击捕获触发器以及后台运行",
-        "视觉工具栏停靠于活动屏幕顶部中央，提供缩放和字体样式控制",
-      ],
-      capabilities: [
-        {
-          title: "原位覆盖渲染",
-          description:
-            "直接在原始屏幕坐标系上绘制翻译文本块，根据显示器 DPI 自动调整比例、对齐方式和边界。",
-        },
-        {
-          title: "本地神经网络进程托管",
-          description:
-            "在本地作为专用后端进程运行 Bergamot 翻译器引擎，完全离线执行神经网络翻译。",
-        },
-        {
-          title: "以隐私为中心的路由",
-          description:
-            "排除截图上传。提取的文本要么在设备上本地翻译（离线模式），要么通过 HTTPS 发送（免费模式）。",
-        },
-        {
-          title: "多脚本 OCR",
-          description:
-            "利用原生 Windows OCR 语言包来识别和合并复杂 UI 布局中的多脚本文本块。",
-        },
-      ],
-      highlights: [
-        "版本 1.5.0 稳定版",
-        "WPF / .NET 10.0 核心",
-        "本地 Bergamot 神经网络引擎",
-        "DPI 自适应原位覆盖",
-      ],
-      techTable: [
-        { label: "应用核心", value: ".NET 10.0 (C# / WPF)" },
-        { label: "OCR 技术", value: "原生 Windows OCR (WinRT API)" },
-        { label: "离线翻译", value: "Bergamot 神经网络机器翻译引擎（本地托管）" },
-        { label: "在线翻译", value: "Google GTX 接口 / MyMemory API" },
-        { label: "窗口管理", value: "DPI 自适应覆盖窗口，原生屏幕截图钩子" },
-        { label: "开源协议", value: "GPL-3.0" },
-      ],
-      requirements: [
-        "Windows 10 (Build 19041+) / 11",
-        "安装对应的 Windows OCR 语言包",
-        "磁盘空间用于存放 %LOCALAPPDATA% 下的离线神经网络模型",
-      ],
-      distribution: [
-        "自包含可执行文件（直接运行 PrimeLens.exe）",
-        "便携式发布（包含自解压的原生库文件）",
-      ],
-      controls: [
-        { label: "区域/屏幕捕获", value: "Ctrl + Alt + T（可自定义）" },
-        { label: "活动窗口捕获", value: "Ctrl + Alt + W（可自定义）" },
-        { label: "关闭覆盖层", value: "Escape" },
-        { label: "托盘单键", value: "打开 / 关闭托盘菜单" },
-        { label: "托盘双击", value: "开始屏幕捕获" },
+        { label: "Yakalama alanını seç", value: "Ctrl + Alt + T" },
+        { label: "Aktif pencereyi çevir", value: "Ctrl + Alt + W" },
+        { label: "Orijinali görmek için basılı tut", value: "Space" },
+        { label: "Seçimi veya çevirinin tamamını kopyala", value: "Ctrl + C" },
+        { label: "İşlemi iptal et veya çeviriyi kapat", value: "Esc" },
       ],
     },
   },
   primevault: {
     tr: {
       category: "Finans",
-      tagline: "Çift taraflı kayıt ve gizlilik odaklı kişisel finans kasanız.",
+      tagline: "Gelirlerinizi, giderlerinizi ve hesap bakiyelerinizi tek yerde izleyin.",
       description: "Windows için yerel öncelikli şifreli kişisel finans defteri. Çift taraflı muhasebe, çoklu para birimi, borç takibi ve detaylı raporlar sunar.",
       longDescription: "Prime Vault, çift taraflı muhasebe ve cihaz üzerinde şifreleme temeline dayanan kişisel finans defteridir. Gelir, gider, banka hesapları, nakit, kredi kartları, yatırımlar, borçlar ve tekrarlayan işlemleri birden fazla para birimiyle takip eder.",
       features: [
@@ -763,64 +428,6 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { label: "Senkronizasyon", value: "Uygulama açılışında otomatik" }
       ]
     },
-    zh: {
-      category: "财务",
-      tagline: "注重隐私与复式记账的个人财务保险库。",
-      description: "面向 Windows 的本地优先加密个人财务账本，具备复式记账、多币种支持、债务跟踪与丰富报表。",
-      longDescription: "Prime Vault 是一款以复式记账和设备端加密为基础的本地优先个人财务账本。它支持以多种货币跟踪收入、支出、银行账户、现金、信用卡、投资、债务和定期交易。",
-      features: [
-        "自动映射每笔交易的复式记账原理",
-        "多账户管理：现金、银行、信用卡、投资与债务",
-        "支持 TRY、USD、EUR、GBP 及黄金计价的多币种账户",
-        "带利息、部分还款和外汇转换的债务与债权跟踪",
-        "包含月度摘要、类别分析与趋势图的高级可视化报表",
-        "带有智能提醒与离线执行的定期交易调度",
-        "导出 PDF 和 Excel 报表",
-        "通过 Supabase 提供的可选加密多设备同步",
-        "零知识安全：客户端 AES-256 加密与本地优先数据",
-      ],
-      capabilities: [
-        {
-          title: "复式记账法",
-          description: "遵循专业会计标准，每笔交易同时影响账户与分类。"
-        },
-        {
-          title: "零知识加密",
-          description: "在同步前在客户端使用 AES-256 加密所有财务数据。"
-        },
-        {
-          title: "本地优先数据模型",
-          description: "保持加密的本地数据库作为主要工作区，云端同步完全可选。"
-        },
-      ],
-      highlights: [
-        "版本 2.5.0 白金版",
-        "本地优先的主要工作空间",
-        "端到端加密",
-        "复式记账架构",
-      ],
-      techTable: [
-        { label: "客户端引擎", value: "React, TypeScript & Electron 桌面" },
-        { label: "本地数据库", value: "带 SQLCipher 加密的 SQLite" },
-        { label: "云端同步", value: "Supabase PostgreSQL (Row Level Security)" },
-        { label: "密码学", value: "客户端 AES-256-GCM, PBKDF2" },
-        { label: "开源许可", value: "GPL-3.0-or-later" }
-      ],
-      requirements: [
-        "Windows 10 / 11 (64位)",
-        "仅在实时云同步时需要网络连接",
-        "标准用户账户（无需管理员权限）"
-      ],
-      distribution: [
-        "Windows 便携版与安装程序",
-        "GitHub 源代码与发布资源",
-      ],
-      controls: [
-        { label: "主导航", value: "侧边栏 / 标签切换" },
-        { label: "快速录入", value: "双击 / 快捷键" },
-        { label: "同步触发", value: "启动时自动 / 手动刷新" }
-      ]
-    }
   },
 };
 

@@ -1,41 +1,51 @@
 import type { Lang } from "./config";
 
-export interface ProductCopy {
-  heroKicker: string;
-  heroSub: string;
-  windowsBtn: string;
-  portableBtn: string;
-  websiteBtn: string;
-  githubBtn: string;
-}
-
-export function getClipBoardPrimeCopy(lang: Lang): ProductCopy {
-  if (lang === "tr") {
-    return {
-      heroKicker: "Windows İçin Hızlı, Güvenli ve Klavye Odaklı Pano Yöneticisi",
-      heroSub: "Pano geçmişinizi yerel SQLite veritabanında saklayın, pencere değiştirmeden Win32 SendInput ile doğrudan yapıştırın ve içeriklerinizi kategorize notlara dönüştürün.",
-      windowsBtn: "Windows",
-      portableBtn: "Taşınabilir Sürüm (.exe)",
-      websiteBtn: "Resmi Web Sitesi",
-      githubBtn: "GitHub Deposu",
-    };
-  }
-  if (lang === "zh") {
-    return {
-      heroKicker: "适用于 Windows 的快速、安全、键盘驱动的剪贴板管理器",
-      heroSub: "在本地 SQLite 数据库中静默记录剪贴板历史，通过 Win32 SendInput 无缝粘贴，并将内容转换为分类笔记。",
-      windowsBtn: "Windows",
-      portableBtn: "便携版 (.exe)",
-      websiteBtn: "Official Web Site",
-      githubBtn: "GitHub 源代码",
-    };
-  }
-  return {
-    heroKicker: "Fast, Private, Keyboard-Driven Clipboard Manager for Windows",
-    heroSub: "Store clipboard history locally in SQLite, paste into active windows instantly via Win32 SendInput, and convert items into an organized notes workspace.",
-    windowsBtn: "Windows",
-    portableBtn: "Portable Edition (.exe)",
-    websiteBtn: "Official Web Site",
-    githubBtn: "GitHub Repository",
+export function getClipBoardPrimeCopy(lang: Lang) {
+  return lang === "tr" ? {
+    heroKicker: "Tekrar bulun.",
+    heroAccent: "Hızla yapıştırın.",
+    heroSub: "Ctrl + Shift + V ile pano geçmişinizi açın. Daha önce kopyaladığınız bir adresi, bağlantıyı veya yanıtı bulup yapıştırın ya da not olarak saklayın.",
+    guideLabel: "Kullanım rehberi",
+    benefits: [
+      ["Geçmişte arayın", "Metinleri, bağlantıları ve görselleri türe göre filtreleyin."],
+      ["Sık kullandıklarınızı sabitleyin", "Önemli kayıtlarınız otomatik temizlikten etkilenmesin."],
+      ["Metni nota dönüştürün", "Hazır yanıtlarınızı renkli kategorilerde düzenleyin."],
+      ["Yerel olarak saklayın", "Pano geçmişinizi hesap açmadan bilgisayarınızda tutun."],
+    ],
+    guideTitle: "Bir adresi üç adımda yeniden kullanın.",
+    steps: [
+      ["Ctrl + Shift + V", "Panoyu açın", "Önceki kopyalarınız en yeniden en eskiye sıralanır."],
+      ["Ctrl + F", "Adresi bulun", "Aramaya “sokak” yazın ve eşleşen metni seçin."],
+      ["Enter", "Metni yapıştırın", "Seçtiğiniz adres daha önce çalıştığınız pencereye eklenir."],
+    ],
+    questions: [
+      ["Görselleri nasıl tekrar kullanırım?", "Geçmişi görsellere göre filtreleyin. İstediğiniz görseli yeniden panoya kopyalayın ve belgenize yapıştırın."],
+      ["Bir metni nasıl nota dönüştürürüm?", "Pano geçmişinde metni seçip N tuşuna basın. Kategoriyi seçip kaydedin. Notlarınızı açmak için Ctrl + Shift + N kısayolunu kullanın."],
+      ["Hassas bilgiler nasıl korunur?", "Geçmişiniz bilgisayarınızda saklanır. İsteğe bağlı koruma açıkken uygulama hassas olarak algıladığı metinleri maskeler ve şifreler. Algılanmayan metinler, görseller ve notlar uygulama tarafından şifrelenmez."],
+      ["Geçmişimi başka bir bilgisayara taşıyabilir miyim?", "Parola korumalı bir yedek oluşturun. Yedek dosyasını yeni bilgisayara taşıyıp ClipBoardPrime üzerinden geri yükleyin."],
+    ],
+  } : {
+    heroKicker: "Find it again.",
+    heroAccent: "Paste it faster.",
+    heroSub: "A link from yesterday, a delivery address or a reply you use often. Search your clipboard history, paste into the window you were using or save the text as a note.",
+    guideLabel: "Quick guide",
+    benefits: [
+      ["Search your history", "Filter copied items by type to find text, links and images."],
+      ["Pin important items", "Keep useful clips safe from automatic cleanup."],
+      ["Turn text into notes", "Organize common replies into color-coded categories."],
+      ["Keep history local", "Store your clipboard on your PC without creating an account."],
+    ],
+    guideTitle: "Reuse a delivery address in three steps.",
+    steps: [
+      ["Ctrl + Shift + V", "Open your clipboard", "Your most recent copies appear first."],
+      ["Ctrl + F", "Find the address", "Search for “street” and select the matching text."],
+      ["Enter", "Paste the text", "The address appears in the window you were using."],
+    ],
+    questions: [
+      ["How do I reuse images?", "Filter your history by image, copy the image back to your clipboard and paste it into your document."],
+      ["How do I turn text into a note?", "Select the text in your history and press N. Choose a category and save. Press Ctrl + Shift + N to open Notes."],
+      ["How is sensitive information protected?", "Your history stays on your PC. Optional protection masks and encrypts text the app identifies as sensitive. The app does not encrypt unflagged text, images or notes."],
+      ["Can I move my history to another computer?", "Create a password-protected backup, transfer the file to your new computer and restore it in ClipBoardPrime."],
+    ],
   };
 }

@@ -54,7 +54,7 @@ const rawProjects: Project[] = [
   {
     slug: "primedictate",
     name: "PrimeDictate",
-    tagline: "Private, system-wide voice dictation accelerated by the hardware you already own.",
+    tagline: "Dictate emails and messages directly into the active window.",
     description:
       "A private Windows dictation workspace with local CPU, NVIDIA CUDA and Vulkan transcription, optional cloud STT, independent text cleanup, global hotkeys, and safe paste.",
     longDescription:
@@ -148,8 +148,7 @@ const rawProjects: Project[] = [
     license: "GPL-3.0",
     platform: "Windows 10 / 11 (x64)",
     publisher: "Maximus Prime Software",
-    github: "https://github.com/MaximusPrime/PrimeDictate",
-    githubPublic: true,
+    githubPublic: false,
     releaseNotes:
       "PrimeDictate 1.2.0 adds independent dictation and media editing profiles, per-session Windows output muting, persistent Vulkan warmup with on-demand VRAM release for gaming, and SHA-256 verified in-app updates.",
     cover: "/products/primedictate/cover.webp",
@@ -157,10 +156,6 @@ const rawProjects: Project[] = [
     gallery: [
       "/products/primedictate/gallery-01.webp",
       "/products/primedictate/gallery-02.webp",
-      "/products/primedictate/gallery-04.webp",
-      "/products/primedictate/gallery-05.webp",
-      "/products/primedictate/gallery-06.webp",
-      "/products/primedictate/gallery-07.webp",
     ],
     accent: "from-violet-400/20 to-indigo-600/5",
     icon: "dictate",
@@ -169,9 +164,9 @@ const rawProjects: Project[] = [
   {
     slug: "primemonitor",
     name: "PrimeMonitor",
-    tagline: "High-performance hardware monitoring and FPS analytics for Windows.",
+    tagline: "Track temperatures, frame rates and system performance on Windows.",
     description:
-      "Track CPU and GPU usage, compare gaming sessions and switch layouts with a hotkey. Choose from nine widgets and customize taskbar colors per metric.",
+      "Track CPU and GPU usage, compare gaming sessions and switch layouts with a hotkey. Follow temperatures and memory usage on the taskbar.",
     longDescription:
       "PrimeMonitor brings live hardware readings to the Windows desktop, taskbar and web dashboard. Compare frame times with RTSS, inspect sensor history in Prime HW Monitor and switch multi-monitor layouts with a hotkey.",
     features: [
@@ -267,8 +262,7 @@ const rawProjects: Project[] = [
     license: "GPL-3.0",
     platform: "Windows 10 / 11 (x64)",
     publisher: "Maximus Prime Software",
-    github: "https://github.com/MaximusPrime/PrimeMonitor",
-    githubPublic: true,
+    githubPublic: false,
     releaseNotes:
       "Version 2.2.2 adds adaptive taskbar brightness sampling on dark Windows themes, refined taskbar panel backgrounds and Settings layout, and SHA-256 verified in-app updates.",
     cover: "/products/primemonitor/cover.webp",
@@ -281,9 +275,8 @@ const rawProjects: Project[] = [
   {
     slug: "clipboardprime",
     name: "ClipBoardPrime",
-    tagline: "High-performance, secure, and keyboard-driven clipboard manager for Windows.",
-    description:
-      "A local-first, sandbox-secured clipboard manager and notes workspace. Combines persistence, smart categorization, color-coded notes, safe storage encryption, and native Windows paste automation.",
+    tagline: "Find past clips, reuse them and turn them into notes.",
+    description: "Search clipboard history on Windows, paste text back into your previous window and save frequent replies as notes with ClipBoardPrime.",
     longDescription:
       "ClipBoardPrime is a professional-grade clipboard manager and notes workspace engineered specifically for Windows workflows. It quietly monitors and records text, rich HTML, URLs, email addresses, code snippets, and images in a local SQLite database. With hover-to-focus cards, robust keyboard shortcuts, Space-bar quick previews, and native Win32 SendInput integration, it allows you to capture and paste elements instantly without breaking your creative flow. Its renderer is sandboxed and context-isolated; detected sensitive content is masked and encrypted with keys protected by the operating-system account.",
     features: [
@@ -375,9 +368,8 @@ const rawProjects: Project[] = [
   {
     slug: "primetranslate",
     name: "PrimeTranslate",
-    tagline: "High-performance desktop translation, high-accuracy screen OCR, and QR decoding.",
-    description:
-      "A lightweight React & Rust (Tauri) translation companion. Integrates global hotkeys, real-time clipboard monitoring, local Windows Media OCR, and advanced OpenAI / Gemini API support.",
+    tagline: "Compare translations in one compact panel.",
+    description: "Translate selected text, capture words on your screen, compare translations and listen to them. PrimeTranslate also reads QR codes on Windows.",
     longDescription:
       "PrimeTranslate is a lightweight yet powerful desktop translation utility built with a hybrid Rust/Tauri core and a sleek React frontend. It brings translation, screen-based OCR text extraction, and QR code scanning together in one unified, unobtrusive workspace. It runs silently in the system tray, opening instantly via customizable global hotkeys. Whether using free, anonymous translation endpoints or connecting advanced OpenAI and Google Gemini APIs for context-aware, customized translations, PrimeTranslate is engineered for zero friction.",
     features: [
@@ -445,8 +437,7 @@ const rawProjects: Project[] = [
     license: "GPL-3.0",
     platform: "Windows 10 / 11 (x64)",
     publisher: "Maximus Prime Software",
-    github: "https://github.com/MaximusPrime/PrimeTranslate",
-    githubPublic: true,
+    githubPublic: false,
     cover: "/products/primetranslate/cover.webp",
     logo: "/products/primetranslate/logo.webp",
     gallery: Array.from({ length: 4 }, (_, i) => `/products/primetranslate/gallery-${String(i + 2).padStart(2, "0")}.webp`),
@@ -457,9 +448,8 @@ const rawProjects: Project[] = [
   {
     slug: "primelens",
     name: "PrimeLens",
-    tagline: "Privacy-first Windows screen translator with in-place overlay and offline models.",
-    description:
-      "A DPI-aware screen translation overlay utility. Runs local OCR, translates text in place, and overlays it back onto the original layout using free web services or fully offline neural models.",
+    tagline: "Translate text right where it appears on your screen.",
+    description: "Select a region, window or monitor and read the translation in place. Windows OCR runs locally, with optional offline translation between English and Turkish.",
     longDescription:
       "PrimeLens is a professional-grade Windows screen translator designed with privacy and workflow speed in mind. Instead of uploading entire screenshots to remote clouds, it captures selected monitors or windows, extracts text locally using Windows OCR, routes it through translation, and overlays the translated results directly over the original screen layout. It supports free web translation fallbacks (Google GTX / MyMemory) as well as a fully offline mode using local Bergamot neural translation models (English ↔ Turkish). Lives in the system tray with global hotkey support.",
     features: [
@@ -471,7 +461,7 @@ const rawProjects: Project[] = [
       "Screen capture flexibility: capture a complete monitor or target the active window",
       "DPI-aware, multi-monitor support for consistent overlay placement across high-resolution displays",
       "Privacy-first: web mode is designed to send extracted text without uploading screenshots or telemetry",
-      "System tray experience: single-click menus, double-click capture triggers, and background execution",
+      "Click the tray icon to capture, double-click for settings or right-click for the menu",
       "Visual toolbar stays top-center of the active screen with controls for scaling and font styling",
     ],
     capabilities: [
@@ -522,11 +512,11 @@ const rawProjects: Project[] = [
       "Portable publication (contains self-extracting native library bundles)",
     ],
     controls: [
-      { label: "Area / Monitor Capture", value: "Ctrl + Alt + T (Customizable)" },
-      { label: "Active Window Capture", value: "Ctrl + Alt + W (Customizable)" },
-      { label: "Close Translation Overlay", value: "Escape" },
-      { label: "Tray Left-Click", value: "Open / Close tray menu" },
-      { label: "Tray Double-Click", value: "Start screen capture" },
+      { label: "Open the capture picker", value: "Ctrl + Alt + T" },
+      { label: "Translate the active window", value: "Ctrl + Alt + W" },
+      { label: "Hold to see the original", value: "Space" },
+      { label: "Copy the selection or entire translation", value: "Ctrl + C" },
+      { label: "Cancel or close the translation", value: "Esc" },
     ],
     category: "Utilities",
     status: "available",
@@ -534,11 +524,10 @@ const rawProjects: Project[] = [
     license: "GPL-3.0",
     platform: "Windows 10 / 11 (x64)",
     publisher: "Maximus Prime Software",
-    github: "https://github.com/MaximusPrime/PrimeLens",
-    githubPublic: true,
+    githubPublic: false,
     cover: "/products/primelens/cover.webp",
     logo: "/products/primelens/logo.webp",
-    gallery: Array.from({ length: 4 }, (_, i) => `/products/primelens/gallery-${String(i + 2).padStart(2, "0")}.webp`),
+    gallery: ["settings-tr", "settings-expanded-tr", "tray-dark-tr", "settings-en"].map((name) => `/products/primelens/${name}.webp`),
     accent: "from-sky-400/20 to-blue-600/5",
     icon: "lens",
     featured: true,
@@ -546,7 +535,7 @@ const rawProjects: Project[] = [
   {
     slug: "primevault",
     name: "Prime Vault",
-    tagline: "Your Personal Safe for Double-Entry Bookkeeping and Privacy.",
+    tagline: "Track income, spending and balances across accounts.",
     description:
       "A local-first encrypted personal finance vault for Windows with double-entry accounting, multi-currency support, debt tracking, recurring transactions, and rich reports.",
     longDescription:

@@ -1,7 +1,8 @@
 ---
+import ProductHeroCopy from "../components/ProductHeroCopy.astro";
 /**
  * PrimeVault product landing page
- * Copy is fully localized via primevault-i18n (en / tr / zh).
+ * Copy is fully localized via primevault-i18n (en / tr).
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { vaultPath } from "../components/primevault/paths";
@@ -26,12 +27,10 @@ const repositoryUrl = project.github ?? "https://github.com/MaximusPrime/PrimeVa
 const screens = {
   tr: ["Genel bakış", "Hesaplar", "İşlemler", "Raporlar"],
   en: ["Dashboard", "Accounts", "Transactions", "Reports"],
-  zh: ["概览", "账户", "交易", "报表"]
 }[lang];
 const labels = {
   tr: ["Ürün rehberi", "Ekranları incele", "Destek", "Güvenlik", "Sık sorulan sorular"],
   en: ["Guide (TR)", "Explore screens", "Support (TR)", "Security", "FAQ"],
-  zh: ["使用指南（土耳其语）", "查看界面", "支持（土耳其语）", "安全", "常见问题"]
 }[lang];
 const faqs = {
   tr: [
@@ -46,11 +45,6 @@ const faqs = {
     ["Do I need a cloud account?", "Local records work offline. Optional sync encrypts supported records on your device before transfer."],
     ["What if I forget my PIN?", "Use your setup recovery code. Keep it separate from your device and never share it with support."]
   ],
-  zh: [
-    ["支持哪些系统？", "支持 64 位 Windows 10 和 11。"],
-    ["需要云账户吗？", "本地记账无需云账户。开启同步后，支持的记录会在设备上加密后传输。"],
-    ["忘记 PIN 怎么办？", "请使用初始设置时生成的恢复码。请单独保存，不要与客服分享。"]
-  ]
 }[lang];
 
 const highlightAccents = [
@@ -77,48 +71,37 @@ const highlightAccents = [
         {t("products.back")}
       </a>
       <nav class="flex flex-wrap items-center gap-1 text-xs font-medium text-steel-400 sm:gap-2" aria-label="PrimeVault navigation">
-        <a href="#features" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Özellikler" : lang === "zh" ? "功能" : "Features"}</a>
-        <a href="#platforms" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Windows" : lang === "zh" ? "Windows" : "Windows"}</a>
-        <a href="#infra" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Altyapı" : lang === "zh" ? "架构" : "Infrastructure"}</a>
+        <a href="#features" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Özellikler" : "Features"}</a>
+        <a href="#platforms" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Windows" : "Windows"}</a>
+        <a href="#infra" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Altyapı" : "Infrastructure"}</a>
         <a href="#security" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{labels[3]}</a>
-        <a href="#ui-views" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Galeri" : lang === "zh" ? "画廊" : "Gallery"}</a>
-        <a href="#what-not" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Ne Değildir?" : lang === "zh" ? "非承诺" : "What is NOT"}</a>
+        <a href="#ui-views" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Galeri" : "Gallery"}</a>
+        <a href="#what-not" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Ne Değildir?" : "What is NOT"}</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <a
-          href={repositoryUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 px-3 py-1.5 text-xs font-semibold text-navy-950 transition hover:brightness-110"
-        >
-          GitHub ↗
-        </a>
-      </div>
     </div>
   </div>
 
-  <section class="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-6 lg:grid-cols-2 lg:py-24">
+  <section class="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pt-14 pb-6 sm:px-6 lg:grid-cols-2 lg:pt-24 lg:pb-8">
     <div>
       <div class="flex items-center gap-3 text-xs font-semibold tracking-widest text-gold-300">
         WINDOWS · v2.5.0
       </div>
-      <h1 class="gold-text mt-5 font-display text-5xl font-semibold tracking-tight sm:text-6xl">Prime Vault</h1>
-      <h2 class="mt-5 text-xl font-semibold text-white">{pv.heroKicker}</h2>
-      <p class="mt-3 leading-7 text-steel-400">{pv.heroSub}</p>
+      <h1 class="text-lg font-semibold tracking-tight gold-text">Prime Vault</h1>
+      <ProductHeroCopy product="vault" title={lang === "tr" ? "Tüm hesaplar" : "All accounts,"} accent={lang === "tr" ? "tek yerde." : "one place."} description={pv.heroSub} />
       <div class="mt-7 flex flex-wrap gap-3 text-sm font-semibold">
-        <a href="#ui-views" class="rounded-xl bg-gradient-to-r from-gold-300 to-gold-500 px-5 py-3 text-navy-950 hover:brightness-110">{labels[1]} ↓</a>
+        <a href="#ui-views" class="rounded-xl bg-gradient-to-r from-gold-300 to-gold-500 px-5 py-3 text-navy-950 hover:brightness-110">{labels[1]} →</a>
         <a href={vaultPath("/dokumanlar/")} class="rounded-xl border border-gold-400/35 px-5 py-3 text-gold-300 hover:bg-gold-500/10">{labels[0]} →</a>
       </div>
     </div>
-    <div class="vault-stage max-lg:order-first" aria-hidden="true">
-      <div class="vault-logo-wrapper">
+    <div class="vault-stage max-lg:order-first">
+      <div class="vault-logo-wrapper" aria-hidden="true">
         <img class="vault-logo" src={ASSET + "/logo.webp"} alt="" width="512" height="512" fetchpriority="high" />
       </div>
     </div>
   </section>
 
   <!-- Features Grid -->
-  <section id="features" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-36">
+  <section id="features" class="mx-auto max-w-6xl px-4 pt-6 pb-6 lg:pb-8 sm:px-6 scroll-mt-36">
     <div class="mx-auto max-w-2xl text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pv.heroKicker}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.sectionTitle}</h2>
@@ -167,9 +150,9 @@ const highlightAccents = [
   </section>
 
   <!-- Windows application -->
-  <section id="platforms" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-36">
+  <section id="platforms" class="mx-auto max-w-6xl px-4 pt-6 pb-6 lg:pb-8 sm:px-6 scroll-mt-36">
     <div class="mx-auto max-w-2xl text-center mb-16">
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{lang === "tr" ? "WINDOWS · AÇIK KAYNAK" : lang === "zh" ? "WINDOWS · 开源" : "WINDOWS · OPEN SOURCE"}</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{lang === "tr" ? "WINDOWS · AÇIK KAYNAK" : "WINDOWS · OPEN SOURCE"}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.devicesTitle}</h2>
       <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.devicesSub}</p>
     </div>
@@ -178,7 +161,7 @@ const highlightAccents = [
     <div class="grid items-center gap-12 lg:grid-cols-2">
       <div class="space-y-6">
         <div class="inline-flex items-center gap-2 rounded-full border border-gold-500/25 bg-gold-500/10 px-3 py-1 text-xs font-semibold text-gold-300">
-          {pv.windowsBtn} {lang === "tr" ? "Sürümü" : lang === "zh" ? "版本" : "Edition"}
+          {pv.windowsBtn} {lang === "tr" ? "Sürümü" : "Edition"}
         </div>
         <h3 class="font-display text-3xl font-semibold text-white">{pv.winTitle}</h3>
         <p class="text-base text-steel-400 leading-relaxed">{pv.winDesc}</p>
@@ -207,9 +190,9 @@ const highlightAccents = [
   </section>
 
   <!-- Infrastructure (Profesyonel Altyapı) -->
-  <section id="infra" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-36">
+  <section id="infra" class="mx-auto max-w-6xl px-4 pt-6 pb-6 lg:pb-8 sm:px-6 scroll-mt-36">
     <div class="mx-auto max-w-2xl text-center mb-12">
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{lang === "tr" ? "MİMARİ" : lang === "zh" ? "系统架构" : "ARCHITECTURE"}</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{lang === "tr" ? "MİMARİ" : "ARCHITECTURE"}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.infraTitle}</h2>
       <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.infraSub}</p>
     </div>
@@ -228,7 +211,7 @@ const highlightAccents = [
               (item.example || item.why) && (
                 <div class="mt-5 rounded-xl border border-white/5 bg-navy-950/60 p-3">
                   <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-300 mb-1">
-                    {item.example ? (lang === "tr" ? "Örnek" : lang === "zh" ? "实例" : "Example") : (lang === "tr" ? "Neden?" : lang === "zh" ? "原因" : "Why?")}
+                    {item.example ? (lang === "tr" ? "Örnek" : "Example") : (lang === "tr" ? "Neden?" : "Why?")}
                   </p>
                   <p class="text-xs text-steel-400 font-mono leading-relaxed">{item.example || item.why}</p>
                 </div>
@@ -241,12 +224,12 @@ const highlightAccents = [
   </section>
 
   <!-- Security section -->
-  <section id="security" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-36">
+  <section id="security" class="mx-auto max-w-6xl px-4 pt-6 pb-6 lg:pb-8 sm:px-6 scroll-mt-36">
     <div class="relative overflow-hidden rounded-3xl border border-gold-500/25 bg-navy-950/90 p-8 sm:p-12 glass">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-7">
           <span class="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1 text-xs font-semibold text-gold-300">
-            {lang === "tr" ? "GÜVENLİK VE GİZLİLİK" : lang === "zh" ? "安全与隐私" : "SECURITY & PRIVACY"}
+            {lang === "tr" ? "GÜVENLİK VE GİZLİLİK" : "SECURITY & PRIVACY"}
           </span>
           <h2 class="mt-4 font-display text-3xl font-semibold text-white sm:text-4xl">
             {pv.notTitle}
@@ -270,13 +253,11 @@ const highlightAccents = [
         <div class="lg:col-span-5 rounded-2xl border border-gold-500/20 bg-navy-900/80 p-6 glass">
           <div class="text-center pb-4 border-b border-white/10">
             <h3 class="font-display text-xl font-semibold text-white">
-              {lang === "tr" ? "AES-256 Veri Şifreleme" : lang === "zh" ? "AES-256 数据加密" : "AES-256 Data Encryption"}
+              {lang === "tr" ? "AES-256 Veri Şifreleme" : "AES-256 Data Encryption"}
             </h3>
             <p class="mt-3 text-xs leading-relaxed text-steel-400">
               {lang === "tr"
                 ? "Desteklenen finansal içerik AES-256-GCM ile cihazınızda şifrelenir. Anahtar türetmede PBKDF2 kullanılır; isteğe bağlı eşitlemeye şifreli biçimde aktarılır."
-                : lang === "zh"
-                ? "数据在客户端进行 AES-256 加密，由 PBKDF2 派生密钥。无明文传输。"
                 : "Supported financial content is encrypted on-device with AES-256-GCM. PBKDF2 is used for key derivation before optional encrypted synchronization."}
             </p>
           </div>
@@ -288,11 +269,11 @@ const highlightAccents = [
             </div>
             <div class="flex items-center justify-between rounded-xl border border-white/5 bg-navy-900/60 p-3 text-xs">
               <span class="text-steel-400">{lang === "tr" ? "Yerel Saklama" : "Local Storage"}</span>
-              <span class="font-mono font-bold text-emerald-400">{lang === "tr" ? "Şifreli SQLite" : lang === "zh" ? "加密 SQLite" : "Encrypted SQLite"}</span>
+              <span class="font-mono font-bold text-emerald-400">{lang === "tr" ? "Şifreli SQLite" : "Encrypted SQLite"}</span>
             </div>
             <div class="flex items-center justify-between rounded-xl border border-white/5 bg-navy-900/60 p-3 text-xs">
               <span class="text-steel-400">{lang === "tr" ? "Veri Gizliliği" : "Privacy Policy"}</span>
-              <span class="font-mono font-bold text-sky-400">{lang === "tr" ? "Yerel Öncelikli" : lang === "zh" ? "本地优先" : "Local-First"}</span>
+              <span class="font-mono font-bold text-sky-400">{lang === "tr" ? "Yerel Öncelikli" : "Local-First"}</span>
             </div>
           </div>
         </div>
@@ -300,7 +281,7 @@ const highlightAccents = [
     </div>
   </section>
 
-  <section id="ui-views" class="mx-auto max-w-6xl scroll-mt-36 px-5 py-12">
+  <section id="ui-views" class="mx-auto max-w-6xl scroll-mt-36 px-5 pt-6 pb-6 lg:pb-8">
     <h2 class="mb-8 text-center font-display text-3xl font-semibold text-white">{pv.galleryTitle}</h2>
     <div class="grid gap-5 sm:grid-cols-2">
       {screens.map((caption, i) => {
@@ -316,7 +297,7 @@ const highlightAccents = [
     <dialog id="vault-preview" class="m-auto max-w-[96vw] rounded-xl bg-navy-950 p-3 text-white backdrop:bg-black/85">
       <form method="dialog" class="mb-2 flex items-center justify-between">
         <span id="vault-caption"></span>
-        <button class="cursor-pointer px-3 text-2xl" aria-label={lang === "tr" ? "Kapat" : lang === "zh" ? "关闭" : "Close"}>×</button>
+        <button class="cursor-pointer px-3 text-2xl" aria-label={lang === "tr" ? "Kapat" : "Close"}>×</button>
       </form>
       <img alt="" class="max-h-[80vh] max-w-full object-contain" />
     </dialog>
@@ -337,7 +318,7 @@ const highlightAccents = [
     });
   </script>
 
-  <section class="mx-auto max-w-4xl px-5 py-16">
+  <section class="mx-auto max-w-4xl px-5 pt-6 pb-6 lg:pb-8">
     <h2 class="mb-6 font-display text-3xl font-semibold text-white">{labels[4]}</h2>
     {faqs.map(([question, answer]) => (
       <details class="border-b border-white/10 py-5">
@@ -352,7 +333,7 @@ const highlightAccents = [
   </section>
 
   <!-- What it is NOT (Ne Değildir) -->
-  <section id="what-not" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-36">
+  <section id="what-not" class="mx-auto max-w-6xl px-4 pt-6 pb-6 lg:pb-8 sm:px-6 scroll-mt-36">
     <div class="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
       <div>
         <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">{pv.notTitle}</h2>
@@ -396,7 +377,7 @@ const highlightAccents = [
   </section>
 
   <!-- Other Projects -->
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 pt-6 pb-6 lg:pb-8 sm:px-6">
     <div class="rounded-3xl border border-white/10 bg-navy-900/40 p-8 sm:p-10">
       <h3 class="font-display text-xl font-semibold text-white mb-6 text-center sm:text-2xl">
         {t("products.otherApps")}
@@ -424,7 +405,7 @@ const highlightAccents = [
   </section>
 
   <!-- Special Dedicated Product Footer -->
-  <section class="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6">
     <div class="rounded-3xl border border-white/10 bg-navy-900/60 p-8 sm:p-12 text-center glass flex flex-col items-center">
       <img
         src={`${ASSET}/logo.webp`}
@@ -472,7 +453,7 @@ const highlightAccents = [
   align-items: center;
   justify-content: center;
   z-index: 2;
-  animation: vaultFloat 6s ease-in-out infinite;
+  animation: vaultFloat 3.6s ease-in-out -0.9s infinite;
   max-width: 100%;
 }
 .vault-logo-wrapper::before {
@@ -488,7 +469,7 @@ const highlightAccents = [
   border: 1px solid rgba(232, 189, 99, 0.45);
   box-shadow: 0 0 18px rgba(232, 189, 99, 0.22), inset 0 0 14px rgba(232, 189, 99, 0.12);
   pointer-events: none;
-  animation: logoLineGlow 4s ease-in-out infinite alternate;
+  animation: logoLineGlow 1.8s ease-in-out infinite alternate;
 }
 @keyframes logoLineGlow {
   0% {
@@ -507,8 +488,8 @@ const highlightAccents = [
   position: relative; z-index: 2;
   filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
 }
-@keyframes vaultFloat { 50% { transform: translateY(-10px); } }
-@media (prefers-reduced-motion: reduce) {
-  .vault-logo-wrapper, .vault-logo-wrapper::before { animation: none; }
+@keyframes vaultFloat {
+  0%, 100% { transform: translateY(9px); }
+  50% { transform: translateY(-9px); }
 }
 </style>

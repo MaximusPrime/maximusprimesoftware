@@ -1,10 +1,13 @@
 ---
+import "../styles/home-hero.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBanner from "../components/CtaBanner.astro";
 import ProductCarousel from "../components/ProductCarousel.astro";
 import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
-import { localePath, useTranslations, withBase } from "../i18n/utils";
+import { localePath, useTranslations } from "../i18n/utils";
+import { Image } from "astro:assets";
+import heroLogo from "../assets/hero-maximus-prime.png";
 
 interface Props {
   lang: Lang;
@@ -18,17 +21,17 @@ const t = useTranslations(lang);
   <section class="relative overflow-hidden">
     <div class="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-gold-500/[0.07] blur-3xl" aria-hidden="true"></div>
     <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pb-20 lg:pt-20">
-      <div>
+      <div class="hero-copy">
         <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-500/25 bg-gold-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">
           <span class="h-1.5 w-1.5 rounded-full bg-gold-400 shadow-[0_0_8px_#d4af37]"></span>
           {t("home.badge")}
         </div>
-        <h1 class="font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h1 class="text-white" lang={lang}>
           {t("home.hero1")}
           <span class="gold-text block">{t("home.hero2")}</span>
         </h1>
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-steel-400 sm:text-lg">
-          {t("site.description")}
+        <p class="hero-description mt-5">
+          {t("home.heroDescription")}
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a
@@ -42,21 +45,24 @@ const t = useTranslations(lang);
       </div>
 
       <!-- Dynamic & Sleek Hero Logo Section -->
-      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+      <div class="hero-logo relative mx-auto w-full max-w-md lg:max-w-none">
         <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-gold-500/20 via-gold-400/[0.08] to-accent-blue/20 blur-3xl animate-float-slow" aria-hidden="true"></div>
         <div class="group relative overflow-hidden rounded-[2rem] border border-gold-500/30 bg-navy-900/80 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-2xl transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-400/60 hover:shadow-[0_26px_64px_rgba(212,175,55,0.16)]">
           <!-- Light Sweep Shimmer Ray -->
           <div class="pointer-events-none absolute -inset-full top-0 block h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent opacity-0 transition-opacity duration-1000 group-hover:opacity-70 group-hover:animate-shimmer" aria-hidden="true"></div>
           
           <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-navy-950/80 p-3 shadow-inner transition duration-500 group-hover:border-white/15">
-            <img src={withBase("/logo.png")} alt="Maximus Prime Software logo" class="mx-auto w-full max-w-sm rounded-xl object-cover transition duration-700 ease-out group-hover:scale-[1.025]" width="480" height="480" />
+            <picture>
+              <source media="(min-width: 1024px)" srcset={heroLogo.src} />
+              <Image src={heroLogo} alt="Maximus Prime Software logo" class="mx-auto aspect-square w-full max-w-sm rounded-xl object-cover transition duration-700 ease-out group-hover:scale-[1.025]" widths={[356, 512]} sizes="(max-width: 482px) 70vw, 356px" format="webp" quality={92} loading="eager" fetchpriority="high" />
+            </picture>
           </div>
-          <div class="mt-4 flex items-center justify-between px-2">
+          <div class="mt-4 flex items-center justify-between gap-2 sm:px-2">
             <div>
               <p class="font-display text-lg font-bold text-white transition group-hover:text-gold-300">Maximus Prime Software</p>
               <p class="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-500">{t("home.studioMark")}</p>
             </div>
-            <div class="inline-flex items-center gap-1.5 rounded-full border border-gold-500/30 bg-gold-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold-300 shadow-sm">
+            <div class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold-500/30 bg-gold-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold-300 shadow-sm">
               <span class="h-1.5 w-1.5 rounded-full bg-gold-400 shadow-[0_0_7px_rgba(212,175,55,0.55)]"></span>
               EST. 2026
             </div>
@@ -76,15 +82,18 @@ const t = useTranslations(lang);
     <div class="grid gap-5 md:grid-cols-3">
       {
         [
-          { title: t("home.p1Title"), body: t("home.p1Body") },
-          { title: t("home.p2Title"), body: t("home.p2Body") },
-          { title: t("home.p3Title"), body: t("home.p3Body") },
+          { title: t("home.p1Title"), body: t("home.p1Body"), icon: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 8h18M9 8v13" },
+          { title: t("home.p2Title"), body: t("home.p2Body"), icon: "M3 18a10 10 0 1 1 18 0M12 13l5-5M12 3v2M4.8 6.8l1.5 1.5M2 13h2m16 0h2M10 15a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z" },
+          { title: t("home.p3Title"), body: t("home.p3Body"), icon: "M12 2 3.5 5.5v6C3.5 16 7 20 12 22c5-2 8.5-6 8.5-10.5v-6L12 2ZM8.5 12l2.5 2.5 4.5-5" },
         ].map((item) => (
           <div class="group relative overflow-hidden rounded-2xl glass gold-border p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/40 hover:bg-navy-900/85 hover:shadow-[0_16px_40px_rgba(212,175,55,0.18)]">
             <div class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-20 w-40 rounded-full bg-gold-400/15 blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></div>
             <div class="relative">
+              <svg aria-hidden="true" class="mb-4 size-7 text-gold-400 transition-colors group-hover:text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d={item.icon} />
+              </svg>
               <h3 class="font-display text-lg font-semibold text-white transition group-hover:text-gold-300">{item.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-steel-400">{item.body}</p>
+              <p class="mt-3 text-sm leading-relaxed text-steel-300">{item.body}</p>
             </div>
           </div>
         ))
@@ -92,5 +101,5 @@ const t = useTranslations(lang);
     </div>
   </section>
 
-  <CtaBanner lang={lang} />
+  <CtaBanner lang={lang} studio />
 </BaseLayout>

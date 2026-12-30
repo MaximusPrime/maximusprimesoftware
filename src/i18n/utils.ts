@@ -32,7 +32,7 @@ export function isLang(value: string | undefined): value is Lang {
   return !!value && (locales as readonly string[]).includes(value);
 }
 
-/** Detect language from pathname: `/tr/...` → tr, `/zh/...` → zh, else en. */
+/** Detect language from pathname: `/tr/...` → tr, else en. */
 export function getLangFromUrl(url: URL): Lang {
   const [, maybe] = stripBase(url.pathname).split("/");
   if (isLang(maybe) && maybe !== defaultLang) return maybe;
