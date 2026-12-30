@@ -18,6 +18,7 @@ export function getPrimeTranslateCopy(lang: Lang) {
       ["İki yönde de deneyin", "İngilizce bir cümleyi seçip kısayolunuza basın. Türkçe karşılıkları görürsünüz. Türkçe bir cümle seçtiğinizde ise sonuçlar İngilizce gelir."],
     ],
     questions: [
+      ["Tek bir kelime yanlış dile çevriliyor. Ne yapabilirim?","Otomatik dil algılama kısa metinlerde yanılabilir. Kaynak dili elle seçin veya kelimeyi cümlesiyle birlikte çevirin. Hedef ve ikinci hedef dil ayarlarını kontrol edin."],
       ["Hangi çeviri servislerini kullanabilirim?", "Yeni kurulumlarda Google ve Yandex açıktır. İkisi için de API anahtarı gerekmez. Servis ayarlarından sıralamayı değiştirebilir, Bing, DeepL, Gemini veya OpenAI ekleyebilirsiniz. Ek servisler anahtar ya da ücretli hesap gerektirebilir."],
       ["İnternet bağlantısı ne zaman gerekir?", "Ekrandaki yazıyı okuma ve seslendirme, gerekli dil paketleri yüklüyse bilgisayarınızda çalışır. Çeviri için internet gerekir. Çevirdiğiniz metin etkin çeviri servislerinin her birine gönderilir."],
       ["Çevirilerimi tekrar görebilir miyim?", "Eski çevirilerinizi Geçmiş bölümünde bulabilirsiniz. Yeni çevirilerin kaydedilmesini istemiyorsanız çeviri ayarlarından geçmişi kapatın."],
@@ -39,6 +40,7 @@ export function getPrimeTranslateCopy(lang: Lang) {
       ["Try both directions", "Select a Turkish sentence and press your shortcut to see English translations. Select an English sentence and the results appear in Turkish."],
     ],
     questions: [
+      ["Why does a single word translate into the wrong language?","Short samples can confuse language detection. Set the source language manually or select the whole sentence. Check both the primary and secondary target languages."],
       ["Which translation services can I use?", "Google and Yandex are enabled by default and require no API key. Under Service, reorder providers or add Bing, DeepL, Gemini or OpenAI. Additional services may require a key or paid account."],
       ["When do I need an internet connection?", "Screen recognition and speech work on your PC with the appropriate language packs installed. Translation needs an internet connection. Each enabled translation service receives the text you translate."],
       ["Can I revisit earlier translations?", "Open History to find previous translations. To stop saving new translations, enable Disable History under Translate."],

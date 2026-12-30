@@ -34,6 +34,7 @@ const labels = {
 }[lang];
 const faqs = {
   tr: [
+    ["Transferi gider olarak da eklemeli miyim?", "Kendi hesaplarınız arasında para taşırken tek bir transfer kaydedin. Ayrıca gider girmek harcama toplamınızı artırır. İşlemden sonra iki bakiyeyi de kontrol edin."],
     ["Hangi sistemlerde çalışır?", "Prime Vault, Windows 10 ve 11’in 64 bit sürümleri için geliştirilmiştir."],
     ["Kayıtlarım buluta gönderilir mi?", "Temel kullanım için çevrim içi hesap gerekmez. Eşitlemeyi açarsanız desteklenen kayıtlar cihazınızda şifrelenerek aktarılır."],
     ["PIN kodumu unutursam ne yapabilirim?", "Kurulumda verilen kurtarma kodunu kullanın. Kodu cihazınızdan ayrı bir yerde saklayın ve destek taleplerinde paylaşmayın."],
@@ -41,6 +42,7 @@ const faqs = {
     ["Uygulama üzerinden ödeme yapabilir miyim?", "Prime Vault kişisel finans kayıtlarını tutar. Bankacılık ve ödeme hizmeti sunmaz."]
   ],
   en: [
+    ["Should I also record a transfer as spending?", "For a transfer between your accounts, enter a single transfer. Adding an expense as well inflates your spending total. Check both balances afterwards."],
     ["Which systems are supported?", "64-bit editions of Windows 10 and 11."],
     ["Do I need a cloud account?", "Local records work offline. Optional sync encrypts supported records on your device before transfer."],
     ["What if I forget my PIN?", "Use your setup recovery code. Keep it separate from your device and never share it with support."]
@@ -101,6 +103,21 @@ const highlightAccents = [
   </section>
 
   <!-- Features Grid -->
+  <section id="guide" class="mx-auto max-w-6xl px-5 py-10">
+    <h2 class="text-3xl font-semibold text-white">{lang === "tr" ? "İlk hesabınızı oluşturun" : "Set up your first account"}</h2>
+    <ol class="mt-6 grid gap-5 md:grid-cols-3">
+      {(lang === "tr" ? [
+        "PIN belirleyin ve kurtarma kodunu cihazınızdan ayrı bir yerde saklayın.",
+        "Bir hesap ekleyin. Başlangıç bakiyesi için kayıt tutmaya başladığınız tarihteki tutarı kullanın.",
+        "İlk harcamanızı kaydedin. Yeni bakiyeyi hesap hareketlerinizle karşılaştırın."
+      ] : [
+        "Set a PIN and store the recovery code separately from your device.",
+        "Add an account using the balance on the date you start tracking.",
+        "Record your first expense and compare the new balance with your account statement."
+      ]).map((step, i) => <li class="border-t border-gold-300/25 pt-4 leading-7 text-steel-300"><span class="mr-3 text-gold-300">0{i+1}</span>{step}</li>)}
+    </ol>
+  </section>
+
   <section id="features" class="mx-auto max-w-6xl px-4 pt-6 pb-6 lg:pb-8 sm:px-6 scroll-mt-36">
     <div class="mx-auto max-w-2xl text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pv.heroKicker}</p>

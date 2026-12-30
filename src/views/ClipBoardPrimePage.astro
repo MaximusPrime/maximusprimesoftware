@@ -37,6 +37,8 @@ const benefitIcons = [
 const sections = [
   ["features", tr ? "Özellikler" : "Features"],
   ["guide", copy.guideLabel],
+  ["shortcuts", tr ? "Kısayollar" : "Shortcuts"],
+  ["privacy", tr ? "Gizlilik" : "Privacy"],
   ["gallery", tr ? "Galeri" : "Gallery"],
   ["faq", tr ? "Sık sorulanlar" : "FAQ"],
 ];
@@ -120,6 +122,52 @@ const sections = [
           </li>
         ))}
       </ol>
+    </div>
+  </section>
+
+  <section id="shortcuts" class="panel">
+    <div class="wrap grid items-start gap-8 md:grid-cols-2">
+      <div>
+        <p class="eyebrow">{tr ? "Klavye kısayolları" : "Keyboard shortcuts"}</p>
+        <h2>{tr ? "Panodan notlara, klavyeden ayrılmadan" : "From clipboard to notes by keyboard"}</h2>
+        <p class="body mt-4">{tr ? "Pano ve Notlar için iki genel kısayolu Ayarlar’dan değiştirebilirsiniz. Diğer tuşları liste açıkken kullanın." : "Change the two global shortcuts in Settings. Use the remaining keys with the list open."}</p>
+      </div>
+      <dl class="divide-y divide-white/10 rounded-2xl border border-sky-300/20 bg-sky-400/5 px-5">
+        {[
+          ["Ctrl Shift V", "Panoyu aç veya gizle", "Toggle clipboard"],
+          ["Ctrl Shift N", "Notları aç veya gizle", "Toggle notes"],
+          ["Ctrl F", "Listede ara", "Search this list"],
+          ["Enter", "Seçili metni yapıştır", "Paste selected text"],
+          ["P", "Kaydı sabitle", "Pin the selected clip"],
+          ["N", "Metni nota dönüştür", "Save text as a note"],
+        ].map(([keys, turkish, english]) => (
+          <div class="flex flex-wrap items-center justify-between gap-2 py-3">
+            <dt class="text-sm text-steel-200">{tr ? turkish : english}</dt>
+            <dd class="flex gap-1">{keys.split(" ").map(key => <kbd class="rounded-md border border-sky-300/20 bg-navy-950 px-2 py-1 text-xs text-sky-200">{key}</kbd>)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="privacy" class="wrap">
+    <p class="eyebrow">{tr ? "Gizlilik ve yedekleme" : "Privacy and backups"}</p>
+    <h2>{tr ? "Hangi veriler korunuyor?" : "What is protected?"}</h2>
+    <div class="mt-7 grid gap-4 md:grid-cols-3">
+      {(tr ? [
+        ["Yerel geçmiş", "Kayıtlar ve notlar bu bilgisayarda kalır. İsteğe bağlı güncelleme kontrolü GitHub’a bağlanır, pano içeriğini göndermez."],
+        ["Hassas metinler", "Korumayı açtığınızda yalnızca hassas olarak algılanan metinler maskelenir ve şifrelenir. Diğer metinler, görseller ve notlar bu korumanın dışındadır."],
+        ["Bilgisayar değiştirirken", "Parolalı yedek oluşturun. Parolayı dosyadan ayrı tutun. Eski kopyayı silmeden önce yeni bilgisayarda geçmişinizi ve notlarınızı kontrol edin."],
+      ] : [
+        ["Local history", "Clips and notes stay on this PC. Optional update checks contact GitHub without sending your clipboard content."],
+        ["Sensitive text", "Optional protection masks and encrypts only text detected as sensitive. Other text, images and notes are outside this protection."],
+        ["Moving to another PC", "Create a password-protected backup and store the password separately. Verify your clips and notes on the new PC before removing the old copy."],
+      ]).map(([title, body]) => (
+        <article class="rounded-2xl border border-emerald-300/20 bg-emerald-400/5 p-6">
+          <h3 class="font-semibold text-emerald-200">{title}</h3>
+          <p class="body mt-3 text-sm">{body}</p>
+        </article>
+      ))}
     </div>
   </section>
 

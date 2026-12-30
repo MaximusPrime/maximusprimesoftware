@@ -154,6 +154,8 @@ const rawProjects: Project[] = [
     cover: "/products/primedictate/cover.webp",
     logo: "/products/primedictate/logo.webp",
     gallery: [
+      "/products/primedictate/floating-en.webp",
+      "/products/primedictate/states-tr.webp",
       "/products/primedictate/gallery-01.webp",
       "/products/primedictate/gallery-02.webp",
     ],
@@ -527,7 +529,7 @@ const rawProjects: Project[] = [
     githubPublic: false,
     cover: "/products/primelens/cover.webp",
     logo: "/products/primelens/logo.webp",
-    gallery: ["settings-tr", "settings-expanded-tr", "tray-dark-tr", "settings-en"].map((name) => `/products/primelens/${name}.webp`),
+    gallery: ["settings-en", "tray-en", "settings-tr", "settings-expanded-tr", "capture-picker-tr", "tray-dark-tr"].map((name) => `/products/primelens/${name}.webp`),
     accent: "from-sky-400/20 to-blue-600/5",
     icon: "lens",
     featured: true,

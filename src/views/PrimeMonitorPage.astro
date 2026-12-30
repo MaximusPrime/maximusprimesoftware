@@ -121,6 +121,7 @@ const sections = [
           </li>
         ))}
       </ol>
+      <p class="body mt-6 rounded-xl border border-violet-300/20 p-5">{tr ? "Aynı oyun sahnesini aynı süreyle iki kez kaydedin. İkinci denemede yalnızca bir grafik ayarını değiştirin. Oturumları ayar adıyla kaydedip ortalama FPS ve %1 düşük FPS değerlerini karşılaştırın." : "Record the same scene twice for the same duration. Change one graphics setting for the second run. Name each session after its setting and compare average FPS and 1% low FPS."}</p>
     </div>
   </section>
 
@@ -184,7 +185,7 @@ const sections = [
     <div class="wrap">
       <h2 class="mb-7 text-center">{tr ? "Sık sorulan sorular" : "Frequently asked questions"}</h2>
       <div class="mx-auto max-w-3xl divide-y divide-white/10">
-        {pm.faq.map(({q: question, a: answer}) => (
+        {[{q: tr ? "Ortalama FPS yüksekken neden takılma hissediyorum?" : "Why can a high average FPS still feel uneven?", a: tr ? "Ortalama değer kısa düşüşleri gizleyebilir. Kare sürelerindeki sıçramalara ve %1 düşük FPS değerine bakın. Aynı sahnede testi tekrarlayıp düşüşün tekrarlanıp tekrarlanmadığını kontrol edin." : "Averages can hide short dips. Check frame-time spikes and 1% lows, then repeat the same scene to see if the dips recur."}, ...pm.faq].map(({q: question, a: answer}) => (
           <details class="py-5">
             <summary class="cursor-pointer font-medium text-white hover:text-violet-200">{question}</summary>
             <p class="body mt-3">{answer}</p>

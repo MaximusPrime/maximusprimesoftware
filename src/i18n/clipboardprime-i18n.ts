@@ -19,6 +19,7 @@ export function getClipBoardPrimeCopy(lang: Lang) {
       ["Enter", "Metni yapıştırın", "Seçtiğiniz adres daha önce çalıştığınız pencereye eklenir."],
     ],
     questions: [
+      ["Ctrl + Shift + V başka bir işlem yapıyor. Nasıl değiştiririm?","Ayarlar’da panoyu açma kısayoluna kullanılmayan bir tuş birleşimi atayın. Bir metin kopyalayın, yeni kısayolla listeyi açın ve Ctrl + F ile metni arayın."],
       ["Görselleri nasıl tekrar kullanırım?", "Geçmişi görsellere göre filtreleyin. İstediğiniz görseli yeniden panoya kopyalayın ve belgenize yapıştırın."],
       ["Bir metni nasıl nota dönüştürürüm?", "Pano geçmişinde metni seçip N tuşuna basın. Kategoriyi seçip kaydedin. Notlarınızı açmak için Ctrl + Shift + N kısayolunu kullanın."],
       ["Hassas bilgiler nasıl korunur?", "Geçmişiniz bilgisayarınızda saklanır. İsteğe bağlı koruma açıkken uygulama hassas olarak algıladığı metinleri maskeler ve şifreler. Algılanmayan metinler, görseller ve notlar uygulama tarafından şifrelenmez."],
@@ -42,6 +43,7 @@ export function getClipBoardPrimeCopy(lang: Lang) {
       ["Enter", "Paste the text", "The address appears in the window you were using."],
     ],
     questions: [
+      ["What if Ctrl + Shift + V already does something else?","Assign an unused combination to the clipboard in Settings. Copy a sentence, open the list with the new shortcut and use Ctrl + F to find it."],
       ["How do I reuse images?", "Filter your history by image, copy the image back to your clipboard and paste it into your document."],
       ["How do I turn text into a note?", "Select the text in your history and press N. Choose a category and save. Press Ctrl + Shift + N to open Notes."],
       ["How is sensitive information protected?", "Your history stays on your PC. Optional protection masks and encrypts text the app identifies as sensitive. The app does not encrypt unflagged text, images or notes."],
