@@ -293,7 +293,7 @@ const rawProjects: Project[] = [
       "Password-protected encrypted backups (.cpbackup) using scrypt key derivation and AES-256-GCM",
       "Responsive, resizable glassmorphic interface that restores its position safely inside the active monitor",
       "Customizable global shortcut (default Ctrl+Shift+V) and deep keyboard-driven navigation support",
-      "Quality-assured code base validated by a 54-test unit and E2E automation suite",
+      "85 automated tests and a separate Electron end-to-end test suite",
     ],
     capabilities: [
       {
@@ -318,7 +318,7 @@ const rawProjects: Project[] = [
       },
     ],
     highlights: [
-      "Version 1.0.7 Stable",
+      "Version 1.0.8 Stable",
       "GPL-3.0 License",
       "Zero Telemetry & Cloud Dependency",
       "Sandboxed Desktop Runtime",
@@ -330,14 +330,14 @@ const rawProjects: Project[] = [
       { label: "Native Bridge", value: "koffi (FFI bindings for Win32 SendInput API)" },
       { label: "Cryptography", value: "AES-256-GCM, safeStorage API (DPAPI), scrypt KDF" },
       { label: "Interface Layout", value: "Vanilla HTML5 / CSS3 / ES6, responsive CSS variables" },
-      { label: "Quality Assurance", value: "54 regression tests, Electron E2E test runner" },
+      { label: "Quality Assurance", value: "85 automated tests and Electron end-to-end checks" },
     ],
     requirements: [
       "Windows 10 / 11 (64-bit)",
       "Standard user account (no Administrator elevation required)",
       "Local storage space for history logs and image assets",
     ],
-    languages: ["English", "Turkish", "Chinese (Simplified)"],
+    languages: ["English", "Turkish", "Chinese (Simplified)", "Portuguese (Brazil)"],
     distribution: [
       "Windows Setup Installer (.exe)",
       "Portable Edition (stores database and images in local /data folder)",
@@ -354,7 +354,7 @@ const rawProjects: Project[] = [
     ],
     category: "Productivity",
     status: "available",
-    version: "1.0.7",
+    version: "1.0.8",
     license: "GPL-3.0",
     platform: "Windows",
     publisher: "Maximus Prime Software",

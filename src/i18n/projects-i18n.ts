@@ -165,7 +165,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "scrypt anahtar türetme ve AES-256-GCM kullanan şifre korumalı yedekler (.cpbackup)",
         "Aktif monitörün içinde konumunu güvenli bir şekilde hatırlayan ve geri yükleyen duyarlı, cam efektli arayüz",
         "Özelleştirilebilir global kısayol (varsayılan Ctrl+Shift+V) ve derin klavye navigasyon desteği",
-        "54 birim ve uçtan uca otomasyon testiyle düzenli olarak doğrulanan kod tabanı",
+        "85 otomatik test ve ayrıca Electron üzerinde uçtan uca kontroller",
       ],
       capabilities: [
         {
@@ -190,7 +190,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "Sürüm 1.0.7 Kararlı",
+        "Sürüm 1.0.8 Kararlı",
         "GPL-3.0 Lisansı",
         "Sıfır Telemetri ve Bulut Bağımlılığı",
         "Sandboks Masaüstü Çalışma Zamanı",
@@ -201,7 +201,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { label: "Yerel Köprü", value: "koffi (Win32 SendInput API için FFI bağlamaları)" },
         { label: "Kriptografi", value: "AES-256-GCM, safeStorage API (DPAPI), scrypt KDF" },
         { label: "Arayüz Tasarımı", value: "Vanilla HTML5 / CSS3 / ES6, duyarlı CSS değişkenleri" },
-        { label: "Kalite Güvencesi", value: "54 regresyon testi, Electron E2E test çalıştırıcısı" },
+        { label: "Kalite Güvencesi", value: "85 otomatik test ve Electron üzerinde uçtan uca kontroller" },
       ],
       requirements: [
         "Windows 10 / 11 (64-bit)",
