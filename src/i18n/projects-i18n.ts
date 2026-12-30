@@ -36,6 +36,10 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Bulut fallback için açık izin gerektiren yerel öncelikli yapı",
         "Windows Kimlik Bilgisi Yöneticisi ile korunan API anahtarları",
         "Devre dışı bırakılabilen aranabilir yerel transkript geçmişi",
+        "Dikte ve medya dosyaları için bağımsız metin düzenleme anahtarları ve profilleri",
+        "Dikte sırasında Windows ses çıkışını otomatik sessize alma ve kayıt bitince geri yükleme",
+        "Oyun için sistem tepsisinden isteğe bağlı CUDA/Vulkan VRAM boşaltma ve modeli yeniden yükleme",
+        "SHA-256 doğrulamalı uygulama içi güncelleme ve isteğe bağlı günlük bildirim",
         "Masaüstü kontrolleri: Yüzen kayıt kutusu, duruma duyarlı sistem tepsisi ve Windows başlangıç entegrasyonu",
         "Kalite ve tanılama: Uyarlanabilir ses algılama, sansürlenmiş dönen loglar ve gizlilik güvenli tanılama paketleri",
       ],
@@ -47,7 +51,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { title: "Uzun Medya İş Akışı", description: "Ses ve videoyu örtüşen sınırlı parçalar halinde işler, sınır tekrarlarını kaldırır ve zaman kodlu SRT, VTT ve JSON çıktıları üretir." },
         { title: "Dayanıklı Windows Entegrasyonu", description: "Tek örnek davranışı, sistem tepsisi, isteğe bağlı otomatik başlangıç, korumalı ayarlar ve portable/installer dağıtımı sunar." },
       ],
-      highlights: ["Sürüm 1.0", "CPU · CUDA · Vulkan", "Yerel öncelikli gizlilik", "GPL-3.0"],
+      highlights: ["Sürüm 1.2.0", "CPU · CUDA · Vulkan", "Yerel öncelikli gizlilik", "GPL-3.0"],
       techTable: [
         { label: "Masaüstü arayüzü", value: "Python 3.12 ve PySide6" },
         { label: "AMD / çapraz üretici GPU", value: "GGML Vulkan destekli whisper.cpp v1.9.2" },
@@ -81,6 +85,10 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "默认本地处理，云端回退必须获得明确许可",
         "API 密钥由 Windows 凭据管理器保护",
         "可关闭的本地可搜索转录历史",
+        "麦克风听写与媒体文件各自独立的文本润色开关与配置档案",
+        "实时听写期间可选自动静音 Windows 输出并在结束后恢复",
+        "系统托盘一键释放 CUDA/Vulkan 显存以便畅玩游戏",
+        "SHA-256 校验的应用内更新与可选每日更新通知",
         "桌面控制：浮动录音控件、状态感知系统托盘菜单与开机启动集成",
         "质量与诊断：自适应语音检测、脱敏轮转日志和隐私安全诊断包",
       ],
@@ -92,7 +100,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { title: "长媒体工作流", description: "通过重叠有界分块处理音视频，消除边界重复，并导出带时间轴的 SRT、VTT 与 JSON。" },
         { title: "可靠 Windows 集成", description: "提供单实例、系统托盘、可选开机启动、安全设置以及便携版和安装版。" },
       ],
-      highlights: ["版本 1.0", "CPU · CUDA · Vulkan", "本地优先隐私", "GPL-3.0"],
+      highlights: ["版本 1.2.0", "CPU · CUDA · Vulkan", "本地优先隐私", "GPL-3.0"],
       techTable: [
         { label: "桌面界面", value: "Python 3.12 与 PySide6" },
         { label: "AMD / 跨厂商 GPU", value: "whisper.cpp v1.9.2 + GGML Vulkan" },
@@ -109,82 +117,6 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { label: "粘贴结果", value: "自动或手动剪贴板流程" },
         { label: "打开控制中心", value: "系统托盘菜单" },
       ],
-    },
-  },
-  primedock: {
-    tr: {
-      category: "Verimlilik",
-      tagline: "Odak, hız ve kontrol için geliştirilmiş modern, yerel Windows dock'u.",
-      description: "AppBar alan rezervasyonu, canlı yerelleştirme, yüksek kaliteli Shell ikonları, sürükle-bırak düzenleme ve çoklu monitör farkındalığı sunan WinUI 3 masaüstü dock'u.",
-      longDescription: "PrimeDock; uygulamaları, klasörleri, dosyaları ve Windows kısayollarını hızlı, yerel bir dock'ta bir araya getirir. Dört ekran kenarına sabitlenebilir veya serbestçe yüzebilir.",
-      features: [
-        "Mica, Acrylic, açık, koyu ve sistem renk modlarına sahip yerel WinUI 3 arayüzü",
-        "Dört ekran kenarında isteğe bağlı Windows AppBar çalışma alanı rezervasyonu",
-        "Sabitlenen kenara göre otomatik yatay veya dikey yönlendirme",
-        "Çoklu monitör ve monitör başına DPI desteği",
-        "Türkçe, English, 简体中文 ve sistem dili arasında anında geçiş",
-        "Win32, Store, Steam, dosya, klasör ve kısayollar için yüksek kaliteli Shell ikonları",
-        "Dosya ve kısayolları dock'a bırakma ve ikonları sürükleyerek yeniden sıralama",
-        "Shift+tıklamayla yeni örnek desteğine sahip çalıştır veya odakla davranışı",
-        "Oyun, video ve sunumlar için tam ekran farkındalığı",
-        "Klavye, ekran okuyucu ve azaltılmış hareket desteği",
-        "On iki görünüm profili, beş ikon boyutu, opaklık ve uzunluk yönetimi",
-        "Yedek kurtarma, günlükleme ve tek örnek yaşam döngüsüne sahip atomik ayarlar",
-      ],
-      capabilities: [
-        { title: "Profesyonel AppBar Entegrasyonu", description: "SHAppBarMessage ile gerçek Windows çalışma alanını belirler." },
-        { title: "Masaüstü Düzeni Koruması", description: "Desteklenen Shell API'leriyle masaüstü ikon konumlarını korur." },
-        { title: "Dinamik Yerelleştirme", description: "Açık arayüzü yeniden başlatmadan günceller." },
-        { title: "Uyarlanabilir Shell İkonları", description: "Her hedef ve dock boyutu için uygun Windows ikonunu kullanır." },
-        { title: "Güvenilir Konumlandırma", description: "Monitör veya DPI değişiminde dock'u güvenle ekranda tutar." },
-        { title: "Dayanıklı Yerel Durum", description: "Ayarları atomik yazar ve sağlam yedekten kurtarır." },
-      ],
-      techTable: [
-        { label: "Arayüz", value: "WinUI 3 ve Windows App SDK 2.3" },
-        { label: "Çalışma Zamanı", value: ".NET 10 / C#" },
-        { label: "Çalışma Alanı", value: "SHAppBarMessage ve Win32 pencere yönetimi" },
-        { label: "Masaüstü Düzeni", value: "IFolderView::SelectAndPositionItems" },
-        { label: "İkon Hattı", value: "Boyuta duyarlı Windows Shell çıkarımı" },
-        { label: "Kalıcılık", value: "Sürümlü JSON, atomik yazma ve yedek kurtarma" },
-      ],
-      requirements: ["Windows 10 1809 veya üzeri ya da Windows 11", "x86, x64 veya ARM64 Windows cihazı", "Normal kullanım için yönetici yetkisi gerekmez"],
-    },
-    zh: {
-      category: "效率工具",
-      tagline: "为专注、速度与掌控而打造的现代原生 Windows Dock。",
-      description: "精致的 WinUI 3 桌面 Dock，提供 AppBar 工作区预留、实时本地化、高保真 Shell 图标、拖放整理和多显示器感知。",
-      longDescription: "PrimeDock 将应用、文件夹、文件和 Windows 快捷方式集中到快速原生 Dock 中。它可以吸附到四个屏幕边缘，也可以自由浮动。",
-      features: [
-        "支持 Mica、Acrylic、浅色、深色与系统色彩模式的原生 WinUI 3 界面",
-        "在四个屏幕边缘提供可选的 Windows AppBar 工作区预留",
-        "根据吸附边缘自动切换横向或纵向布局",
-        "支持多显示器和每显示器 DPI",
-        "土耳其语、英语、简体中文和系统语言实时切换",
-        "为 Win32、Store、Steam、文件、文件夹和快捷方式提供高保真 Shell 图标",
-        "将文件和快捷方式拖入 Dock，并直接拖动图标重新排序",
-        "点击启动或聚焦，支持 Shift+点击新建实例",
-        "面向游戏、视频与演示的全屏感知",
-        "支持键盘、屏幕阅读器与减少动画",
-        "十二种主题、五种图标尺寸、透明度和长度控制",
-        "具备备份恢复、日志和单实例生命周期的原子化设置",
-      ],
-      capabilities: [
-        { title: "专业 AppBar 集成", description: "使用 SHAppBarMessage 协商真实 Windows 工作区。" },
-        { title: "桌面布局保护", description: "通过受支持的 Shell API 保护桌面图标位置。" },
-        { title: "动态本地化", description: "无需重启即可更新打开的界面。" },
-        { title: "自适应 Shell 图标", description: "针对每种目标和 Dock 尺寸使用合适的 Windows 图标。" },
-        { title: "可靠定位", description: "在显示器或 DPI 变化后安全保持在屏幕内。" },
-        { title: "可靠本地状态", description: "原子化写入设置并从有效备份恢复。" },
-      ],
-      techTable: [
-        { label: "界面", value: "WinUI 3 与 Windows App SDK 2.3" },
-        { label: "运行时", value: ".NET 10 / C#" },
-        { label: "工作区", value: "SHAppBarMessage 与 Win32 窗口管理" },
-        { label: "桌面布局", value: "IFolderView::SelectAndPositionItems" },
-        { label: "图标管线", value: "尺寸感知的 Windows Shell 提取" },
-        { label: "持久化", value: "版本化 JSON、原子写入与备份恢复" },
-      ],
-      requirements: ["Windows 10 1809 或更高版本，或 Windows 11", "x86、x64 或 ARM64 Windows 设备", "正常使用无需管理员权限"],
     },
   },
   primemonitor: {
@@ -237,7 +169,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "Sürüm 2.1.1 Kararlı",
+        "Sürüm 2.2.2 Kararlı",
         "Maximus Prime Software tarafından yayınlandı",
         "GPL v3 lisansı",
         "Hazır 8 dil desteği",
@@ -306,7 +238,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "版本 2.1.1 稳定版",
+        "版本 2.2.2 稳定版",
         "由 Maximus Prime Software 发行",
         "GPL v3 开源许可",
         "开箱即用支持 8 种语言",
@@ -377,7 +309,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "Sürüm 1.0.1 Kararlı",
+        "Sürüm 1.0.7 Kararlı",
         "GPL-3.0 Lisansı",
         "Sıfır Telemetri ve Bulut Bağımlılığı",
         "Sandboks Masaüstü Çalışma Zamanı",
@@ -454,7 +386,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "版本 1.0.1 稳定版",
+        "版本 1.0.7 稳定版",
         "GPL-3.0 开源许可",
         "零遥测与云端依赖",
         "沙盒桌面运行环境",
@@ -531,7 +463,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "Sürüm 3.1.0 Kararlı",
+        "Sürüm 3.3.0 Kararlı",
         "React + Rust (Tauri) Çekirdeği",
         "Çift OCR (Yerel ve WASM)",
         "OpenAI ve Gemini Entegrasyonları",
@@ -602,7 +534,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "版本 3.1.0 稳定版",
+        "版本 3.3.0 稳定版",
         "React + Rust (Tauri) 核心",
         "双 OCR（原生与 WASM）",
         "OpenAI 和 Gemini 集成",
@@ -669,7 +601,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "Sürüm 1.3.0 Kararlı",
+        "Sürüm 1.5.0 Kararlı",
         "WPF / .NET 10.0 Çekirdeği",
         "Yerel Bergamot Yapay Zeka Motoru",
         "DPI Uyumlu Yerinde Kaplama",
@@ -741,7 +673,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "版本 1.3.0 稳定版",
+        "版本 1.5.0 稳定版",
         "WPF / .NET 10.0 核心",
         "本地 Bergamot 神经网络引擎",
         "DPI 自适应原位覆盖",
@@ -769,275 +701,6 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { label: "关闭覆盖层", value: "Escape" },
         { label: "托盘单键", value: "打开 / 关闭托盘菜单" },
         { label: "托盘双击", value: "开始屏幕捕获" },
-      ],
-    },
-  },
-  primemix: {
-    tr: {
-      category: "Ses",
-      tagline: "Ortam seslerini karıştırın, kendi kitaplığınızı oluşturun ve odak sürenizi yönetin.",
-      description:
-        "Cihazınızda çalışan kişisel ses stüdyosu. Doğa seslerini, beyaz gürültüyü ve müzikleri karıştırın; Pomodoro ve uyku zamanlayıcılarıyla çalışma ortamınızı düzenleyin.",
-      longDescription:
-        "PrimeMix; odaklanma, dinlenme ve uyku için ortam sesleri hazırlamanızı sağlayan bir Windows uygulamasıdır. Tamamen cihazınızda çalışır, kullanım verisi toplamaz ve internet bağlantısı gerektirmez. MP3, WAV, OGG, FLAC ve M4A dosyalarınızı içe aktarabilir, aynı anda üç sesi ayrı ses düzeyleriyle karıştırabilirsiniz. Pomodoro sayacı, uyku zamanlayıcısı, mini oynatıcı ve sistem tepsisi desteği günlük kullanımı kolaylaştırır.",
-      features: [
-        "Kendi Sesini Getir: uygulamaya doğrudan kendi MP3, WAV, OGG, FLAC veya M4A dosyalarınızı aktarın",
-        "Aynı anda en fazla üç ortam sesini karıştırın",
-        "Her parça için ayrı ses düzeyi ve yumuşak giriş/çıkış ayarları",
-        "Esnek oynatma listesi iş akışları: ses listelerinde kategoriye göre filtreleyin veya canlı arama yapın",
-        "Sevdiğiniz ortam sesi karışımlarını kaydedin ve yeniden açın",
-        "Kaydedilen karışımları JSON dosyası olarak dışa veya içe aktarın",
-        "Entegre verimlilik zamanlayıcıları: özelleştirilebilir 25/5 Pomodoro ve 15 dakikadan 2 saate kadar uyku zamanlayıcıları",
-        "Kompakt masaüstü alanı: her zaman en üstte duran mini oynatıcı moduna geçiş",
-        "Meta veri kişiselleştirme: parça başlıklarını, kategori atamalarını ve kapak resimlerini düzenleyin",
-        "Sistem tepsisine küçülme, Windows ile başlama ve genel medya tuşları desteği",
-        "Yerel dosyalara yalnızca izin verilen uygulama kanalları üzerinden erişen güvenli çalışma modeli",
-      ],
-      capabilities: [
-        {
-          title: "Web Audio Ses Motoru",
-          description:
-            "Düşük gecikmeli miksaj, ses kod çözme ve gerçek zamanlı kazanç/geçiş eğrileri için Electron içinde Web Audio API'sini kullanır.",
-        },
-        {
-          title: "Veri Toplamadan Yerel Çalışma",
-          description:
-            "Tamamen yerel çalışır. Kayıt, bulut bağlantısı veya harici ses akışı gerektirmez — dosyalarınız tamamen cihazınızda kalır.",
-        },
-        {
-          title: "Otomatik Kitaplık Güncelleme",
-          description:
-            "Ses dizininizdeki değişiklikleri gerçek zamanlı olarak senkronize ederek yerel klasörleri dinamik arayüz kartlarıyla eşleştirir.",
-        },
-        {
-          title: "Güvenli Uygulama Yapısı",
-          description:
-            "Uygulama bölümlerini birbirinden ayırır ve yerel dosya erişimini izin verilen klasörlerle sınırlar.",
-        },
-      ],
-      highlights: [
-        "Sürüm 1.0.0 Kararlı",
-        "MIT Lisansı",
-        "Çevrimdışı Ortam Sesi Karıştırıcısı",
-        "Yerel Ses Motoru",
-      ],
-      techTable: [
-        { label: "Çalışma Zamanı", value: "Electron Masaüstü Kabuğu" },
-        { label: "Ses Çekirdeği", value: "HTML5 Web Audio API (kazanç düğümleri, konumlandırma, ses bağlamı)" },
-        { label: "Ses Çözme", value: "Yerleşik tarayıcı kod çözücüleri (MP3, WAV, Ogg, FLAC, M4A)" },
-        { label: "Uygulama İletişimi", value: "İzin verilen kanallarla sınırlandırılmış güvenli köprü" },
-        { label: "Lisans", value: "MIT Lisansı" },
-      ],
-      requirements: [
-        "Windows 10 / 11 (64-bit)",
-        "Ses çıkış cihazı (kulaklık veya hoparlör)",
-        "Kişisel ses kütüphanesi dosyaları için boş disk alanı",
-      ],
-      distribution: [
-        "Taşınabilir Windows Klasörü (ZIP arşivi, çıkarın ve çalıştırın)",
-        "Tek dosyalı taşınabilir yürütülebilir dosya (.exe)",
-      ],
-      controls: [
-        { label: "Mini Oynatıcı", value: "Özel arayüz butonu" },
-        { label: "Tepsi Tıklama", value: "Tepsi menüsünü aç / kapat" },
-        { label: "Tepsi Çift Tıklama", value: "Ses oynatmayı başlat / durdur" },
-        { label: "Medya Tuşları", value: "Windows multimedya tuşları entegrasyonu" },
-      ],
-    },
-    zh: {
-      category: "音频",
-      tagline: "高级环境音混音器、自定义音频导入器与专注时间管理器。",
-      description:
-        "本地运行、免打扰的个人环境音工作室。最多同时混合三路声音，使用可编辑标题、分类和封面整理个人音频库，并通过 Pomodoro 与睡眠定时器辅助专注和休息。",
-      longDescription:
-        "PrimeMix 是一款帮助您专注、放松和改善睡眠的 Windows 环境音混音器。它完全在本地运行，不收集使用数据，也不需要网络连接。您可以导入并整理自己的 MP3、WAV、OGG、FLAC 或 M4A 音频文件，同时混合最多三路声音并分别调整音量与淡入淡出效果。迷你播放器、封面设置、25/5 番茄钟、睡眠定时器和系统托盘控制让日常使用更方便。",
-      features: [
-        "自带音频导入：直接从界面添加个人录音、授权音乐或环境音",
-        "支持同时播放和混合最多三路环境声音",
-        "平滑淡入淡出自动化：独立的轨道音量控制和淡入淡出效果",
-        "灵活的播放列表工作流：按类别筛选或在声音列表中运行实时文本搜索",
-        "自定义混音管理：保存、加载和编目自定义环境音效组合",
-        "JSON 库便携性：将保存的混音导出和导入为标准化的配置文件",
-        "集成效率计时器：可自定义的 25/5 番茄钟和 15 分钟至 2 小时睡眠定时器预设",
-        "紧凑的桌面空间：切换到持久、置顶的迷你播放器模式",
-        "元数据个性化：编辑音轨标题、类别分配和封面艺术图",
-        "托盘制造者桌面钩子：最小化到系统托盘、开机启动并与全局媒体键集成",
-        "安全沙盒架构：严格的上下文隔离、渲染器中禁用 Node 整合以及局部媒体路径验证",
-      ],
-      capabilities: [
-        {
-          title: "Web Audio 音频引擎",
-          description:
-            "在 Electron 中利用浏览器原生的 Web Audio API 进行低延迟混音、音频解码和实时增益/淡入淡出曲线控制。",
-        },
-        {
-          title: "零遥测隐私",
-          description:
-            "完全本地运行。不需要登录、云端连接或外部资源流式传输——您的文件完全保留在您自己的设备上。",
-        },
-        {
-          title: "无阻塞磁盘同步",
-          description:
-            "实时同步声音目录的变化，动态将本地文件夹文件与 UI 编目卡片匹配。",
-        },
-        {
-          title: "Electron 安全模型",
-          description:
-            "实施隔离渲染器、严格的 CSP 标头、仅限 IPC 边界以及验证的本地文件查询路径限制。",
-        },
-      ],
-      highlights: [
-        "版本 1.0.0 稳定版",
-        "MIT 开源许可",
-        "离线环境音混音",
-        "本地音频引擎",
-      ],
-      techTable: [
-        { label: "核心运行时", value: "Electron 桌面外壳" },
-        { label: "音频核心", value: "HTML5 Web Audio API（增益节点、声像、音频上下文）" },
-        { label: "音频解码", value: "原生浏览器解码器（MP3、WAV、Ogg、FLAC、M4A）" },
-        { label: "状态与 IPC", value: "具有允许 IPC 通道的 ContextIsolated 预加载桥接" },
-        { label: "开源许可", value: "MIT License" },
-      ],
-      requirements: [
-        "Windows 10 / 11 (64位)",
-        "音频输出设备（耳机或扬声器）",
-        "用于存放个人音频文件所需的本地磁盘空间",
-      ],
-      distribution: [
-        "Windows 便携文件夹（ZIP 归档，解压即用）",
-        "单文件便携式可执行文件 (.exe)",
-      ],
-    },
-  },
-  primetetris: {
-    tr: {
-      category: "Oyunlar",
-      tagline: "Neon görseller ve tam gamepad desteğine sahip retro-fütüristik Tetris.",
-      description:
-        "Klasik Tetris'in yüksek performanslı ve modern yorumu. Prosedürel Web Audio API ses sentezleyici, dinamik siber-neon arayüz ve tak-çalıştır gamepad desteği.",
-      longDescription:
-        "PrimeTetris, klasik blok bulmaca deneyimini modern neon görsellerle yeniden yorumlar. Windows uygulaması veya doğrudan tarayıcıda çalışan web sürümü olarak oynanabilir. Ses efektlerini ek dosya gerektirmeden çalışma sırasında üretir; Xbox, PlayStation ve genel oyun kumandalarını otomatik algılar ve yüksek skorunuzu cihazınızda saklar.",
-      features: [
-        "Parlayan kenarlıklar ve retro oyun tipografisiyle neon arayüz",
-        "Xbox ve PlayStation kumandalarını otomatik algılayan tak-çalıştır desteği",
-        "Parça düşürme, satır temizleme ve seviye atlama için düşük gecikmeli ses efektleri",
-        "Açık ve akıcı karşılama ile geçiş ekranları",
-        "Gerçek zamanlı izleme ve tek tıklamayla sıfırlama seçeneğine sahip dinamik yüksek skor paneli",
-        "Geniş ekran ile kompakt pencere boyutları arasında anında ayarlanan duyarlı düzen",
-        "Doğrudan duraklatma ekranı üzerinden erişilebilen entegre stüdyo iletişim detayları",
-        "Klavye, yön tuşları ve oyun kumandası arasında tutarlı kontroller",
-        "Duraklatma, devam etme, yeniden başlatma ve oyun sonu ekranları",
-        "Çevrimiçi kontrol kılavuzlarıyla anında güncellenen çift dilli arayüz (İngilizce ve Türkçe)",
-      ],
-      capabilities: [
-        {
-          title: "Web Audio Ses Sentezleme",
-          description:
-            "Büyük ses dosyalarına ihtiyaç duymadan, osilatörler ve kazanç düğümleri kullanarak ses efektlerini çalışma zamanında prosedürel olarak üretir.",
-        },
-        {
-          title: "Oyun Kumandası Desteği",
-          description:
-            "Yön pedi, sol analog çubuk, A/X, Start ve Select düğmelerini otomatik olarak eşler.",
-        },
-        {
-          title: "Üç Farklı Sürüm",
-          description:
-            "Taşınabilir Windows uygulaması, kurulum paketi ve tarayıcıda çalışan web sürümü sunar.",
-        },
-      ],
-      highlights: [
-        "Sürüm 1.0.0 Kararlı",
-        "MIT Lisansı",
-        "Üçlü Dağıtım Modu",
-        "Prosedürel Ses Sentezleme",
-      ],
-      techTable: [
-        { label: "Oyun Motoru Çekirdeği", value: "HTML5 Canvas 2D / ES6 Oyun Döngüsü" },
-        { label: "Masaüstü Kabuğu", value: "Electron Masaüstü Uygulama sarmalayıcısı" },
-        { label: "Ses Motoru", value: "Web Audio API prosedürel ses sentezleme" },
-        { label: "Giriş Eşleme", value: "W3C Gamepad API (Xbox / DualShock / Genel)" },
-        { label: "Skor Depolama", value: "localStorage (Web) & JSON Dosyası (Taşınabilir/Kurulum)" },
-        { label: "Lisans", value: "MIT Lisansı" },
-      ],
-      requirements: [
-        "Masaüstü sürümleri için Windows 10 / 11",
-        "Web sürümü için modern bir web tarayıcısı",
-        "İsteğe bağlı kablolu veya Bluetooth gamepad denetleyicisi",
-      ],
-      distribution: [
-        "Taşınabilir Windows Çalıştırılabilir Dosyası (skorları yerel ./data/ klasöründe saklar)",
-        "Masaüstü kısayollarıyla Windows Kurulum Sihirbazı (Setup.exe)",
-        "Tamamen tarayıcıda çalışan statik web uygulaması",
-      ],
-      controls: [
-        { label: "Bloğu Taşı", value: "Yön Tuşları / WASD · Yön pedi / Sol analog çubuk" },
-        { label: "Bloğu Döndür", value: "Yukarı / W · A / X butonları" },
-        { label: "Hızlı Düşüş", value: "Aşağı / S · D-Pad aşağı / Analog aşağı" },
-        { label: "Duraklat / Devam Et", value: "Space / P / Esc · Start butonu" },
-        { label: "Yeniden Başlat", value: "F · Select butonu" },
-      ],
-    },
-    zh: {
-      category: "游戏",
-      tagline: "具有霓虹拟态视觉和手柄支持的复古未来风街机俄罗斯方块。",
-      description:
-        "经典俄罗斯方块的高性能现代重塑。具备由 Web Audio API 驱动的程序化声音合成效果、动态赛博霓虹玻璃拟态 UI 以及即插即用手柄自动识别支持。",
-      longDescription:
-        "PrimeTetris 是一款融合了复古街机风格与现代前端技术的俄罗斯方块游戏。为流畅的帧率和极低的输入延迟而设计，采用 Electron 桌面外壳与浏览器 Canvas 2D 渲染引擎。游戏配备了霓虹偏好的玻璃拟态艺术界面、高保真 Web Audio API 声音合成（无音频文件，纯代码实时计算生成音效）、即插即用手柄识别（Xbox、PlayStation 及通用 USB/蓝牙手柄）和实时高分持久化存储，支持英土双语一键切换。",
-      features: [
-        "带有动态发光边框和复古街机排版的现代霓虹玻璃拟态艺术界面",
-        "即插即用手柄支持，运行自动检测 Xbox 和 PlayStation 控制器",
-        "低延迟 Web Audio API 声音生成器，实时合成复古下落、消行与升级音效",
-        "精致的欢迎和过渡覆盖层，等待玩家显式的开始操作",
-        "动态高分计分板，支持实时跟踪与一键本地重置选项",
-        "自适应布局，可在宽屏和紧凑窗口大小之间瞬间调节",
-        "集成“关于”细节和本地化控制，可直接从暂停覆盖层呼出",
-        "键盘（WASD & 方向键）与模拟手柄摇杆之间的无缝输入映射",
-        "稳健的状态控制：清晰的暂停、继续和游戏结束覆盖层，支持即时重新开始",
-        "支持双语界面（英文和土耳其文），带有实时控制指南更新",
-      ],
-      capabilities: [
-        {
-          title: "Web Audio 声音合成",
-          description:
-            "在浏览器/Electron 运行时中使用振荡器和增益节点以程序化方式合成音效——无需庞大的静态音频文件。",
-        },
-        {
-          title: "Gamepad API 映射",
-          description:
-            "动态轮询和映射标准手柄输入，自动绑定方向键、左模拟摇杆、操作键 (A/X)、Start 和 Select 按钮。",
-        },
-        {
-          title: "三重分发目标",
-          description:
-            "构建管道可输出单文件便携式 EXE（本地数据文件夹）、Windows 安装向导程序或使用 localStorage 的静态网页版。",
-        },
-      ],
-      highlights: [
-        "版本 1.0.0 稳定版",
-        "MIT 开源许可",
-        "三重分发模式",
-        "程序化音频合成",
-      ],
-      techTable: [
-        { label: "游戏引擎核心", value: "HTML5 Canvas 2D / ES6 游戏循环" },
-        { label: "桌面外壳", value: "Electron 桌面应用包装器" },
-        { label: "音频引擎", value: "Web Audio API 程序化声音合成" },
-        { label: "输入映射", value: "W3C Gamepad API (Xbox / DualShock / 通用)" },
-        { label: "分数存储", value: "localStorage（网页版）或 JSON 文件（便携版/安装版）" },
-        { label: "开源许可", value: "MIT License" },
-      ],
-      requirements: [
-        "Windows 10 / 11 操作系统（用于桌面版）",
-        "现代网页浏览器（Chrome, Edge, Firefox, Safari 等，用于网页版）",
-        "可选的有线或蓝牙手柄控制器",
-      ],
-      distribution: [
-        "便携式 Windows 可执行程序（本地 ./data/ 目录中存储高分）",
-        "带桌面快捷方式的 Windows 安装程序 (Setup.exe)",
-        "静态 Web 应用程序（纯客户端，从浏览器加载）",
       ],
     },
   },
@@ -1189,8 +852,6 @@ export function getLocalizedProjects(lang: Lang): Project[] {
     "clipboardprime",
     "primetranslate",
     "primelens",
-    "primemix",
-    "primetetris",
   ];
 
   return projects

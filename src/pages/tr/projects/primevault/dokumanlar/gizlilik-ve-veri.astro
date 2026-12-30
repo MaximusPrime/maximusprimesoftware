@@ -1,0 +1,61 @@
+---
+import VaultLayout from '../../../../../components/primevault/VaultLayout.astro';
+import DocsSidebar from '../../../../../components/primevault/DocsSidebar.astro';
+import { vaultPath } from '../../../../../components/primevault/paths';
+---
+<VaultLayout
+  title="Veri & Gizlilik — Prime Vault Dokümantasyon"
+  description="Prime Vault veri sahipliği, yerel öncelikli çalışma modeli, hangi verilerin cihazda kaldığı ve yedekleme politikası."
+>
+  <div class="container">
+    <div class="docs-layout">
+      <DocsSidebar currentPath="/dokumanlar/gizlilik-ve-veri/" />
+      <article class="docs-content">
+        <span class="badge badge-gold">Veri Politikası</span>
+        <h1>Gizlilik ve Veri Yönetimi</h1>
+        <p class="lead">Prime Vault yerel öncelikli çalışır: temel finans kayıtları cihazınızda tutulur, çevrim içi aktarım yalnızca ilgili özellikleri etkinleştirdiğinizde gerçekleşir.</p>
+
+        <h2>Veri İzolasyonu: Ne Nerede Saklanır?</h2>
+        <p>Prime Vault, veri gizliliğini şeffaf bir izolasyon politikasıyla yönetir. Aşağıda hangi verilerin sadece cihazınızda kaldığını ve hangilerinin isteğe bağlı bulut senkronizasyonuna dahil olduğunu görebilirsiniz:</p>
+
+        <h3>Sadece Cihazınızda Kalan Veriler</h3>
+        <p>Aşağıdaki veriler mevcut senkronizasyon kapsamının dışındadır ve normal kullanımda cihazda tutulur:</p>
+        <ul>
+          <li><strong>Muhasebe Defteri Detayları:</strong> Tüm borç-alacak kayıtları ve bakiye geçmişi.</li>
+          <li><strong>Güvenlik Denetim Kayıtları:</strong> Giriş denemeleri, kilit açma ve veritabanı erişim logları.</li>
+          <li><strong>Döviz Kuru Önbelleği:</strong> Çevrimdışı çalışma için saklanan kur bilgileri.</li>
+          <li><strong>Kişi Rehberi:</strong> İşlemlerde kullandığınız kişi ve bağlantı kayıtları.</li>
+          <li><strong>Cihaz Ayarları:</strong> Tema, dil ve arayüz tercihleri.</li>
+        </ul>
+
+        <h3>Buluta Giden Veriler (İsteğe Bağlı)</h3>
+        <p>Senkronizasyon özelliğini etkinleştirirseniz aşağıdaki veriler <strong>cihazınızda şifrelenerek</strong> hizmet sağlayıcılarına aktarılır:</p>
+        <ul>
+          <li>Şifreli hesap kayıtları</li>
+          <li>Şifreli gelir, gider ve transfer işlemleri</li>
+          <li>Şifreli güvenli notlar ve borç kayıtları</li>
+          <li>Tekrarlayan işlem tanımları</li>
+          <li>Kullanıcı profil ve şifreleme meta verileri</li>
+        </ul>
+
+        <div class="notice">
+          <p><strong>Önemli:</strong> Senkronizasyon varsayılan olarak kapalıdır. Aktif etmeseniz bile uygulama tam işlevsel olarak çalışır — internet bağlantısı zorunlu değildir.</p>
+        </div>
+
+        <h2>Yedekleme ve Kurtarma</h2>
+        <ul>
+          <li><strong>Yerel Yedekleme:</strong> Dilediğiniz an veritabanının şifreli yedeğini dışa aktarabilirsiniz. Yedek dosyası PIN'iniz olmadan açılamaz.</li>
+          <li><strong>Şifreli taşıma:</strong> <code>.pvault</code> yedeği doğru PIN ile başka bir desteklenen cihazda geri yüklenebilir. Dosyayı ve PIN’i ayrı, güvenli konumlarda saklayın.</li>
+          <li><strong>Kurtarma Kodu:</strong> İlk kurulumda size verilen benzersiz kurtarma kodu ile PIN'inizi unutsanız bile verilerinize erişebilirsiniz.</li>
+        </ul>
+
+        <h2>Veri Silme</h2>
+        <p>Yerel kasayı sildiğinizde uygulamaya ait veritabanı dosyaları kaldırılır. Çevrim içi hesabı veya bulut yedeklerini ayrıca uygulamadaki silme seçenekleriyle kaldırabilirsiniz. Depolama ortamlarının, işletim sistemi yedeklerinin ve hizmet sağlayıcıların teknik saklama sürelerinin silme sonucunu etkileyebileceğini unutmayın.</p>
+
+        <div class="notice info">
+          <p><strong>KVKK bilgisi:</strong> İsteğe bağlı çevrim içi özelliklerde hesap, teknik günlük ve şifreli içerik verileri işlenebilir. İşleme amaçları, hizmet sağlayıcılar ve başvuru yöntemi için <a href={vaultPath('/gizlilik/')}>Gizlilik Politikası</a>nı inceleyin.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</VaultLayout>

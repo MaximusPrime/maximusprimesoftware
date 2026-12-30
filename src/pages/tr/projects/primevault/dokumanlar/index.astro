@@ -1,0 +1,75 @@
+---
+import VaultLayout from '../../../../../components/primevault/VaultLayout.astro';
+import DocsSidebar from '../../../../../components/primevault/DocsSidebar.astro';
+import { vaultPath } from '../../../../../components/primevault/paths';
+---
+<VaultLayout
+  title="Uygulamayı Keşfedin — Prime Vault"
+  description="Prime Vault kişisel finans uygulamasının kullanımı, detaylı özellikleri, güvenlik standartları ve veri politikası."
+>
+  <div class="container">
+    <div class="docs-layout">
+      <DocsSidebar currentPath="/dokumanlar/" />
+      <article class="docs-content">
+        <span class="badge badge-gold">Uygulamayı Keşfedin</span>
+        <h1>Ürün Rehberi</h1>
+        <p class="lead">Prime Vault'un gelişmiş güvenlik modelini, bütçe altyapısını ve veri koruma ilkelerini ayrıntılı olarak inceleyin.</p>
+
+        <div class="notice info">
+          <p><strong>Platform:</strong> Windows 10/11 x64 Masaüstü Uygulaması<br/>
+          <strong>Güncel Sürüm:</strong> v2.5.0 &nbsp;|&nbsp; <strong>Veri Koruması:</strong> AES-256 tabanlı şifreleme</p>
+        </div>
+
+        <p>Prime Vault Personal Safe açık kaynak olarak geliştirilmektedir. Uygulama kodunu incelemek, sürüm geçmişini görmek veya teknik bildirim oluşturmak için <a href="https://github.com/MaximusPrime/PrimeVault" target="_blank" rel="noopener noreferrer">GitHub kaynak kodu deposunu</a> ziyaret edebilirsiniz.</p>
+
+        <h2>Rehber Modülleri</h2>
+        <p>Aşağıdaki kılavuzlar, Prime Vault'un temel bölümlerini ve güvenlik standartlarını ayrıntılı olarak açıklar. İlgilendiğiniz konuya tıklayarak detaylara ulaşabilirsiniz.</p>
+
+        <div class="feature-grid" style="margin-top:20px;">
+          <a href={vaultPath('/dokumanlar/banking-engine-blueprint/')} class="card">
+            <span class="icon">📐</span>
+            <h3>Finans Motoru Mimarisi</h3>
+            <p>Bakiye doğruluğu, çift taraflı kayıt ilkesi, çoklu para birimi ve hesaplama motorunun çalışma esasları.</p>
+          </a>
+          <a href={vaultPath('/dokumanlar/mimari/')} class="card">
+            <span class="icon">⚙️</span>
+            <h3>Sistem Mimarisi</h3>
+            <p>Masaüstü uygulama katmanları, yerel veritabanı yapısı ve süreçler arası güvenlik sınırları.</p>
+          </a>
+          <a href={vaultPath('/dokumanlar/guvenlik/')} class="card">
+            <span class="icon">🛡️</span>
+            <h3>Güvenlik & Şifreleme</h3>
+            <p>AES-256 şifreleme modeli, master PIN koruması, otomatik kilit ve bellek koruma sistemi.</p>
+          </a>
+          <a href={vaultPath('/dokumanlar/gizlilik-ve-veri/')} class="card">
+            <span class="icon">🔒</span>
+            <h3>Veri & Gizlilik</h3>
+            <p>Hangi verilerin cihazda kaldığını ve isteğe bağlı çevrim içi özelliklerde nelerin aktarıldığını öğrenin.</p>
+          </a>
+          <a href={vaultPath('/dokumanlar/senkronizasyon/')} class="card">
+            <span class="icon">☁️</span>
+            <h3>Bulut Senkronizasyonu</h3>
+            <p>İsteğe bağlı uçtan uca şifreli senkronizasyon, cihazlar arası eşitleme ve veri çakışma çözümü.</p>
+          </a>
+        </div>
+
+        <h2>Temel Tasarım Prensipleri</h2>
+        <p>Prime Vault, kullanıcı deneyiminde aşağıdaki temel prensiplerle geliştirilmektedir:</p>
+        <ul>
+          <li><strong>Yerel Öncelikli:</strong> Kişisel finans kayıtlarınız kendi cihazınızda şifreli saklanır. Temel kullanım için internet bağlantısı zorunlu değildir.</li>
+          <li><strong>Tutarlı Bakiye Yapısı:</strong> Çift taraflı kayıt modeli ve tam sayı hesaplamaları, kayıt ve yuvarlama hatası riskini azaltır.</li>
+          <li><strong>Tam Veri Gizliliği:</strong> Verileriniz üçüncü şahıslara satılmaz, reklam veya izleme mekanizmaları içermez.</li>
+          <li><strong>AES-256 Şifreleme:</strong> Hassas kayıtlar cihaz üzerinde şifreli biçimde saklanır.</li>
+        </ul>
+
+        <div style="margin-top:32px; padding:24px; border:1px solid var(--line-gold); border-radius:16px; background:rgba(232,189,99,0.04); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+          <div>
+            <strong style="display:block; font-size:1.05rem; color:var(--text)">Prime Vault Microsoft Store’a Geliyor</strong>
+            <span style="font-size:0.88rem; color:var(--muted)">Windows 10/11 sürümü yayın hazırlıklarını tamamlıyor.</span>
+          </div>
+          <span class="button primary button-disabled" aria-disabled="true">Yakında Microsoft Store’da</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</VaultLayout>

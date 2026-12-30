@@ -192,11 +192,11 @@ const en: PrimeMonitorCopy = {
   filterWeb: "Web & tools",
   badge: "High-Performance Hardware & System Telemetry",
   filterMenus: "Menus",
-  updateTitle: "What’s new in 2.1.1",
+  updateTitle: "What’s new in 2.2.2",
   updates: [
-    "Game 2 keeps its 16:11 shape as you resize it. Live FPS follows the foreground game, even when another app reports a higher frame rate.",
-    "Pin a sensor to its device and check Diagnostics to see which metrics share a sensor. Set separate temperature alerts for the CPU, GPU, motherboard and disk.",
-    "Turn off traffic recording in System settings to pause daily counters while keeping your saved history.",
+    "Adaptive brightness samples the visible taskbar background on dark Windows themes with separate thresholds to prevent flicker and pauses when hidden or fullscreen.",
+    "Taskbar panel background toggles cleanly from the menu or Settings, activates automatically on light or bright taskbars, and supports 0% opacity with crisp opaque text.",
+    "In-app Update and restart downloads the matching release, verifies size and SHA-256 digest before installing, and supports optional daily update checks in About.",
   ],
   galleryCaptions: {
     g34: "Main panel and tray menu",
@@ -417,11 +417,11 @@ const tr: PrimeMonitorCopy = {
   filterSettings: "Ayarlar",
   filterWeb: "Web ve araçlar",
   filterMenus: "Menüler",
-  updateTitle: "2.1.1 ile gelen yenilikler",
+  updateTitle: "2.2.2 ile gelen yenilikler",
   updates: [
-    "Oyun 2 yeniden boyutlandırılırken 16:11 oranını korur. Başka bir uygulama daha yüksek FPS bildirse bile ön plandaki oyunun kare hızı gösterilir.",
-    "Sensörleri ait oldukları cihaza göre sabitleyin. Aynı sensörü kullanan ölçümleri Tanılama ekranında görün. İşlemci, ekran kartı, anakart ve disk için sıcaklık uyarılarını ayrı ayrı açın.",
-    "Geçmiş kayıtları koruyarak günlük sayaçları duraklatmak için Sistem ayarlarından trafik kaydını kapatın.",
+    "Uyarlanabilir parlaklık, koyu Windows temalarında görev çubuğunun arka planını ayrı bir iş parçacığında örnekler; titremeyi önler ve tam ekranda otomatik duraklar.",
+    "Görev çubuğu paneli arka planı menüden veya Ayarlardan açılıp kapatılabilir; açık temalarda otomatik etkinleşir ve %0 opaklıkta bile net metin sunar.",
+    "Uygulama içi Güncelle ve yeniden başlat özelliği eşleşen paketi indirir, kurulumdan önce boyut ve SHA-256 doğrulaması yapar; Hakkında bölümünde isteğe bağlı günlük kontrol sunar.",
   ],
   galleryCaptions: {
     g34: "Ana panel ve sistem tepsisi menüsü",
@@ -640,11 +640,11 @@ const zh: PrimeMonitorCopy = {
   filterSettings: "设置",
   filterWeb: "Web 与工具",
   filterMenus: "菜单",
-  updateTitle: "2.1.1 版本更新",
+  updateTitle: "2.2.2 版本更新",
   updates: [
-    "调整游戏 2 组件大小时保持 16:11 比例。即使其他应用报告更高的帧率，实时 FPS 仍会跟踪前台游戏。",
-    "固定指定设备的传感器，在诊断中查看共享同一传感器的指标。可单独启用 CPU、GPU、主板和磁盘温度警报。",
-    "在系统设置中关闭流量记录即可暂停每日统计，已保存的历史记录会保留。",
+    "自适应亮度在深色 Windows 主题下于后台线程采样任务栏背景，采用独立阈值防止闪烁，并在隐藏或全屏时自动暂停。",
+    "任务栏面板背景可在菜单或设置中切换，在浅色或明亮任务栏上自动启用，并支持 0% 不透明度与清晰文字。",
+    "应用内“更新并重启”会下载匹配的安装包，安装前校验文件大小与 SHA-256，并在“关于”页面支持可选每日检查。",
   ],
   galleryCaptions: {
     g34: "主面板和系统托盘菜单",

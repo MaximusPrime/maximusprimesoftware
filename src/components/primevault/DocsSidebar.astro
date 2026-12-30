@@ -1,0 +1,29 @@
+---
+import { vaultPath } from './paths';
+
+interface Props {
+  currentPath?: string;
+}
+const { currentPath = '' } = Astro.props;
+
+const menuItems = [
+  { path: '/dokumanlar/', label: 'Genel Bakış' },
+  { path: '/dokumanlar/banking-engine-blueprint/', label: 'Finans Motoru Mimarisi' },
+  { path: '/dokumanlar/mimari/', label: 'Sistem Mimarisi' },
+  { path: '/dokumanlar/guvenlik/', label: 'Güvenlik & Şifreleme' },
+  { path: '/dokumanlar/gizlilik-ve-veri/', label: 'Veri & Gizlilik' },
+  { path: '/dokumanlar/senkronizasyon/', label: 'Bulut Senkronizasyonu' },
+];
+---
+<aside class="docs-sidebar">
+  <strong>Dokümantasyon</strong>
+  <ul class="docs-menu">
+    {menuItems.map(item => (
+      <li>
+        <a href={vaultPath(item.path)} class={currentPath === item.path ? 'active' : ''}>
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</aside>

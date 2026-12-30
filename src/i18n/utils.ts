@@ -60,6 +60,8 @@ export function localePath(path: string, lang: Lang): string {
 /** Switch current full pathname to another language. */
 export function switchLangPath(pathname: string, to: Lang): string {
   const bare = stripLangFromPath(pathname);
+  // The Prime Vault guide and policies are available in Turkish only.
+  if (to !== "tr" && bare.startsWith("/projects/primevault/")) return localePath("/projects/primevault", to);
   return localePath(bare, to);
 }
 

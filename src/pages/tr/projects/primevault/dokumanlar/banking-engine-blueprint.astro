@@ -1,0 +1,94 @@
+---
+import VaultLayout from '../../../../../components/primevault/VaultLayout.astro';
+import DocsSidebar from '../../../../../components/primevault/DocsSidebar.astro';
+import { withBase } from '../../../../../i18n/utils';
+---
+<VaultLayout
+  title="Finans Motoru Mimarisi — Prime Vault Dokümantasyon"
+  description="Prime Vault finans motoru: çift taraflı muhasebe, kuruş hassasiyeti, zarf şifreleme, bellek koruması ve kur dönüşüm motoru."
+>
+  <div class="container">
+    <div class="docs-layout">
+      <DocsSidebar currentPath="/dokumanlar/banking-engine-blueprint/" />
+      <article class="docs-content">
+        <span class="badge badge-cyan">Teknik Mimari</span>
+        <h1>Finans Motoru Mimarisi</h1>
+        <p class="lead">Bu doküman, Prime Vault'un finansal hesaplama motorunun teknik tasarım kararlarını ve mühendislik detaylarını açıklar.</p>
+
+        <div class="notice">
+          <p><strong>Mimari Rapor:</strong> Bu sayfa, Prime Vault'un 15 sayfalık mimari raporundaki temel mühendislik kararlarını özetlemektedir. Aşağıdaki infografik, sistemin genel görünümünü sunar.</p>
+        </div>
+
+        <div class="architecture-figure">
+          <img src={withBase('/products/primevault/architecture.webp')} alt="Prime Vault finans motoru mimari şeması" loading="lazy" width="2752" height="1536" />
+        </div>
+
+        <h2>1. Çift Taraflı Muhasebe</h2>
+        <p>Bazı basit kayıt modelleri yalnızca güncel bakiye değerini saklar. Prime Vault ise hareketlerin kaynağını izlenebilir tutmak için işlem temelli bir defter yapısı kullanır.</p>
+
+        <p>Prime Vault, muhasebe sistemlerinde kullanılan <strong>çift taraflı defter</strong> ilkesini uygular:</p>
+        <ul>
+          <li>Her gelir, gider veya transfer kaydı <strong>borç</strong> ve <strong>alacak</strong> kayıtlarına dönüştürülür.</li>
+          <li>Gerçek bakiye, tüm kayıtların toplamından hesaplanır — doğrudan değiştirilemez.</li>
+          <li>Defter denklemi her zaman korunur: tüm borçların toplamı, tüm alacakların toplamına eşittir.</li>
+          <li>Bu kurallar, açıklanamayan bakiye farklarının oluşma riskini azaltır ve hataların denetlenmesini kolaylaştırır.</li>
+        </ul>
+
+        <h2>2. Kuruş Hassasiyeti</h2>
+        <p>Bilgisayarlar kayan noktalı ondalık sayılarla çalışırken yuvarlama hataları üretebilir. Örneğin <code>0.1 + 0.2</code> işlemi çoğu programlama dilinde <code>0.30000000000000004</code> sonucunu verir. Bu küçük farklar çok sayıda işlemde birikebilir.</p>
+
+        <p>Prime Vault'un çözümü:</p>
+        <ul>
+          <li>Parasal değerler, desteklenen para biriminin en küçük birimi cinsinden tam sayı olarak saklanır ve işlenir.</li>
+          <li>Hassas kur dönüşümleri için 20 haneye kadar hassasiyet sağlayan Decimal.js kütüphanesi kullanılır.</li>
+          <li>Bu yaklaşım, ikili kayan nokta aritmetiğinden kaynaklanan tipik yuvarlama hatalarını önler.</li>
+        </ul>
+
+        <h2>3. Zarf Şifreleme (Envelope Encryption)</h2>
+        <p>Verileriniz doğrudan PIN'inizle değil, iki katmanlı bir anahtar sistemiyle korunur:</p>
+
+        <ol>
+          <li><strong>PIN + Tuz → KEK:</strong> Ana PIN’iniz ve cihazınıza özel bir tuz, PBKDF2 algoritması ile 200.000 yinelemede <strong>Anahtar Şifreleme Anahtarı (KEK)</strong>na dönüştürülür.</li>
+          <li><strong>KEK → DEK:</strong> KEK, veritabanınızı fiilen şifreleyen rastgele üretilmiş <strong>Veritabanı Şifreleme Anahtarı (DEK)</strong>'ni açar.</li>
+          <li><strong>DEK → Veritabanı:</strong> DEK ile şifrelenmiş SQLite veritabanı çözülerek erişilebilir hale gelir.</li>
+        </ol>
+
+        <p><strong>PIN değişikliği:</strong> Uygulama, güvenlik gereksinimlerine uygun biçimde anahtarları yeniden türetir ve ilgili şifreli verileri günceller. İşlem süresi veri miktarına göre değişir.</p>
+
+        <h2>4. Aktif Bellek Koruması</h2>
+        <p>Uygulama, şifreleme anahtarlarının bellekte tutulduğu süreyi sınırlandırmak için oturum kilitleme ve bellek temizleme önlemleri uygular:</p>
+        <ul>
+          <li>Oturum kilitlendiğinde bellekte tutulan anahtar malzemesi temizlenerek açık kalma süresi azaltılır.</li>
+          <li>Ardışık hatalı PIN denemelerinde katlanarak artan bekleme süresi uygulanır.</li>
+          <li>Kullanıcı hareketsiz kaldığında veya <code>Ctrl+L</code> ile uygulamayı kilitlediğinde bellekteki tüm hassas veriler temizlenir.</li>
+        </ul>
+
+        <h2>5. Çapraz Kur Dönüşüm Motoru (Bridge Method)</h2>
+        <p>Farklı para birimleri arasındaki transferlerde değer kaybı olmaması için 3 aşamalı köprü yaklaşımı uygulanır:</p>
+        <ol>
+          <li><strong>Dönüşüm:</strong> Ödenen para birimi, hedef para birimine yüksek hassasiyetle dönüştürülür.</li>
+          <li><strong>Kapanış:</strong> Dönüştürülen net tutar ilgili hesaba aktarılır.</li>
+          <li><strong>Dengeleme:</strong> Dönüşümden kaynaklanan küçük yuvarlama farkları “Kur Farkı” hesabına aktarılır ve defter dengesi korunur.</li>
+        </ol>
+
+        <div class="notice info">
+          <p><strong>Desteklenen Para Birimleri:</strong> TRY, USD, EUR, GBP ve Altın (XAU). Sistem mimarisi, gelecekte ek para birimlerinin eklenmesine olanak tanıyacak şekilde tasarlanmıştır.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</VaultLayout>
+
+<style>
+  .architecture-figure {
+    margin: 30px 0;
+  }
+
+  .architecture-figure img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line-gold);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+</style>

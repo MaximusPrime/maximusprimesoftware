@@ -1,0 +1,80 @@
+---
+import VaultLayout from '../../../../components/primevault/VaultLayout.astro';
+---
+<VaultLayout title="Destek — Prime Vault" description="Prime Vault destek kanalları, yardım merkezi ve iletişim bilgileri.">
+  <header class="legal-hero"><div class="container"><span class="eyebrow">Yardım Merkezi</span><h1>Size nasıl yardımcı olabiliriz?</h1><p class="lead">Sorularınızı, hata bildirimlerinizi ve geri bildirimlerinizi doğrudan geliştiriciye iletebilirsiniz.</p></div></header>
+  <div class="container prose">
+
+    <h2>İletişim Kanalları</h2>
+    <p>Sorularınız, kurulum yardımı, geri bildirimleriniz veya kurumsal talepleriniz için aşağıdaki iletişim kanallarımızdan bize ulaşabilirsiniz:</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <strong>Kurumsal İletişim & İş Birliği</strong>
+        <a href="mailto:maximusprimesoftware@gmail.com">maximusprimesoftware@gmail.com</a>
+        <span>Genel sorular, mağaza iletişimi ve iş birliği talepleri</span>
+      </div>
+      <div class="contact-card">
+        <strong>Prime Vault Müşteri Desteği</strong>
+        <a href="mailto:primevault.personalsafe@gmail.com">primevault.personalsafe@gmail.com</a>
+        <span>Kurulum yardımı, ürün geri bildirimleri ve kullanım sorunları</span>
+      </div>
+    </div>
+
+    <h2>Destek Kapsamımız</h2>
+    <ul>
+      <li>Uygulama kurulumu ve güncelleme işlemleri</li>
+      <li>Şifreleme, güvenlik ve veri koruma soruları</li>
+      <li>Çoklu para birimi, bütçe takibi ve kullanım detayları</li>
+      <li>Geri bildirimler, hata raporları ve öneriler</li>
+    </ul>
+
+    <h2>Güvenlik Bildirimleri</h2>
+    <p>Bir güvenlik veya gizlilik sorunu fark ederseniz ayrıntıları <a href="mailto:primevault.personalsafe@gmail.com" style="color:var(--gold2)">primevault.personalsafe@gmail.com</a> adresine iletebilirsiniz. Bildiriminiz incelenerek mümkün olan en kısa sürede yanıtlanır. E-postanıza PIN, kurtarma kodu veya finansal kayıt eklemeyin.</p>
+
+    <div class="notice"><strong>Önemli Bilgilendirme:</strong> Prime Vault bir finansal danışmanlık veya bankacılık uygulaması değildir. Kişisel kayıtlarınızı kendi cihazınızda tutmanıza olanak tanıyan bir masaüstü yazılımıdır.</div>
+  </div>
+</VaultLayout>
+
+<style>
+  .legal-hero h1,
+  .prose h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin: 20px 0 12px;
+  }
+  .contact-card {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(16, 38, 65, 0.6), rgba(9, 24, 42, 0.75));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .contact-card strong {
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+  .contact-card a {
+    color: var(--gold2);
+    font-weight: 600;
+    font-size: 0.9rem;
+    word-break: break-all;
+  }
+  .contact-card a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+  }
+  .contact-card span {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  @media(max-width: 600px) {
+    .contact-cards { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import VaultLayout from '../../../../../components/primevault/VaultLayout.astro';
+import DocsSidebar from '../../../../../components/primevault/DocsSidebar.astro';
+---
+<VaultLayout
+  title="Sistem Mimarisi — Prime Vault Dokümantasyon"
+  description="Prime Vault uygulama katmanları, süreç izolasyonu, modül yapısı ve veritabanı altyapısı."
+>
+  <div class="container">
+    <div class="docs-layout">
+      <DocsSidebar currentPath="/dokumanlar/mimari/" />
+      <article class="docs-content">
+        <span class="badge badge-gold">Sistem Mimarisi</span>
+        <h1>Katmanlı Uygulama Mimarisi</h1>
+        <p class="lead">Prime Vault, kullanıcı arayüzü ile hassas veritabanı ve güvenlik işlemlerini ayrı süreçlerde yöneterek erişim yüzeyini sınırlar.</p>
+
+        <h2>Süreç İzolasyonu</h2>
+        <p>Electron mimarisinde arayüz süreci (renderer) doğrudan veritabanına veya işletim sistemi kaynaklarına erişemez. Tüm veri işlemleri güvenli IPC (Inter-Process Communication) kanalları üzerinden yürütülür. Bu izolasyon, zararlı kod enjeksiyonuna karşı ek bir koruma katmanı sağlar.</p>
+
+        <p>Veri akışı aşağıdaki sırayı izler:</p>
+        <ol>
+          <li><strong>Kullanıcı Arayüzü (Renderer):</strong> React ile oluşturulmuş arayüz, sadece izin verilen API yüzeylerine erişebilir.</li>
+          <li><strong>Güvenlik Köprüsü (Preload / Context Bridge):</strong> Renderer'ın erişebileceği fonksiyonlar burada kısıtlanır ve filtrelenir.</li>
+          <li><strong>Ana süreç yönlendiricisi:</strong> İzin verilen istekleri işler; kritik girdiler şema ve iş kurallarıyla doğrulanır.</li>
+          <li><strong>İş Mantığı & Veritabanı:</strong> Doğrulanmış istekler finans motoru, kriptografi modülü veya veritabanına yönlendirilir.</li>
+        </ol>
+
+        <h2>Modül Yapısı</h2>
+        <p>Uygulama, sorumlulukları net olarak ayrılmış modüllerden oluşur:</p>
+        <ul>
+          <li><strong>Veritabanı modülü:</strong> SQLite veritabanı sürücüsünü, şema geçişlerini ve SQLCipher uyumlu şifreleme katmanını yönetir.</li>
+          <li><strong>Güvenlik Modülü:</strong> PBKDF2 anahtar türetimi, AES-256-GCM zarf şifrelemesi ve RAM bellek sıfırlama işlemlerini gerçekleştirir.</li>
+          <li><strong>Defter Motoru:</strong> Çift taraflı muhasebe kuralları, bakiye mutabakatı ve borç/alacak hesaplama mantığını içerir.</li>
+          <li><strong>Döviz modülü:</strong> Kur önbelleğini, yüksek hassasiyetli dönüşümleri ve gerçekleşen kur farkı hesaplamalarını yönetir.</li>
+          <li><strong>Arayüz Katmanı:</strong> React, TypeScript ve Recharts ile oluşturulmuş kullanıcı deneyimi.</li>
+        </ul>
+
+        <h2>Veritabanı Altyapısı</h2>
+        <p>Yerel veri deposu, şifreli SQLite (SQLCipher) ile yönetilir. Performans ve veri bütünlüğü için <strong>WAL (Write-Ahead Logging)</strong> modu aktiftir. Bu sayede okuma ve yazma işlemleri birbirini bloke etmeden eş zamanlı çalışabilir.</p>
+
+        <div class="notice">
+          <p><strong>Mükerrer işlem koruması:</strong> Desteklenen işlem akışlarında benzersiz istek anahtarları ve veritabanı kısıtları kullanılarak yinelenen kayıt riski azaltılır.</p>
+        </div>
+
+        <div class="notice info">
+          <p><strong>Neden Electron?</strong> Yerel SQLite veritabanı, dosya sistemi erişimi ve masaüstü entegrasyonları için Electron tercih edilmiştir. Süreç ayrımı ve izin verilen iletişim kanalları, tarayıcı arayüzü ile sistem kaynakları arasında kontrollü bir sınır kurulmasına yardımcı olur.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</VaultLayout>

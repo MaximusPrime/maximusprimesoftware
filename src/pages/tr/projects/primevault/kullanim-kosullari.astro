@@ -1,0 +1,27 @@
+---
+import VaultLayout from '../../../../components/primevault/VaultLayout.astro';
+import { vaultPath } from '../../../../components/primevault/paths';
+---
+<VaultLayout title="Kullanım Koşulları — Prime Vault" description="Prime Vault web sitesi ve yazılımı için kullanım koşulları.">
+  <header class="legal-hero"><div class="container"><span class="eyebrow">Yasal Hizmet Şartları</span><h1>Kullanım Koşulları.</h1><p class="lead">Prime Vault web sitesini ve uygulamasını kullanırken geçerli olan temel kullanım ilkeleri.</p></div></header>
+  <article class="container prose">
+    <p><strong>Son güncelleme:</strong> 22 Temmuz 2026</p>
+
+    <h2>1. Ürünün Amacı ve Kapsamı</h2>
+    <p>Prime Vault, kullanıcıların kişisel finansal kayıtlarını kendi cihazlarında düzenlemesine, bütçe takibi yapmasına ve portföylerini görselleştirmesine yardımcı olan bir masaüstü yazılımıdır. Banka, ödeme kuruluşu, aracı kurum, muhasebe bürosu veya yatırım danışmanlığı hizmeti değildir.</p>
+
+    <h2>2. Finansal Kararlar ve Sorumluluk</h2>
+    <p>Uygulama içerisinde sunulan hesaplamalar, bütçe grafikleri ve kur çevrimleri tamamen bilgilendirme amaçlıdır. Bunlar resmi yatırım, vergi veya hukuk tavsiyesi oluşturmaz. Gerçekleştirilen finansal işlemlerin ve kararların sorumluluğu tamamen kullanıcıya aittir.</p>
+
+    <h2>3. Kullanım Lisansı ve Fikri Mülkiyet</h2>
+    <p>Prime Vault Personal Safe uygulamasının <a href="https://github.com/MaximusPrime/PrimeVault" target="_blank" rel="noopener noreferrer" style="color:var(--gold2)">kaynak kodu</a>, depoda yer alan GNU Genel Kamu Lisansı sürüm 3 (GPL-3.0) koşullarıyla sunulur. Bu lisansın tanıdığı kullanma, inceleme, değiştirme ve dağıtma hakları saklıdır. Prime Vault adı, logosu, görsel kimliği, ekran görüntüleri ve bu web sitesine özgü içerikler, ayrıca açıkça belirtilmedikçe GPL kapsamında değildir; ilgili haklar Maximus Prime Software’e aittir.</p>
+
+    <p>Uygulama kaynak kodu <strong>PrimeVault</strong> deposunda geliştirilir. Bu tanıtım ve dokümantasyon sitesinin kodu ise ayrı bir web projesidir; iki depo aynı ürünün farklı bileşenlerini barındırır.</p>
+
+    <h2>4. Yazılım Güvenilirliği ve Güncellemeler</h2>
+    <p>Yazılım sürekli geliştirilmektedir ve Microsoft Store yayını hazırlık aşamasındadır. Yazılımın kesintisiz, hatasız veya her kullanım amacına uygun olacağı garanti edilmez. Güncelleme öncesinde önemli verilerinizin şifreli yedeğini almanız önerilir.</p>
+
+    <h2>5. İletişim</h2>
+    <p>Kullanım koşullarıyla ilgili sorularınız için <a href={vaultPath('/destek/')} style="color:var(--gold2)">Destek Sayfamız</a> üzerinden bizimle iletişime geçebilirsiniz.</p>
+  </article>
+</VaultLayout>

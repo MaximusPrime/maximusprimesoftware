@@ -1,0 +1,49 @@
+---
+import VaultLayout from '../../../../../components/primevault/VaultLayout.astro';
+import DocsSidebar from '../../../../../components/primevault/DocsSidebar.astro';
+---
+<VaultLayout
+  title="Bulut Senkronizasyonu — Prime Vault Dokümantasyon"
+  description="Prime Vault isteğe bağlı şifreli bulut senkronizasyonu, sunucu güvenliği, ağ optimizasyonu ve çakışma çözümü."
+>
+  <div class="container">
+    <div class="docs-layout">
+      <DocsSidebar currentPath="/dokumanlar/senkronizasyon/" />
+      <article class="docs-content">
+        <span class="badge badge-cyan">Bulut Senkronizasyonu</span>
+        <h1>İsteğe Bağlı Bulut Senkronizasyonu</h1>
+        <p class="lead">Prime Vault senkronizasyonu varsayılan olarak kapalıdır. Etkinleştirildiğinde desteklenen kayıtlar, aktarım öncesinde cihazınızda şifrelenir.</p>
+
+        <h2>Nasıl Çalışır?</h2>
+        <p>Senkronizasyonu aktif ettiğinizde, desteklenen veri türleri (hesaplar, işlemler, notlar) cihazınızda AES-256-GCM ile şifrelendikten sonra bulut sunucusuna aktarılır. Diğer cihazınızda aynı hesapla giriş yaptığınızda, veriler indirilir ve PIN'iniz ile deşifre edilir.</p>
+
+        <div class="notice">
+          <p><strong>Önemli:</strong> Senkronizasyon kapalı olsa bile uygulama tam işlevsel olarak çalışır. Bu tamamen isteğe bağlı bir özelliktir.</p>
+        </div>
+
+        <h2>Sunucu Güvenliği</h2>
+        <p>Bulut altyapısı Supabase ve Cloudflare hizmetlerinden yararlanır. Supabase tarafında satır düzeyi güvenlik (RLS) politikaları kullanıcı kayıtlarını birbirinden ayırmaya yardımcı olur. Uygulama katmanında içerik ayrıca şifrelenir:</p>
+        <ul>
+          <li>Yetkilendirme politikaları kullanıcıların yalnızca kendi kayıtlarına erişmesini hedefler.</li>
+          <li>Finansal içerik, sunucuya okunabilir metin yerine şifreli veri olarak gönderilir.</li>
+          <li>Hesap ve teknik meta verilerinin işlenmesi için Gizlilik Politikası geçerlidir.</li>
+        </ul>
+
+        <h2>Ağ Optimizasyonu</h2>
+        <p>Gereksiz ağ trafiğini önlemek ve performansı korumak için iki katmanlı bir iletişim stratejisi uygulanır:</p>
+        <ul>
+          <li><strong>Değişiklik bildirimi:</strong> Bağlantı ve sağlayıcı koşullarına bağlı olarak diğer cihazlara güncelleme bildirimi gönderilir.</li>
+          <li><strong>Toplu gönderim:</strong> Ardışık değişiklikler paketler halinde gruplandırılarak gönderilir; böylece gereksiz ağ trafiği azaltılır.</li>
+        </ul>
+
+        <h2>Çakışma Çözümü</h2>
+        <p>Birden fazla cihazda aynı kaydı değiştirirseniz ne olur?</p>
+        <p>Prime Vault, çakışan kayıtların çözümünde son güncelleme zamanını temel alan “son yazılanı koru” yaklaşımını kullanır. Aynı kaydı çevrim dışı birden fazla cihazda düzenlerken son değişikliklerden biri diğerinin üzerine yazılabilir; önemli değişikliklerden sonra eşitleme durumunu kontrol edin.</p>
+
+        <div class="notice info">
+          <p><strong>Gelecek Planı:</strong> İlerideki sürümlerde iki cihaz arasında çakışan değişiklikleri yan yana gösteren bir "çakışma çözüm ekranı" sunulması planlanmaktadır.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</VaultLayout>

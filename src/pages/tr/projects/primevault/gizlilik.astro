@@ -1,0 +1,39 @@
+---
+import VaultLayout from '../../../../components/primevault/VaultLayout.astro';
+import { vaultPath } from '../../../../components/primevault/paths';
+---
+<VaultLayout title="Gizlilik Politikası — Prime Vault" description="Prime Vault web sitesi ve masaüstü uygulamasının gizlilik politikası ve veri güvenliği standartları.">
+  <header class="legal-hero"><div class="container"><span class="eyebrow">Gizlilik Politikası</span><h1>Veriniz, Sizin Kontrolünüzde.</h1><p class="lead">Bu sayfa Prime Vault web sitesi ile masaüstü uygulamasının temel veri güvenliği ve gizlilik yaklaşımını açıklar.</p></div></header>
+  <article class="container prose">
+    <p><strong>Son güncelleme:</strong> 22 Temmuz 2026</p>
+
+    <h2>1. Web Sitesi Veri Politikası</h2>
+    <p>Prime Vault tanıtım sitesi hesap açmanızı istemez; reklam çerezi veya davranışsal izleme kodu kullanmaz. Siteyi barındıran hizmet sağlayıcı, güvenlik ve hizmetin işletilmesi amacıyla IP adresi, istek zamanı, tarayıcı bilgisi ve istenen sayfa gibi teknik günlükleri kendi politikaları uyarınca işleyebilir.</p>
+
+    <h2>2. Masaüstü Uygulaması ve Yerel Veri İlkesi</h2>
+    <p>Prime Vault masaüstü uygulaması yerel öncelikli çalışır. Hesap, varlık, gelir ve gider kayıtları cihazınızda şifreli biçimde saklanır. Temel yerel kullanım için çevrim içi hesap gerekmez.</p>
+
+    <h2>3. İsteğe Bağlı Çevrim İçi Özellikler</h2>
+    <p>Bulut senkronizasyonunu veya yedeklemeyi etkinleştirirseniz desteklenen içerikler cihazınızda şifrelenerek Supabase ve Cloudflare altyapısına aktarılır. Google ile giriş seçeneğini kullanırsanız kimlik doğrulama için Google hesap bilgilerinizin sınırlı bir bölümü işlenir. Bu hizmetler verileri Türkiye dışında işleyebilir. Özellikleri kullanmadan önce uygulama içindeki açıklamaları ve ilgili sağlayıcıların politikalarını inceleyin.</p>
+
+    <h2>4. İşlenen Veriler ve Amaçları</h2>
+    <ul>
+      <li><strong>Kimlik ve iletişim:</strong> Destek e-postası gönderdiğinizde e-posta adresiniz ve mesaj içeriğiniz, talebinizi yanıtlamak için işlenir.</li>
+      <li><strong>Hesap bilgileri:</strong> İsteğe bağlı çevrim içi hesabı kullandığınızda hesap tanımlayıcıları, oturum ve şifreleme meta verileri kimlik doğrulama ve eşitleme için işlenir.</li>
+      <li><strong>Şifreli uygulama verileri:</strong> Yalnızca senkronizasyon veya yedekleme etkinleştirildiğinde hizmetin sağlanması amacıyla aktarılır.</li>
+      <li><strong>Teknik günlükler:</strong> Güvenlik, hata ayıklama ve hizmet sürekliliği amacıyla sınırlı süre tutulabilir.</li>
+    </ul>
+
+    <h2>5. Saklama ve Silme</h2>
+    <p>Yerel kayıtlar siz silene kadar cihazınızda kalır. Çevrim içi hesap ve şifreli bulut verileri uygulamadaki silme seçenekleriyle kaldırılabilir. Destek yazışmaları, talebin çözümü ve olası uyuşmazlıkların yönetimi için gerekli süre boyunca saklanır; yasal zorunluluk yoksa gereğinden uzun tutulmaz.</p>
+
+    <h2>6. KVKK Kapsamındaki Haklarınız</h2>
+    <p>6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesi kapsamındaki haklarınızla ilgili başvurularınızı kimliğinizi doğrulamaya elverişli bilgilerle <a href="mailto:primevault.personalsafe@gmail.com" style="color:var(--gold2)">primevault.personalsafe@gmail.com</a> adresine iletebilirsiniz. Başvuruda PIN, kurtarma kodu veya finansal kayıt paylaşmayın.</p>
+
+    <h2>7. Veri Sorumlusu ve İletişim</h2>
+    <p>Bu politika kapsamındaki veri sorumlusu Prime Vault ürününün geliştiricisi Maximus Prime Software’dir. Gizlilik soruları ve veri sahibi başvuruları için <a href={vaultPath('/destek/')} style="color:var(--gold2)">Destek Sayfası</a>ndaki iletişim kanallarını kullanabilirsiniz.</p>
+
+    <h2>8. Çocukların Gizliliği</h2>
+    <p>Prime Vault çocuklara yönelik bir hizmet değildir. Reşit olmayan kullanıcıların uygulamayı velilerinin gözetiminde kullanması önerilir.</p>
+  </article>
+</VaultLayout>

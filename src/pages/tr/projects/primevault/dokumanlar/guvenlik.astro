@@ -1,0 +1,49 @@
+---
+import VaultLayout from '../../../../../components/primevault/VaultLayout.astro';
+import DocsSidebar from '../../../../../components/primevault/DocsSidebar.astro';
+---
+<VaultLayout
+  title="Güvenlik & Şifreleme — Prime Vault Dokümantasyon"
+  description="Prime Vault zarf şifreleme modeli, AES-256-GCM, anahtar türetimi, bellek koruması ve güvenlik denetim mekanizmaları."
+>
+  <div class="container">
+    <div class="docs-layout">
+      <DocsSidebar currentPath="/dokumanlar/guvenlik/" />
+      <article class="docs-content">
+        <span class="badge badge-gold">Güvenlik Mimarisi</span>
+        <h1>Güvenlik ve Şifreleme Modeli</h1>
+        <p class="lead">Prime Vault, hassas kayıtları cihaz üzerinde şifreleyen ve erişimi kullanıcı PIN’iyle koruyan katmanlı bir güvenlik modeli kullanır.</p>
+
+        <h2>Zarf Şifreleme (Envelope Encryption)</h2>
+        <p>Verileriniz doğrudan PIN’inizle şifrelenmez. Bunun yerine PIN’den türetilen anahtar ile rastgele oluşturulan veri anahtarını birbirinden ayıran iki katmanlı bir sistem kullanılır:</p>
+
+        <ol>
+          <li><strong>Anahtar şifreleme anahtarı (KEK):</strong> Ana PIN ve benzersiz bir tuz değeri, PBKDF2 ile 200.000 yinelemede işlenerek türetilir. Bu işlem otomatik PIN denemelerinin maliyetini artırır.</li>
+          <li><strong>Veri şifreleme anahtarı (DEK):</strong> Veritabanını şifrelemek için rastgele üretilir ve saklanırken KEK ile sarılır.</li>
+        </ol>
+
+        <div class="notice">
+          <p><strong>PIN değişikliği:</strong> Güvenlik gereksinimleri doğrultusunda anahtarlar yeniden türetilir ve ilgili şifreli veriler güncellenir. Süre, veri miktarına ve cihaz performansına göre değişebilir.</p>
+        </div>
+
+        <h2>Aktif Bellek Koruması</h2>
+        <p>Hassas verilerin bellekte gereksiz süre tutulmasını azaltmak için aşağıdaki önlemler uygulanır:</p>
+        <ul>
+          <li><strong>Bellek temizliği:</strong> Oturum kapandığında veya uygulama kilitlendiğinde bellekte tutulan anahtar malzemesi temizlenir. İşletim sistemi ve çalışma zamanı davranışları nedeniyle mutlak bellek gizliliği garanti edilemez.</li>
+          <li><strong>Otomatik Oturum Kilitleme:</strong> Belirli süre hareketsizlik sonrasında uygulama otomatik olarak kilitlenir ve bellekteki hassas veriler temizlenir.</li>
+          <li><strong>Manuel Kilitleme:</strong> <code>Ctrl+L</code> kısayolu ile istediğiniz an uygulamayı hemen kilitleyebilirsiniz.</li>
+        </ul>
+
+        <h2>Kaba Kuvvet Koruması</h2>
+        <p>Yanlış PIN denemelerinde artan bekleme süreleri uygulanır. Bu mekanizma otomatik denemeleri zorlaştırır; güçlü bir PIN ve kurtarma kodunun güvenli saklanması yine de önemlidir.</p>
+
+        <h2>Veri Doğrulama Katmanı</h2>
+        <p>Uygulamanın süreçler arası iletişiminde izin verilen kanallar sınırlandırılır; kritik girdiler şema ve iş kurallarıyla doğrulanır. Geçersiz veri yapıları reddedilerek hata ve saldırı yüzeyi azaltılır.</p>
+
+        <div class="notice info">
+          <p><strong>Güvenlik kayıtları:</strong> Uygulama içindeki belirli güvenlik ve değişiklik olayları yerel denetim kayıtlarına yazılır. Bu kayıtlar güvenlik incelemesine yardımcı olur; tek başına değiştirilemezlik garantisi anlamına gelmez.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</VaultLayout>

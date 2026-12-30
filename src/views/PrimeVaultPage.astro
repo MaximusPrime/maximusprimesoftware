@@ -4,8 +4,7 @@
  * Copy is fully localized via primevault-i18n (en / tr / zh).
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ProductGallery from "../components/ProductGallery.astro";
-import { site } from "../data/site";
+import { vaultPath } from "../components/primevault/paths";
 import type { Lang } from "../i18n/config";
 import { getPrimeVaultCopy } from "../i18n/primevault-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
@@ -22,8 +21,37 @@ const project = getLocalizedProject("primevault", lang)!;
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== "primevault").slice(0, 3);
 
 const ASSET = withBase("/products/primevault");
-const downloadUrl = project.downloadUrl ?? "https://github.com/MaximusPrime/PrimeVaultPersonalSafe/releases";
-const repositoryUrl = project.github ?? "https://github.com/MaximusPrime/PrimeVaultPersonalSafe";
+const repositoryUrl = project.github ?? "https://github.com/MaximusPrime/PrimeVault";
+
+const screens = {
+  tr: ["Genel bakış", "Hesaplar", "İşlemler", "Raporlar"],
+  en: ["Dashboard", "Accounts", "Transactions", "Reports"],
+  zh: ["概览", "账户", "交易", "报表"]
+}[lang];
+const labels = {
+  tr: ["Ürün rehberi", "Ekranları incele", "Destek", "Güvenlik", "Sık sorulan sorular"],
+  en: ["Guide (TR)", "Explore screens", "Support (TR)", "Security", "FAQ"],
+  zh: ["使用指南（土耳其语）", "查看界面", "支持（土耳其语）", "安全", "常见问题"]
+}[lang];
+const faqs = {
+  tr: [
+    ["Hangi sistemlerde çalışır?", "Prime Vault, Windows 10 ve 11’in 64 bit sürümleri için geliştirilmiştir."],
+    ["Kayıtlarım buluta gönderilir mi?", "Temel kullanım için çevrim içi hesap gerekmez. Eşitlemeyi açarsanız desteklenen kayıtlar cihazınızda şifrelenerek aktarılır."],
+    ["PIN kodumu unutursam ne yapabilirim?", "Kurulumda verilen kurtarma kodunu kullanın. Kodu cihazınızdan ayrı bir yerde saklayın ve destek taleplerinde paylaşmayın."],
+    ["Hesaplar arasındaki transferler nasıl izlenir?", "Çift taraflı kayıt sistemi, bir hesaptan çıkan tutarı ve diğer hesaba giren tutarı birlikte izler."],
+    ["Uygulama üzerinden ödeme yapabilir miyim?", "Prime Vault kişisel finans kayıtlarını tutar. Bankacılık ve ödeme hizmeti sunmaz."]
+  ],
+  en: [
+    ["Which systems are supported?", "64-bit editions of Windows 10 and 11."],
+    ["Do I need a cloud account?", "Local records work offline. Optional sync encrypts supported records on your device before transfer."],
+    ["What if I forget my PIN?", "Use your setup recovery code. Keep it separate from your device and never share it with support."]
+  ],
+  zh: [
+    ["支持哪些系统？", "支持 64 位 Windows 10 和 11。"],
+    ["需要云账户吗？", "本地记账无需云账户。开启同步后，支持的记录会在设备上加密后传输。"],
+    ["忘记 PIN 怎么办？", "请使用初始设置时生成的恢复码。请单独保存，不要与客服分享。"]
+  ]
+}[lang];
 
 const highlightAccents = [
   "text-gold-300 bg-gold-500/10 ring-gold-500/25",
@@ -43,7 +71,7 @@ const highlightAccents = [
   lang={lang}
 >
   <!-- Sticky Bar -->
-  <div class="sticky top-[3.65rem] z-40 border-b border-white/5 bg-navy-950/85 backdrop-blur-xl sm:top-[3.75rem]">
+  <div class="lg:sticky top-[3.65rem] z-40 border-b border-white/5 bg-navy-950/85 backdrop-blur-xl sm:top-[3.75rem]">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
       <a href={localePath("/projects", lang)} class="text-xs font-medium text-steel-500 transition hover:text-gold-300">
         {t("products.back")}
@@ -52,7 +80,7 @@ const highlightAccents = [
         <a href="#features" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Özellikler" : lang === "zh" ? "功能" : "Features"}</a>
         <a href="#platforms" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Windows" : lang === "zh" ? "Windows" : "Windows"}</a>
         <a href="#infra" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Altyapı" : lang === "zh" ? "架构" : "Infrastructure"}</a>
-        <a href="#sync" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Senkronizasyon" : lang === "zh" ? "同步" : "Synchronization"}</a>
+        <a href="#security" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{labels[3]}</a>
         <a href="#ui-views" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Galeri" : lang === "zh" ? "画廊" : "Gallery"}</a>
         <a href="#what-not" class="rounded-lg px-2 py-1 transition hover:bg-white/5 hover:text-gold-300">{lang === "tr" ? "Ne Değildir?" : lang === "zh" ? "非承诺" : "What is NOT"}</a>
       </nav>
@@ -63,80 +91,34 @@ const highlightAccents = [
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 px-3 py-1.5 text-xs font-semibold text-navy-950 transition hover:brightness-110"
         >
-          {lang === "tr" ? "İndir" : lang === "zh" ? "下载" : "Download"}
+          GitHub ↗
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Hero Header -->
-  <section class="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24 text-center">
-    <div class="relative inline-block">
-      <div class="absolute -inset-6 rounded-full bg-gold-500/10 blur-2xl" aria-hidden="true"></div>
-      <img
-        src={`${ASSET}/logo.webp`}
-        alt="PrimeVault Logo"
-        class="relative mx-auto h-24 w-auto object-contain"
-        width="113"
-        height="58"
-        loading="eager"
-      />
+  <section class="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-6 lg:grid-cols-2 lg:py-24">
+    <div>
+      <div class="flex items-center gap-3 text-xs font-semibold tracking-widest text-gold-300">
+        WINDOWS · v2.5.0
+      </div>
+      <h1 class="gold-text mt-5 font-display text-5xl font-semibold tracking-tight sm:text-6xl">Prime Vault</h1>
+      <h2 class="mt-5 text-xl font-semibold text-white">{pv.heroKicker}</h2>
+      <p class="mt-3 leading-7 text-steel-400">{pv.heroSub}</p>
+      <div class="mt-7 flex flex-wrap gap-3 text-sm font-semibold">
+        <a href="#ui-views" class="rounded-xl bg-gradient-to-r from-gold-300 to-gold-500 px-5 py-3 text-navy-950 hover:brightness-110">{labels[1]} ↓</a>
+        <a href={vaultPath("/dokumanlar/")} class="rounded-xl border border-gold-400/35 px-5 py-3 text-gold-300 hover:bg-gold-500/10">{labels[0]} →</a>
+      </div>
     </div>
-
-    <h1 class="mt-6 font-display text-4xl font-semibold tracking-tight text-white sm:text-6xl uppercase">
-      <span class="gold-text" lang="en">PRIME VAULT</span>
-    </h1>
-    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-steel-400 mt-2">
-      {lang === "tr" ? "Kişisel Kasa" : lang === "zh" ? "个人保险库" : "Personal Safe"}
-    </p>
-    
-    <h2 class="mt-8 font-display text-2xl font-medium text-white sm:text-3xl max-w-xl mx-auto">
-      {pv.heroKicker}
-    </h2>
-    <p class="mt-4 max-w-xl text-base leading-relaxed text-steel-400 mx-auto sm:text-lg">
-      {pv.heroSub}
-    </p>
-
-    <div class="mt-10 flex flex-wrap justify-center gap-4">
-      <a
-        href="https://maximusprimesoftware.github.io/primevault/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2.5 rounded-xl border border-gold-400/40 bg-gold-500/15 px-6 py-3.5 text-sm font-semibold text-gold-300 shadow-[0_0_25px_rgba(212,175,55,0.2)] transition hover:bg-gold-500/25"
-      >
-        🌐 {lang === "tr" ? "Resmi Web Sitesi" : lang === "zh" ? "官方网站" : "Official Website"} →
-      </a>
-      <a
-        href={downloadUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 px-6 py-3.5 text-sm font-semibold text-navy-950 shadow-[0_8px_30px_rgba(212,175,55,0.25)] transition hover:brightness-110"
-      >
-        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12.75 3.75a.75.75 0 00-1.5 0v11.28l-3.22-3.22a.75.75 0 10-1.06 1.06l4.5 4.5a.75.75 0 001.06 0l4.5-4.5a.75.75 0 10-1.06-1.06l-3.22 3.22V3.75z" />
-          <path d="M3.75 16.5a.75.75 0 00-1.5 0v3A2.25 2.25 0 004.5 21.75h15a2.25 2.25 0 002.25-2.25v-3a.75.75 0 00-1.5 0v3a.75.75 0 01-.75.75H4.5a.75.75 0 01-.75-.75v-3z" />
-        </svg>
-        {pv.windowsBtn}
-      </a>
-      <a
-        href={downloadUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-gold-500/30"
-      >
-        <svg class="h-4 w-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M17.525 10.025l.487-1.125a.3.3 0 00-.55-.238l-.488 1.125h-9.948L6.538 8.662a.3.3 0 00-.55.238l.487 1.125H1.5a.75.75 0 000 1.5h21a.75.75 0 000-1.5h-4.975zM19.5 13H4.5v5.25c0 .966.784 1.75 1.75 1.75h11.5a1.75 1.75 0 001.75-1.75V13z" />
-          <path d="M7.854 4.354a.5.5 0 00-.708-.708L5.75 4.938 4.354 3.546a.5.5 0 00-.708.708l1.75 1.75a.5.5 0 00.708 0l1.75-1.75zm8.292-.708a.5.5 0 00-.708.708l1.396 1.396-1.396 1.396a.5.5 0 00.708.708l1.75-1.75a.5.5 0 000-.708l-1.75-1.75z" />
-        </svg>
-        {lang === "tr" ? "Kaynak kodu" : lang === "zh" ? "源代码" : "Source code"}
-      </a>
+    <div class="vault-stage max-lg:order-first" aria-hidden="true">
+      <div class="vault-logo-wrapper">
+        <img class="vault-logo" src={ASSET + "/logo.webp"} alt="" width="512" height="512" fetchpriority="high" />
+      </div>
     </div>
-
-
   </section>
 
   <!-- Features Grid -->
-  <section id="features" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
+  <section id="features" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-36">
     <div class="mx-auto max-w-2xl text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{pv.heroKicker}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.sectionTitle}</h2>
@@ -185,7 +167,7 @@ const highlightAccents = [
   </section>
 
   <!-- Windows application -->
-  <section id="platforms" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
+  <section id="platforms" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-36">
     <div class="mx-auto max-w-2xl text-center mb-16">
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{lang === "tr" ? "WINDOWS · AÇIK KAYNAK" : lang === "zh" ? "WINDOWS · 开源" : "WINDOWS · OPEN SOURCE"}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.devicesTitle}</h2>
@@ -225,7 +207,7 @@ const highlightAccents = [
   </section>
 
   <!-- Infrastructure (Profesyonel Altyapı) -->
-  <section id="infra" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
+  <section id="infra" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-36">
     <div class="mx-auto max-w-2xl text-center mb-12">
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{lang === "tr" ? "MİMARİ" : lang === "zh" ? "系统架构" : "ARCHITECTURE"}</p>
       <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.infraTitle}</h2>
@@ -259,7 +241,7 @@ const highlightAccents = [
   </section>
 
   <!-- Security section -->
-  <section id="security" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
+  <section id="security" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-36">
     <div class="relative overflow-hidden rounded-3xl border border-gold-500/25 bg-navy-950/90 p-8 sm:p-12 glass">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-7">
@@ -318,55 +300,59 @@ const highlightAccents = [
     </div>
   </section>
 
-  <!-- Application Views (Uygulama Görünümü) -->
-  <section id="ui-views" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
-    <div class="mx-auto max-w-2xl text-center mb-12">
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">{lang === "tr" ? "GALERİ" : lang === "zh" ? "画廊" : "GALLERY"}</p>
-      <h2 class="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">{pv.viewTitle}</h2>
-      <p class="mt-3 text-sm leading-relaxed text-steel-400">{pv.viewSub}</p>
+  <section id="ui-views" class="mx-auto max-w-6xl scroll-mt-36 px-5 py-12">
+    <h2 class="mb-8 text-center font-display text-3xl font-semibold text-white">{pv.galleryTitle}</h2>
+    <div class="grid gap-5 sm:grid-cols-2">
+      {screens.map((caption, i) => {
+        const src = ASSET + (i ? "/gallery-0" + (i+1) : "/cover") + ".webp";
+        return (
+          <button type="button" data-vault-shot aria-haspopup="dialog" class="cursor-zoom-in rounded-2xl border border-white/10 bg-white/5 p-3 text-left transition hover:border-gold-400/60">
+            <img src={src} alt="" loading="lazy" class="w-full rounded-lg" />
+            <span class="mt-3 flex justify-between px-2 text-sm text-gold-300">{caption}<span aria-hidden="true">⤢</span></span>
+          </button>
+        )
+      })}
     </div>
+    <dialog id="vault-preview" class="m-auto max-w-[96vw] rounded-xl bg-navy-950 p-3 text-white backdrop:bg-black/85">
+      <form method="dialog" class="mb-2 flex items-center justify-between">
+        <span id="vault-caption"></span>
+        <button class="cursor-pointer px-3 text-2xl" aria-label={lang === "tr" ? "Kapat" : lang === "zh" ? "关闭" : "Close"}>×</button>
+      </form>
+      <img alt="" class="max-h-[80vh] max-w-full object-contain" />
+    </dialog>
+  </section>
+  <script>
+    const preview = document.querySelector<HTMLDialogElement>("#vault-preview")!;
+    document.querySelectorAll("[data-vault-shot]").forEach(button => {
+      button.addEventListener("click", () => {
+        const image = preview.querySelector("img")!;
+        image.src = button.querySelector("img")!.src;
+        image.alt = button.querySelector("span")!.firstChild?.textContent ?? "";
+        preview.querySelector("#vault-caption")!.textContent = image.alt;
+        preview.showModal();
+      });
+    });
+    preview.addEventListener("click", event => {
+      if (event.target === preview) preview.close();
+    });
+  </script>
 
-    <div class="grid gap-8 sm:grid-cols-2">
-      <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-navy-900/40 p-3 glass transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
-        <div class="overflow-hidden rounded-xl bg-navy-950/80 p-2">
-          <img src={`${ASSET}/cover.webp`} alt="Dashboard" class="w-full h-auto object-contain transition duration-300 group-hover:scale-[1.02]" />
-        </div>
-        <figcaption class="mt-3 px-2 text-xs font-semibold text-gold-300 uppercase tracking-wider">
-          {lang === "tr" ? "Finansal Gösterge Paneli" : lang === "zh" ? "财务总览仪表盘" : "Financial Dashboard"}
-        </figcaption>
-      </figure>
-
-      <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-navy-900/40 p-3 glass transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
-        <div class="overflow-hidden rounded-xl bg-navy-950/80 p-2">
-          <img src={`${ASSET}/gallery-02.webp`} alt="Accounts" class="w-full h-auto object-contain transition duration-300 group-hover:scale-[1.02]" />
-        </div>
-        <figcaption class="mt-3 px-2 text-xs font-semibold text-gold-300 uppercase tracking-wider">
-          {lang === "tr" ? "Hesap ve Varlık Yönetimi" : lang === "zh" ? "账户与资产管理" : "Accounts & Asset Management"}
-        </figcaption>
-      </figure>
-
-      <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-navy-900/40 p-3 glass transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
-        <div class="overflow-hidden rounded-xl bg-navy-950/80 p-2">
-          <img src={`${ASSET}/gallery-03.webp`} alt="Transactions" class="w-full h-auto object-contain transition duration-300 group-hover:scale-[1.02]" />
-        </div>
-        <figcaption class="mt-3 px-2 text-xs font-semibold text-gold-300 uppercase tracking-wider">
-          {lang === "tr" ? "Gelir, Gider ve Transfer Geçmişi" : lang === "zh" ? "收入、支出与转账记录" : "Income, Expense & Transfers"}
-        </figcaption>
-      </figure>
-
-      <figure class="group overflow-hidden rounded-2xl border border-white/10 bg-navy-900/40 p-3 glass transition duration-300 hover:-translate-y-1 hover:border-gold-500/40 hover:shadow-[0_12px_40px_rgba(212,175,55,0.15)]">
-        <div class="overflow-hidden rounded-xl bg-navy-950/80 p-2">
-          <img src={`${ASSET}/gallery-04.webp`} alt="Reports" class="w-full h-auto object-contain transition duration-300 group-hover:scale-[1.02]" />
-        </div>
-        <figcaption class="mt-3 px-2 text-xs font-semibold text-gold-300 uppercase tracking-wider">
-          {lang === "tr" ? "Raporlar ve Görsel Analitik" : lang === "zh" ? "报告与可视化图表" : "Reports & Visual Analytics"}
-        </figcaption>
-      </figure>
+  <section class="mx-auto max-w-4xl px-5 py-16">
+    <h2 class="mb-6 font-display text-3xl font-semibold text-white">{labels[4]}</h2>
+    {faqs.map(([question, answer]) => (
+      <details class="border-b border-white/10 py-5">
+        <summary class="cursor-pointer font-medium text-gold-300">{question}</summary>
+        <p class="mt-3 leading-7 text-steel-400">{answer}</p>
+      </details>
+    ))}
+    <div class="mt-6 flex gap-6 text-sm text-gold-300">
+      <a href={vaultPath("/dokumanlar/")}>{labels[0]} →</a>
+      <a href={vaultPath("/destek/")}>{labels[2]} →</a>
     </div>
   </section>
 
   <!-- What it is NOT (Ne Değildir) -->
-  <section id="what-not" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-14">
+  <section id="what-not" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 scroll-mt-36">
     <div class="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
       <div>
         <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">{pv.notTitle}</h2>
@@ -441,7 +427,7 @@ const highlightAccents = [
   <section class="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
     <div class="rounded-3xl border border-white/10 bg-navy-900/60 p-8 sm:p-12 text-center glass flex flex-col items-center">
       <img
-        src={`${ASSET}/logo.png`}
+        src={`${ASSET}/logo.webp`}
         alt="Logo"
         class="h-14 w-auto object-contain mb-4"
         width="65"
@@ -461,9 +447,9 @@ const highlightAccents = [
       <div class="flex flex-wrap justify-center gap-4 text-sm font-semibold mb-6">
         <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:text-gold-300 underline underline-offset-4">GitHub</a>
         <span class="text-steel-600">·</span>
-        <a href={localePath("/projects/primevault/privacy", lang)} class="text-gold-400 hover:text-gold-300 underline underline-offset-4">{pv.footerLinks.privacy}</a>
+        <a href={vaultPath("/gizlilik/")} class="text-gold-400 hover:text-gold-300 underline underline-offset-4">{pv.footerLinks.privacy}</a>
         <span class="text-steel-600">·</span>
-        <a href={localePath("/projects/primevault/terms", lang)} class="text-gold-400 hover:text-gold-300 underline underline-offset-4">{pv.footerLinks.terms}</a>
+        <a href={vaultPath("/kullanim-kosullari/")} class="text-gold-400 hover:text-gold-300 underline underline-offset-4">{pv.footerLinks.terms}</a>
       </div>
 
       <p class="text-xs text-steel-600 leading-relaxed max-w-md">
@@ -471,51 +457,58 @@ const highlightAccents = [
       </p>
     </div>
   </section>
-
-  <!-- Lightbox Dialog -->
-  <dialog
-    id="pv-lightbox"
-    class="fixed inset-0 z-50 m-0 h-full max-h-none w-full max-w-none bg-navy-950/95 p-4 backdrop:bg-transparent open:flex open:items-center open:justify-center"
-  >
-    <div class="relative max-h-[90vh] max-w-5xl rounded-2xl border border-white/10 bg-navy-900 p-3 shadow-2xl">
-      <button
-        type="button"
-        id="pv-lightbox-close"
-        class="absolute -right-2 -top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-navy-950 text-white hover:text-gold-300 font-bold"
-        aria-label="Close"
-      >
-        ×
-      </button>
-      <img id="pv-lightbox-img" src="" alt="" class="max-h-[80vh] max-w-full object-contain" />
-      <p id="pv-lightbox-caption" class="mt-2 text-center text-sm text-steel-400"></p>
-    </div>
-  </dialog>
-
-  <!-- Lightbox Script -->
-  <script is:inline>
-    document.addEventListener("DOMContentLoaded", () => {
-      const root = document.querySelector("[data-pv-gallery]");
-      if (!root) return;
-      const items = root.querySelectorAll("[data-pv-item]");
-
-      const lb = document.getElementById("pv-lightbox");
-      const lbImg = document.getElementById("pv-lightbox-img");
-      const lbCap = document.getElementById("pv-lightbox-caption");
-      const lbClose = document.getElementById("pv-lightbox-close");
-      
-      items.forEach((item) => {
-        item.addEventListener("click", () => {
-          if (!lb || !lbImg || !lbCap) return;
-          lbImg.src = item.getAttribute("data-full") || "";
-          lbImg.alt = item.getAttribute("data-caption") || "PrimeVault";
-          lbCap.textContent = item.getAttribute("data-caption") || "";
-          if (typeof lb.showModal === "function") lb.showModal();
-        });
-      });
-      lbClose?.addEventListener("click", () => lb?.close());
-      lb?.addEventListener("click", (e) => {
-        if (e.target === lb) lb.close();
-      });
-    });
-  </script>
 </BaseLayout>
+
+<style>
+.vault-stage { position: relative; min-height: 0; padding: 24px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.vault-stage::before {
+  content: ""; position: absolute; width: min(100%, 440px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.12), rgba(59, 111, 212, 0.08) 40%, transparent 70%);
+  filter: blur(12px);
+}
+.vault-logo-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  animation: vaultFloat 6s ease-in-out infinite;
+  max-width: 100%;
+}
+.vault-logo-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 189, 99, 0.45);
+  box-shadow: 0 0 18px rgba(232, 189, 99, 0.22), inset 0 0 14px rgba(232, 189, 99, 0.12);
+  pointer-events: none;
+  animation: logoLineGlow 4s ease-in-out infinite alternate;
+}
+@keyframes logoLineGlow {
+  0% {
+    border-color: rgba(232, 189, 99, 0.25);
+    box-shadow: 0 0 10px rgba(232, 189, 99, 0.12);
+  }
+  100% {
+    border-color: rgba(232, 189, 99, 0.55);
+    box-shadow: 0 0 22px rgba(232, 189, 99, 0.35);
+  }
+}
+.vault-logo {
+  width: min(60vw, 340px);
+  height: auto;
+  object-fit: contain;
+  position: relative; z-index: 2;
+  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
+}
+@keyframes vaultFloat { 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .vault-logo-wrapper, .vault-logo-wrapper::before { animation: none; }
+}
+</style>
