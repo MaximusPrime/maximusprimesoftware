@@ -4,7 +4,7 @@ import { withBase } from "../i18n/utils";
 export const GET: APIRoute = ({ site }) => {
   const sitemapUrl = new URL(
     withBase("/sitemap-index.xml"),
-    site ?? "https://maximusprime.github.io",
+    site ?? "https://maximusprimesoftware.github.io",
   ).href;
 
   return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`, {

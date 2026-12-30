@@ -4,13 +4,13 @@
   "version": "0.0.1",
   "private": true,
   "description": "Maximus Prime Software studio website",
-  "homepage": "https://maximusprime.github.io/",
+  "homepage": "https://maximusprimesoftware.github.io/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MaximusPrime/maximusprime.github.io.git"
+    "url": "git+https://github.com/MaximusPrimeSoftware/maximusprimesoftware.github.io.git"
   },
   "bugs": {
-    "url": "https://github.com/MaximusPrime/maximusprime.github.io/issues"
+    "url": "https://github.com/MaximusPrimeSoftware/maximusprimesoftware.github.io/issues"
   },
   "engines": {
     "node": ">=22.12.0"
