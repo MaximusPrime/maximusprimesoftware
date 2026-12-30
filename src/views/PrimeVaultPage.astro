@@ -9,7 +9,7 @@ import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
 import { getPrimeVaultCopy } from "../i18n/primevault-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
-import { localePath, useTranslations } from "../i18n/utils";
+import { localePath, useTranslations, withBase } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -21,7 +21,7 @@ const pv = getPrimeVaultCopy(lang);
 const project = getLocalizedProject("primevault", lang)!;
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== "primevault").slice(0, 3);
 
-const ASSET = "/products/primevault";
+const ASSET = withBase("/products/primevault");
 const downloadUrl = project.downloadUrl ?? "https://github.com/MaximusPrime/PrimeVaultPersonalSafe/releases";
 const repositoryUrl = project.github ?? "https://github.com/MaximusPrime/PrimeVaultPersonalSafe";
 
@@ -99,7 +99,7 @@ const highlightAccents = [
 
     <div class="mt-10 flex flex-wrap justify-center gap-4">
       <a
-        href="https://primevault.pages.dev"
+        href="https://maximusprime.github.io/PrimeVault-Web/"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2.5 rounded-xl border border-gold-400/40 bg-gold-500/15 px-6 py-3.5 text-sm font-semibold text-gold-300 shadow-[0_0_25px_rgba(212,175,55,0.2)] transition hover:bg-gold-500/25"

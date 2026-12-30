@@ -5,7 +5,7 @@ import ProductGallery from "../components/ProductGallery.astro";
 import type { Lang } from "../i18n/config";
 import { getPrimeDockCopy } from "../i18n/primedock-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
-import { localePath, useTranslations } from "../i18n/utils";
+import { localePath, useTranslations, withBase } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -18,7 +18,7 @@ const project = getLocalizedProject("primedock", lang)!;
 const others = getLocalizedProjects(lang).filter((item) => item.slug !== project.slug).slice(0, 3);
 const downloadUrl = project.downloadUrl!;
 const repositoryUrl = project.github!;
-const assetRoot = "/products/primedock";
+const assetRoot = withBase("/products/primedock");
 ---
 
 <BaseLayout

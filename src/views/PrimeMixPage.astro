@@ -10,7 +10,7 @@ import ProductControlGrid from "../components/ProductControlGrid.astro";
 import type { Lang } from "../i18n/config";
 import { getPrimeMixCopy } from "../i18n/primemix-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
-import { localePath, useTranslations } from "../i18n/utils";
+import { localePath, useTranslations, withBase } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -22,7 +22,7 @@ const copy = getPrimeMixCopy(lang);
 const project = getLocalizedProject("primemix", lang)!;
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== "primemix").slice(0, 3);
 
-const ASSET = "/products/primemix";
+const ASSET = withBase("/products/primemix");
 const downloadUrl = project.downloadUrl ?? "https://github.com/MaximusPrime/PrimeMix/releases";
 const repositoryUrl = project.github ?? "https://github.com/MaximusPrime/PrimeMix";
 

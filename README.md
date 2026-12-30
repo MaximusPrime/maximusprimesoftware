@@ -1,12 +1,12 @@
 # Maximus Prime Software — Studio Website
 
-Professional English marketing site for **Maximus Prime Software**. Built for **Cloudflare Pages**.
+Professional marketing site for **Maximus Prime Software**. Built with **Astro** and deployed to **GitHub Pages**.
 
 ## Flagship product — Prime Vault
 
 Prime Vault is a local-first encrypted personal finance vault for Windows. It combines double-entry bookkeeping, multi-currency accounts, debt and recurring-payment tracking, rich reports, encrypted local storage, and optional client-side encrypted synchronization.
 
-- [Product page](https://maximusprimesoftware.pages.dev/projects/primevault/)
+- [Product page](https://maximusprime.github.io/MaximusPrimeSoftware-Web/projects/primevault/)
 - [Source code](https://github.com/MaximusPrime/PrimeVaultPersonalSafe)
 - [Releases](https://github.com/MaximusPrime/PrimeVaultPersonalSafe/releases)
 
@@ -56,7 +56,16 @@ npm run preview
 
 Output: `dist/`
 
-## Cloudflare Pages — deploy checklist
+## GitHub Pages — deploy
+
+Automatically built and deployed to GitHub Pages on every push to `main` via `.github/workflows/deploy.yml`:
+
+- Repo: [`MaximusPrime/MaximusPrimeSoftware-Web`](https://github.com/MaximusPrime/MaximusPrimeSoftware-Web)
+- Live site: `https://maximusprime.github.io/MaximusPrimeSoftware-Web/`
+- Build command: `npm run build`
+- Output directory: `dist`
+
+### Cloudflare Pages (optional alternative)
 
 | Setting | Value |
 |--------|--------|
@@ -66,19 +75,10 @@ Output: `dist/`
 | Build output directory | `dist` |
 | Root directory | `/` (repo root) |
 
-### First deploy
-
-1. Repo: [`MaximusPrime/MaximusPrimeSoftware-Web`](https://github.com/MaximusPrime/MaximusPrimeSoftware-Web)
-2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** tab → **Connect to Git**
-3. Select the repo; apply the table above
-4. Live site: `https://maximusprimesoftware.pages.dev/`
-5. Smoke-test: home, product detail (opens at top), gallery carousel, About, Contact, 404
-6. Optional later: **Custom domains** → your own domain
-
 ### Manual Wrangler deploy
 
 ```bash
-npm run build
+PUBLIC_SITE_URL=https://maximusprimesoftware.pages.dev PUBLIC_BASE_PATH=/ npm run build
 npx wrangler pages deploy dist --project-name=maximusprimesoftware-web
 ```
 

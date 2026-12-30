@@ -9,7 +9,7 @@ import ProductFeatureGrid from "../components/ProductFeatureGrid.astro";
 import type { Lang } from "../i18n/config";
 import { getPrimeTranslateCopy } from "../i18n/primetranslate-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
-import { localePath, useTranslations } from "../i18n/utils";
+import { localePath, useTranslations, withBase } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -21,7 +21,7 @@ const copy = getPrimeTranslateCopy(lang);
 const project = getLocalizedProject("primetranslate", lang)!;
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== "primetranslate").slice(0, 3);
 
-const ASSET = "/products/primetranslate";
+const ASSET = withBase("/products/primetranslate");
 const downloadUrl = project.downloadUrl ?? "https://github.com/MaximusPrime/PrimeTranslate/releases";
 const repositoryUrl = project.github ?? "https://github.com/MaximusPrime/PrimeTranslate";
 

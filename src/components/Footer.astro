@@ -1,7 +1,7 @@
 ---
 import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
-import { localePath, useTranslations } from "../i18n/utils";
+import { localePath, useTranslations, withBase } from "../i18n/utils";
 
 interface Props {
   lang?: Lang;
@@ -15,7 +15,7 @@ const t = useTranslations(lang);
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
     <div class="space-y-4">
       <div class="flex items-center gap-3">
-        <img src="/logo.png" alt="" class="h-9 w-9 rounded-md object-cover ring-1 ring-gold-500/30" width="36" height="36" />
+        <img src={withBase("/logo.png")} alt="" class="h-9 w-9 rounded-md object-cover ring-1 ring-gold-500/30" width="36" height="36" />
         <div>
           <div class="font-display text-sm font-semibold text-white">Maximus Prime Software</div>
           <div class="text-xs uppercase tracking-[0.22em] text-gold-500/80">{t("site.studio")}</div>

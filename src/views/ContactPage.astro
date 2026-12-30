@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
-import { useTranslations } from "../i18n/utils";
+import { useTranslations, withBase } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -75,7 +75,7 @@ const t = useTranslations(lang);
     </div>
 
     <div class="mt-14 flex flex-col items-center text-center">
-      <img src="/logo.png" alt="Maximus Prime Software" class="h-20 w-20 rounded-2xl object-cover ring-1 ring-gold-500/35 shadow-[0_0_35px_rgba(212,175,55,0.18)]" width="80" height="80" loading="lazy" />
+      <img src={withBase("/logo.png")} alt="Maximus Prime Software" class="h-20 w-20 rounded-2xl object-cover ring-1 ring-gold-500/35 shadow-[0_0_35px_rgba(212,175,55,0.18)]" width="80" height="80" loading="lazy" />
       <p class="mt-5 font-display text-xl font-semibold tracking-wide text-white">Maximus Prime Software</p>
       <div class="mt-3 h-px w-16 bg-gold-400/70" aria-hidden="true"></div>
     </div>

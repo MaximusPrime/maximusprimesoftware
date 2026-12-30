@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaBanner from "../components/CtaBanner.astro";
 import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
-import { useTranslations } from "../i18n/utils";
+import { useTranslations, withBase } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -25,7 +25,7 @@ const t = useTranslations(lang);
       <div class="pointer-events-none absolute -right-16 top-0 h-48 w-48 rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true"></div>
       <div class="relative grid items-center gap-8 md:grid-cols-[auto_1fr]">
         <img
-          src="/logo.png"
+          src={withBase("/logo.png")}
           alt="Maximus Prime Software"
           class="h-28 w-28 rounded-2xl object-cover ring-1 ring-gold-500/35 shadow-[0_0_40px_rgba(212,175,55,0.22)]"
           width="112"

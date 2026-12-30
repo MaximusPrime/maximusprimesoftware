@@ -1,4 +1,6 @@
-const base = "/products/primemonitor";
+import { withBase } from "../i18n/utils";
+
+const base = withBase("/products/primemonitor");
 
 export const primeMonitorGallery = [
   { src: `${base}/cover.webp`, cat: "panels", key: "g01" },

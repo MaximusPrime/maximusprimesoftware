@@ -5,7 +5,7 @@ import ProductGallery from "../components/ProductGallery.astro";
 import type { Lang } from "../i18n/config";
 import { getPrimeDictateCopy } from "../i18n/primedictate-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
-import { localePath, useTranslations } from "../i18n/utils";
+import { localePath, useTranslations, withBase } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -134,7 +134,7 @@ const softwareSchema = {
       </div>
       <div class="relative flex min-h-48 items-center justify-center overflow-hidden rounded-3xl border border-violet-400/20 bg-navy-950 p-8 shadow-[0_28px_80px_rgba(0,0,0,0.42)] sm:p-12">
         <div class="pointer-events-none absolute inset-0 bg-violet-500/[0.06] blur-3xl" aria-hidden="true"></div>
-        <img src="/products/primedictate/gallery-03.webp" alt={copy.overlayAlt} class="relative h-auto w-[180px] max-w-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.8)]" width="180" height="45" loading="lazy" />
+        <img src={withBase("/products/primedictate/gallery-03.webp")} alt={copy.overlayAlt} class="relative h-auto w-[180px] max-w-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.8)]" width="180" height="45" loading="lazy" />
       </div>
     </div>
   </section>

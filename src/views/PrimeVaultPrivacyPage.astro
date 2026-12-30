@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import type { Lang } from "../i18n/config";
 import { getPrimeVaultCopy } from "../i18n/primevault-i18n";
-import { localePath } from "../i18n/utils";
+import { localePath, withBase } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -258,7 +258,7 @@ const texts = {
 };
 
 const current = texts[lang] || texts.en;
-const ASSET = "/products/primevault";
+const ASSET = withBase("/products/primevault");
 ---
 
 <BaseLayout

@@ -1,4 +1,5 @@
 import { primeMonitorGallery } from "./primeMonitorGallery";
+import { withBase } from "../i18n/utils";
 export type ProjectStatus = "available" | "coming-soon";
 
 export type SpecRow = {
@@ -49,7 +50,7 @@ export type Project = {
 };
 
 /** PrimeDictate leads the global product carousel; locale sorting keeps Prime Vault in its dedicated flagship position. */
-export const projects: Project[] = [
+const rawProjects: Project[] = [
   {
     slug: "primedictate",
     name: "PrimeDictate",
@@ -930,6 +931,13 @@ export const projects: Project[] = [
     featured: true,
   },
 ];
+
+export const projects: Project[] = rawProjects.map((project) => ({
+  ...project,
+  cover: project.cover ? withBase(project.cover) : project.cover,
+  logo: project.logo ? withBase(project.logo) : project.logo,
+  gallery: project.gallery?.map((item) => withBase(item)),
+}));
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);

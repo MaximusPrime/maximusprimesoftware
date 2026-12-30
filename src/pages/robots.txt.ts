@@ -1,9 +1,10 @@
 import type { APIRoute } from "astro";
+import { withBase } from "../i18n/utils";
 
 export const GET: APIRoute = ({ site }) => {
   const sitemapUrl = new URL(
-    "sitemap-index.xml",
-    site ?? "https://maximusprimesoftware.pages.dev",
+    withBase("/sitemap-index.xml"),
+    site ?? "https://maximusprime.github.io",
   ).href;
 
   return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`, {

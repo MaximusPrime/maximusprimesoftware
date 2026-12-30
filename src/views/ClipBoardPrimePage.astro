@@ -11,7 +11,7 @@ import { site } from "../data/site";
 import type { Lang } from "../i18n/config";
 import { getClipBoardPrimeCopy } from "../i18n/clipboardprime-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
-import { localePath, useTranslations } from "../i18n/utils";
+import { localePath, useTranslations, withBase } from "../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -23,7 +23,7 @@ const cp = getClipBoardPrimeCopy(lang);
 const project = getLocalizedProject("clipboardprime", lang)!;
 const others = getLocalizedProjects(lang).filter((p) => p.slug !== "clipboardprime").slice(0, 3);
 
-const ASSET = "/products/clipboardprime";
+const ASSET = withBase("/products/clipboardprime");
 const downloadUrl = project.downloadUrl ?? "https://github.com/MaximusPrime/ClipBoardPrime/releases";
 const repositoryUrl = project.github ?? "https://github.com/MaximusPrime/ClipBoardPrime";
 const websiteUrl = "https://MaximusPrime.github.io/ClipBoardPrime";
