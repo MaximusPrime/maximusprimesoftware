@@ -89,7 +89,7 @@ const en: PrimeMonitorCopy = {
   steps: [
     ["Pick your readings", "Open Settings → Monitor Items and choose the taskbar tab. Select readings such as CPU temperature and memory usage."],
     ["Set the order", "Move your most useful readings to the top. The main panel and web dashboard can each show a different set."],
-    ["Choose a position", "In Settings → Taskbar, pick a monitor and position. Your readings stay visible when you hide the main panel."],
+    ["Position your panel", "In Settings → Taskbar, choose a monitor and position. The background is on by default at 70% opacity. Keep it on for better contrast on light taskbars."],
   ],
   navAria: "PrimeMonitor sections",
   navFeatures: "Features",
@@ -133,7 +133,7 @@ const en: PrimeMonitorCopy = {
   surfaces: [
     {
       title: "Main panel & taskbar",
-      body: "Choose a vertical or horizontal panel. Set label and value colors separately for each taskbar metric and choose which display shows it.",
+      body: "Choose a vertical or horizontal main panel. Place the taskbar panel on your preferred monitor, adjust its background opacity and set separate colors for each label and value.",
     },
     {
       title: "Desktop & game widgets",
@@ -207,19 +207,19 @@ const en: PrimeMonitorCopy = {
   filterWeb: "Web & tools",
   badge: "High-Performance Hardware & System Telemetry",
   filterMenus: "Menus",
-  updateTitle: "What’s new in 2.2.2",
+  updateTitle: "PrimeMonitor 2.2.2",
   updates: [
-    "Adaptive brightness samples the visible taskbar background on dark Windows themes with separate thresholds to prevent flicker and pauses when hidden or fullscreen.",
-    "Taskbar panel background toggles cleanly from the menu or Settings, activates automatically on light or bright taskbars, and supports 0% opacity with crisp opaque text.",
-    "In-app Update and restart downloads the matching release, verifies size and SHA-256 digest before installing, and supports optional daily update checks in About.",
+    "Choose which readings appear on your taskbar and set separate colors for labels and values.",
+    "Turn the panel background on or off in Settings or from the right-click menu. With the background on, choose an opacity from 70% to 100%.",
+    "Enable daily update checks in About. Before installing an update, PrimeMonitor checks the download size and SHA-256 checksum.",
   ],
   galleryCaptions: {
     g34: "Main panel and tray menu",
     g35: "More · Benchmark Sessions and system tools",
-    g36: "Taskbar menu · Light Theme Mode and Item colors",
-    g37: "Taskbar layout, display and colors",
+    g36: "Taskbar menu · Panel background and item colors",
+    g37: "Taskbar settings · Position, monitor and background opacity",
     g38: "Notifications, fullscreen exceptions and quiet hours",
-    g03: "Transparent taskbar metrics",
+    g03: "Hardware readings on the Windows taskbar",
     g06: "CPU radial widget",
     g07: "GPU radial widget",
     g11: "Game 1 · Session statistics",
@@ -276,7 +276,7 @@ const en: PrimeMonitorCopy = {
   faq: [
     {
       q: "Where are the right-click shortcuts?",
-      a: "Right-click the main panel or tray icon to open Monitor Items, Workspaces or Settings. Choose More → Benchmark Sessions to compare runs. Right-click the taskbar overlay for Light Theme Mode and Item colors.",
+      a: "Right-click the main panel or tray icon to open Monitor Items, Workspaces or Settings. Choose More → Benchmark Sessions to compare runs. Right-click the taskbar panel to turn its background on or off, adjust opacity or change item colors.",
     },
     {
       q: "How do I keep alerts active during a game?",
@@ -325,7 +325,7 @@ const tr: PrimeMonitorCopy = {
   steps: [
     ["Ölçümleri seçin", "Ayarlar → İzleme Öğeleri bölümünde görev çubuğu sekmesini açın. İşlemci sıcaklığı ve bellek kullanımı gibi değerleri seçin."],
     ["Sırayı belirleyin", "En sık baktığınız değerleri başa taşıyın. Ana panelde ve web ekranında farklı ölçümler gösterebilirsiniz."],
-    ["Konumu ayarlayın", "Ayarlar → Görev Çubuğu bölümünde monitörü ve konumu seçin. Ana paneli gizlediğinizde de ölçümler görünür kalır."],
+    ["Paneli yerleştirin", "Ayarlar → Görev Çubuğu bölümünde monitörü ve konumu seçin. Arka plan varsayılan olarak %70 opaklıkla açıktır. Açık renkli zeminlerde yazıları daha rahat okumak için arka planı açık bırakın."],
   ],
   navAria: "PrimeMonitor bölümleri",
   navFeatures: "Özellikler",
@@ -370,7 +370,7 @@ const tr: PrimeMonitorCopy = {
   surfaces: [
     {
       title: "Ana panel ve görev çubuğu",
-      body: "Dikey veya yatay paneli seçin. Görev çubuğundaki her öğenin başlığını ve değerini ayrı renklendirin, paneli istediğiniz monitöre yerleştirin.",
+      body: "Ana paneli dikey veya yatay kullanın. Görev çubuğu panelini istediğiniz monitöre yerleştirin, arka plan opaklığını ayarlayın ve her ölçümün başlığıyla değerine ayrı renkler verin.",
     },
     {
       title: "Masaüstü ve oyun widget’ları",
@@ -443,19 +443,19 @@ const tr: PrimeMonitorCopy = {
   filterSettings: "Ayarlar",
   filterWeb: "Web ve araçlar",
   filterMenus: "Menüler",
-  updateTitle: "2.2.2 ile gelen yenilikler",
+  updateTitle: "PrimeMonitor 2.2.2",
   updates: [
-    "Uyarlanabilir parlaklık, koyu Windows temalarında görev çubuğunun arka planını ayrı bir iş parçacığında örnekler; titremeyi önler ve tam ekranda otomatik duraklar.",
-    "Görev çubuğu paneli arka planı menüden veya Ayarlardan açılıp kapatılabilir; açık temalarda otomatik etkinleşir ve %0 opaklıkta bile net metin sunar.",
-    "Uygulama içi Güncelle ve yeniden başlat özelliği eşleşen paketi indirir, kurulumdan önce boyut ve SHA-256 doğrulaması yapar; Hakkında bölümünde isteğe bağlı günlük kontrol sunar.",
+    "Görev çubuğunda görmek istediğiniz ölçümleri seçin. Her ölçümün başlığını ve değerini ayrı ayrı renklendirin.",
+    "Panel arka planını Ayarlar’dan veya sağ tık menüsünden açıp kapatın. Arka plan açıkken opaklığı %70 ile %100 arasında ayarlayabilirsiniz.",
+    "Hakkında bölümünden günlük güncelleme denetimini açabilirsiniz. PrimeMonitor kurulumdan önce indirilen dosyanın boyutunu ve SHA-256 değerini doğrular.",
   ],
   galleryCaptions: {
     g34: "Ana panel ve sistem tepsisi menüsü",
     g35: "Daha Fazla · Benchmark oturumları ve sistem araçları",
-    g36: "Görev çubuğu menüsü · Açık tema ve öğe renkleri",
-    g37: "Görev çubuğu düzeni, ekran seçimi ve renkler",
+    g36: "Görev çubuğu menüsü · Panel arka planı ve öğe renkleri",
+    g37: "Görev çubuğu ayarları · Konum, monitör ve arka plan opaklığı",
     g38: "Bildirimler, tam ekran istisnaları ve sessiz saatler",
-    g03: "Şeffaf görev çubuğu metrikleri",
+    g03: "Windows görev çubuğunda donanım değerleri",
     g06: "CPU radyal widget’ı",
     g07: "GPU radyal widget’ı",
     g11: "Game 1 · Oturum istatistikleri",
@@ -512,7 +512,7 @@ const tr: PrimeMonitorCopy = {
   faq: [
     {
       q: "Sağ tık menüsünden neler yapabilirim?",
-      a: "Ana panele veya sistem tepsisi simgesine sağ tıklayıp İzleme Öğeleri, Çalışma Alanları ya da Ayarlar’ı açın. Oyun sonuçlarını karşılaştırmak için Daha Fazla → Benchmark Oturumları’nı seçin. Görev çubuğundaki ölçümlere sağ tıklayarak açık temayı ve öğe renklerini ayarlayabilirsiniz.",
+      a: "Ana panele veya sistem tepsisi simgesine sağ tıklayıp İzleme Öğeleri, Çalışma Alanları ya da Ayarlar’ı açın. Oyun sonuçlarını karşılaştırmak için Daha Fazla → Benchmark Oturumları’nı seçin. Görev çubuğu paneline sağ tıklayarak arka planı açıp kapatabilir, opaklığı ve öğe renklerini ayarlayabilirsiniz.",
     },
     {
       q: "Oyun sırasında kritik uyarıları nasıl açık tutarım?",

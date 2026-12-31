@@ -86,7 +86,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Anakarttan soğutmaya ayrıntılı, aranabilir ve genişletilebilir Prime HW Monitor sensör kataloğu",
         "Game 1 ile oturum istatistikleri, Game 2 ile FPS grafiği ve kare süresi",
         "Sistem Aktivitesi, Ağ ve Ping, CPU ve GPU göstergeleri, saatler ve takvim dahil dokuz widget",
-        "Görev çubuğunda her öğe için ayrı başlık ve değer renkleri, çoklu monitör desteği ve tıklama geçirgenliği",
+        "Görev çubuğu panelinde ayarlanabilir arka plan opaklığı, ayrı başlık ve değer renkleri, tıklama geçirgenliği ve çoklu monitör desteği",
         "Yerleşik internet hız testi (MB/s ve Mbps)",
         "Telefon ve tabletlerden açılabilen parola korumalı web paneli",
         "Hareketli masaüstü paneli için Lively Wallpaper entegrasyonu",

@@ -179,7 +179,7 @@ const rawProjects: Project[] = [
       "Prime HW Monitor with searchable, expandable motherboard, CPU, GPU, storage, network, and cooling sensors",
       "Game 1 session statistics and Game 2 with FPS history and frame time",
       "Nine widgets including System Activity, Network & Ping, CPU and GPU gauges, clocks and a calendar",
-      "Taskbar metrics with independent label and value colors, click-through and multi-monitor placement",
+      "Taskbar panel with adjustable background opacity, separate label and value colors, click-through and multi-monitor support",
       "Built-in internet speed test (MB/s and Mbps)",
       "Remote web dashboard with WebSocket live stream and password protection",
       "Lively Wallpaper integration for an animated desktop dashboard",
@@ -266,7 +266,7 @@ const rawProjects: Project[] = [
     publisher: "Maximus Prime Software",
     githubPublic: false,
     releaseNotes:
-      "Version 2.2.2 adds adaptive taskbar brightness sampling on dark Windows themes, refined taskbar panel backgrounds and Settings layout, and SHA-256 verified in-app updates.",
+      "PrimeMonitor 2.2.2 brings hardware readings to the Windows taskbar, desktop and web dashboard. Customize panel backgrounds and colors, review sensor history and compare gaming sessions with RTSS.",
     cover: "/products/primemonitor/cover.webp",
     logo: "/products/primemonitor/logo.webp",
     gallery: primeMonitorGallery.map(({ src }) => src),
