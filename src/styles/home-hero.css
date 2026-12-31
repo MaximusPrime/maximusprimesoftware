@@ -12,8 +12,14 @@
     text-wrap: pretty;
   }
   .hero-logo img {
-    width: 88%;
-    max-width: 21rem;
+    width: 93%;
+    max-width: 22.25rem;
+  }
+  @media (min-width: 64rem) {
+    .hero-logo img {
+      width: 88%;
+      max-width: 21rem;
+    }
   }
   .hero-logo {
     animation: logo-drift 5.2s ease-in-out -1.3s infinite;
