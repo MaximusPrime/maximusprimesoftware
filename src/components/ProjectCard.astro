@@ -21,7 +21,7 @@ const href = localePath(`/projects/${project.slug}`, lang);
 
 <a
   href={href}
-  class:list={["product-card group relative overflow-hidden rounded-3xl border border-white/15 bg-navy-900/70 p-6 transition-all duration-300 hover:-translate-y-2 hover:border-gold-500/40 hover:bg-navy-900/90 hover:shadow-[0_16px_50px_rgba(212,175,55,0.18)]", carousel ? "carousel-card w-80 max-w-[88vw] shrink-0" : "min-w-0"]}
+  class:list={["product-card group relative overflow-hidden rounded-3xl border border-white/15 bg-navy-900/70 p-6 transition-all duration-300 hover:-translate-y-2 hover:border-gold-500/40 hover:bg-navy-900/90 hover:shadow-[0_16px_50px_rgba(212,175,55,0.18)]", carousel ? "carousel-card w-[21rem] max-w-[88vw] shrink-0" : "min-w-0"]}
   aria-label={project.name}
   tabindex={tabIndex}
   data-product={project.slug}
