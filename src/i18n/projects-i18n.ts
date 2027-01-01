@@ -150,22 +150,23 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
     tr: {
       category: "Verimlilik",
       tagline: "Kopyaladıklarınızı bulun, yeniden kullanın ve notlara dönüştürün.",
-      description: "ClipBoardPrime ile Windows’ta pano geçmişinizde arama yapın, metinleri önceki pencereye yapıştırın ve sık kullandığınız yanıtları not olarak saklayın.",
+      description: "Windows’ta pano geçmişinizi arayın, metinleri önceki pencereye yapıştırın ve sık kullandığınız yanıtları notlara dönüştürün. Pano izlemeyi istediğiniz an duraklatın.",
       longDescription:
-        "ClipBoardPrime, Windows için pano geçmişi ve not çalışma alanıdır. Kopyaladığınız metinleri, biçimlendirilmiş içerikleri, bağlantıları, e-posta adreslerini, kod parçalarını ve görselleri cihazınızdaki veritabanında saklar. Klavye kısayolları ve hızlı önizleme sayesinde kayıtlarınıza ulaşabilir, seçtiğiniz içeriği doğrudan açık uygulamaya yapıştırabilirsiniz. Hassas içerikler işletim sisteminin korumalı anahtarlarıyla cihazınızda şifrelenir.",
+        "ClipBoardPrime metinleri, bağlantıları, kod parçalarını ve görselleri bilgisayarınızda saklar. Pano izlemeyi sistem tepsisinden duraklatabilir, geçmişinizde arama yapabilir ve metinleri tam ekran önizlemede düzenleyebilirsiniz. Kompakt ve Geniş modlar pencere boyutunu ve konumunu ayrı ayrı hatırlar.",
       features: [
         "Metin, zengin HTML, URL'ler, e-postalar, kod parçacıkları ve görselleri izler",
-        "Akıllı kopya algılama: yığın şişmesini önlemek için yinelenen öğeleri en üste taşır",
+        "Tekrar kopyalanan içeriği geçmişin başına taşır",
         "Win32 SendInput API'sini kullanarak aktif pencereye yerel yapıştırma otomasyonu",
         "Özel renk kodlu kategorilere ve ikon atamalarına sahip entegre not çalışma alanı",
         "Tam uzunluktaki metinleri ve görselleri seçmek, kopyalamak veya düzenlemek için Space tuşuyla hızlı önizleme",
         "Uygulama bölümlerini ayıran ve yalnızca izin verilen işlemlere erişim sağlayan güvenli çalışma yapısı",
-        "Hassas veri maskeleme: ödeme kartlarını, API anahtarlarını, JWT'leri ve TC Kimlik Numaralarını otomatik olarak algılar ve maskeler",
-        "Algılanan hassas içerikleri AES-256-GCM ile şifreleyen ve anahtarı Electron safeStorage ile koruyan güvenlik katmanı",
+        "İsteğe bağlı hassas veri maskeleme: ödeme kartlarını, API anahtarlarını, JWT'leri ve TC Kimlik Numaralarını otomatik olarak algılar ve maskeler",
+        "İsteğe bağlı koruma yalnızca hassas olarak algılanan metinleri şifreler",
         "scrypt anahtar türetme ve AES-256-GCM kullanan şifre korumalı yedekler (.cpbackup)",
-        "Aktif monitörün içinde konumunu güvenli bir şekilde hatırlayan ve geri yükleyen duyarlı, cam efektli arayüz",
+        "Kompakt ve Geniş modlar, fare imlecinin yanında açılabilen pencere",
         "Özelleştirilebilir global kısayol (varsayılan Ctrl+Shift+V) ve derin klavye navigasyon desteği",
-        "85 otomatik test ve ayrıca Electron üzerinde uçtan uca kontroller",
+        "Pano izlemeyi sistem tepsisinden veya gelişmiş ayarlardan duraklatma",
+        "Pano ve Notlar’da sabitlenenleri ve favorileri varsayılan olarak koruyan toplu silme ve 10 saniyelik Geri Al",
       ],
       capabilities: [
         {
@@ -174,7 +175,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
             "Hedef pencerelere doğrudan yapıştırmayı otomatikleştirmek için koffi aracılığıyla Win32 SendInput API'sini kullanır ve kilitli değiştirici tuşları güvenle yönetir.",
         },
         {
-          title: "İşletim Sistemi Seviyesinde Şifreleme",
+          title: "İsteğe bağlı hassas metin şifreleme",
           description:
             "Algılanan hassas pano içeriklerini AES-256-GCM ile şifreler ve anahtarı Electron safeStorage (Windows DPAPI) aracılığıyla korur.",
         },
@@ -186,11 +187,11 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         {
           title: "Hassas Veri Maskeleme",
           description:
-            "Yerleşik ayrıştırıcılar özel anahtarları, kart numaralarını ve tokenları tanımlayarak omuz dikizlemeyi (shoulder-surfing) önlemek için geçmiş listelerinde otomatik olarak maskeler.",
+            "Koruma açıkken uygulama, algıladığı özel anahtarları, kart numaralarını ve erişim belirteçlerini geçmişte maskeler.",
         },
       ],
       highlights: [
-        "Sürüm 1.0.8 Kararlı",
+        "Sürüm 1.0.10 Kararlı",
         "GPL-3.0 Lisansı",
         "Sıfır Telemetri ve Bulut Bağımlılığı",
         "Sandboks Masaüstü Çalışma Zamanı",
@@ -201,7 +202,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { label: "Yerel Köprü", value: "koffi (Win32 SendInput API için FFI bağlamaları)" },
         { label: "Kriptografi", value: "AES-256-GCM, safeStorage API (DPAPI), scrypt KDF" },
         { label: "Arayüz Tasarımı", value: "Vanilla HTML5 / CSS3 / ES6, duyarlı CSS değişkenleri" },
-        { label: "Kalite Güvencesi", value: "85 otomatik test ve Electron üzerinde uçtan uca kontroller" },
+        { label: "Kalite Güvencesi", value: "Otomatik test ve Electron üzerinde uçtan uca kontroller" },
       ],
       requirements: [
         "Windows 10 / 11 (64-bit)",
@@ -214,7 +215,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         "Kurulum ve taşınabilir paketlerin GitHub Releases üzerinden dağıtımı",
       ],
       controls: [
-        { label: "Global Pencere", value: "Ctrl + Shift + V (Özelleştirilebilir)" },
+        { label: "Global Pencere", value: "Ctrl + Shift + V (Pano) / Ctrl + Shift + N (Notlar)" },
         { label: "Görünüm Değiştir", value: "Ctrl + 1 (Pano) / Ctrl + 2 (Notlar) / Ctrl+Shift+M (Geçiş)" },
         { label: "Hızlı Arama", value: "Ctrl + F" },
         { label: "Navigasyon", value: "Yukarı / Aşağı / Home / End" },

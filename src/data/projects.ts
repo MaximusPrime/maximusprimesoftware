@@ -278,22 +278,23 @@ const rawProjects: Project[] = [
     slug: "clipboardprime",
     name: "ClipBoardPrime",
     tagline: "Find past clips, reuse them and turn them into notes.",
-    description: "Search clipboard history on Windows, paste text back into your previous window and save frequent replies as notes with ClipBoardPrime.",
+    description: "Search your Windows clipboard history, paste text into the previous window and save frequent replies as notes. Pause monitoring at any time.",
     longDescription:
-      "ClipBoardPrime is a professional-grade clipboard manager and notes workspace engineered specifically for Windows workflows. It quietly monitors and records text, rich HTML, URLs, email addresses, code snippets, and images in a local SQLite database. With hover-to-focus cards, robust keyboard shortcuts, Space-bar quick previews, and native Win32 SendInput integration, it allows you to capture and paste elements instantly without breaking your creative flow. Its renderer is sandboxed and context-isolated; detected sensitive content is masked and encrypted with keys protected by the operating-system account.",
+      "ClipBoardPrime keeps text, links, code snippets and images on your PC. Pause monitoring from the tray, search your history and edit text in full-screen preview. Compact and Wide modes each remember their own window size and position.",
     features: [
       "Monitors text, rich HTML, URLs, emails, code snippets, and images",
-      "Smart duplicate detection: moves recurring items to top to prevent heap bloat",
+      "Moves repeated clips to the top of the history",
       "Native paste automation into the active window using the Win32 SendInput API",
       "Integrated notes workspace with custom color-coded categories and icon assignments",
       "Space-bar quick preview for selecting, copying, or editing full-length text and image entries",
       "Security-first architecture: Electron sandbox, strict context isolation, and allowlisted IPC preload boundaries",
-      "Sensitive-data shielding: detects and masks payment cards, API keys, JWTs, and Turkish identity numbers",
-      "OS-level local database encryption using AES-256-GCM via Electron's safeStorage API",
+      "Optional sensitive-data protection: detects and masks payment cards, API keys, JWTs, and Turkish identity numbers",
+      "Optional encryption applies only to text detected as sensitive",
       "Password-protected encrypted backups (.cpbackup) using scrypt key derivation and AES-256-GCM",
-      "Responsive, resizable glassmorphic interface that restores its position safely inside the active monitor",
+      "Compact and Wide modes with an option to open next to the pointer",
       "Customizable global shortcut (default Ctrl+Shift+V) and deep keyboard-driven navigation support",
-      "85 automated tests and a separate Electron end-to-end test suite",
+      "Pause clipboard monitoring from the tray or Advanced settings",
+      "Protected bulk deletion in Clipboard and Notes keeps pinned items and favorites safe by default with a 10-second Undo",
     ],
     capabilities: [
       {
@@ -302,7 +303,7 @@ const rawProjects: Project[] = [
           "Utilizes the Win32 SendInput API via koffi to automate pasting directly into target windows, managing stuck modifier keys gracefully.",
       },
       {
-        title: "OS-Level Encryption Wrapper",
+        title: "Optional sensitive text encryption",
         description:
           "Encrypts detected sensitive clipboard content with AES-256-GCM and protects the encryption key through Electron safeStorage backed by Windows DPAPI.",
       },
@@ -314,11 +315,11 @@ const rawProjects: Project[] = [
       {
         title: "Sensitive-Data Masking",
         description:
-          "Built-in tokenizers identify private keys, card numbers, and tokens, automatically masking them in history lists to prevent shoulder-surfing.",
+          "When enabled, the app detects private keys, card numbers, and tokens, automatically masking them in history lists to prevent shoulder-surfing.",
       },
     ],
     highlights: [
-      "Version 1.0.8 Stable",
+      "Version 1.0.10 Stable",
       "GPL-3.0 License",
       "Zero Telemetry & Cloud Dependency",
       "Sandboxed Desktop Runtime",
@@ -330,7 +331,7 @@ const rawProjects: Project[] = [
       { label: "Native Bridge", value: "koffi (FFI bindings for Win32 SendInput API)" },
       { label: "Cryptography", value: "AES-256-GCM, safeStorage API (DPAPI), scrypt KDF" },
       { label: "Interface Layout", value: "Vanilla HTML5 / CSS3 / ES6, responsive CSS variables" },
-      { label: "Quality Assurance", value: "85 automated tests and Electron end-to-end checks" },
+      { label: "Quality Assurance", value: "Automated tests and Electron end-to-end checks" },
     ],
     requirements: [
       "Windows 10 / 11 (64-bit)",
@@ -344,7 +345,7 @@ const rawProjects: Project[] = [
       "Installer and portable builds distributed through GitHub Releases",
     ],
     controls: [
-      { label: "Global toggle", value: "Ctrl + Shift + V (Customizable)" },
+      { label: "Global toggle", value: "Ctrl + Shift + V (Clipboard) / Ctrl + Shift + N (Notes)" },
       { label: "View switch", value: "Ctrl + 1 (Clipboard) / Ctrl + 2 (Notes) / Ctrl+Shift+M (Toggle)" },
       { label: "Quick Search", value: "Ctrl + F" },
       { label: "Navigation", value: "Up / Down / Home / End" },
@@ -354,7 +355,7 @@ const rawProjects: Project[] = [
     ],
     category: "Productivity",
     status: "available",
-    version: "1.0.8",
+    version: "1.0.10",
     license: "GPL-3.0",
     platform: "Windows",
     publisher: "Maximus Prime Software",
@@ -362,7 +363,7 @@ const rawProjects: Project[] = [
     githubPublic: true,
     cover: "/products/clipboardprime/cover.webp",
     logo: "/products/clipboardprime/logo.webp",
-    gallery: Array.from({ length: 6 }, (_, i) => `/products/clipboardprime/gallery-${String(i + 2).padStart(2, "0")}.webp`),
+    gallery: Array.from({ length: 9 }, (_, i) => `/products/clipboardprime/gallery-${String(i + 2).padStart(2, "0")}.webp`),
     accent: "from-amber-400/20 to-yellow-600/5",
     icon: "clipboard",
     featured: true,

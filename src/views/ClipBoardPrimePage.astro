@@ -7,7 +7,6 @@ import ProductHeroCopy from "../components/ProductHeroCopy.astro";
 import ClipboardDemo from "../components/ClipboardDemo.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductGallery from "../components/ProductGallery.astro";
-import ProductFeatureGrid from "../components/ProductFeatureGrid.astro";
 import type { Lang } from "../i18n/config";
 import { getClipBoardPrimeCopy } from "../i18n/clipboardprime-i18n";
 import { getLocalizedProject, getLocalizedProjects } from "../i18n/projects-i18n";
@@ -131,16 +130,19 @@ const sections = [
       <div>
         <p class="eyebrow">{tr ? "Klavye kısayolları" : "Keyboard shortcuts"}</p>
         <h2>{tr ? "Panodan notlara, klavyeden ayrılmadan" : "From clipboard to notes by keyboard"}</h2>
-        <p class="body mt-4">{tr ? "Pano ve Notlar için iki genel kısayolu Ayarlar’dan değiştirebilirsiniz. Diğer tuşları liste açıkken kullanın." : "Change the two global shortcuts in Settings. Use the remaining keys with the list open."}</p>
+        <p class="body mt-4">{tr ? "Ayarlar’dan Pano ve Notlar kısayollarını değiştirebilir, devre dışı bırakabilir veya sıfırlayabilirsiniz. Diğer tuşları liste açıkken kullanın." : "Change, disable or reset the global shortcuts for Clipboard and Notes in Settings. Use the remaining keys with the list open."}</p>
       </div>
       <dl class="divide-y divide-white/10 rounded-2xl border border-sky-300/20 bg-sky-400/5 px-5">
         {[
           ["Ctrl Shift V", "Panoyu aç veya gizle", "Toggle clipboard"],
           ["Ctrl Shift N", "Notları aç veya gizle", "Toggle notes"],
+          ["Ctrl Shift M", "Pano ve Notlar arasında geç", "Switch between Clipboard and Notes"],
           ["Ctrl F", "Listede ara", "Search this list"],
           ["Enter", "Seçili metni yapıştır", "Paste selected text"],
           ["P", "Kaydı sabitle", "Pin the selected clip"],
           ["N", "Metni nota dönüştür", "Save text as a note"],
+          ["E", "Seçili notu düzenle", "Edit the selected note"],
+          ["Ctrl A", "Seçim modunda tüm sonuçları seç", "Select all matches in selection mode"],
         ].map(([keys, turkish, english]) => (
           <div class="flex flex-wrap items-center justify-between gap-2 py-3">
             <dt class="text-sm text-steel-200">{tr ? turkish : english}</dt>
@@ -156,11 +158,11 @@ const sections = [
     <h2>{tr ? "Hangi veriler korunuyor?" : "What is protected?"}</h2>
     <div class="mt-7 grid gap-4 md:grid-cols-3">
       {(tr ? [
-        ["Yerel geçmiş", "Kayıtlar ve notlar bu bilgisayarda kalır. İsteğe bağlı güncelleme kontrolü GitHub’a bağlanır, pano içeriğini göndermez."],
+        ["Yerel geçmiş", "Hesap gerekmez. Kayıtlar ve notlar bu bilgisayarda kalır. İsteğe bağlı güncelleme kontrolü GitHub’a bağlanır, pano içeriğini göndermez."],
         ["Hassas metinler", "Korumayı açtığınızda yalnızca hassas olarak algılanan metinler maskelenir ve şifrelenir. Diğer metinler, görseller ve notlar bu korumanın dışındadır."],
         ["Bilgisayar değiştirirken", "Parolalı yedek oluşturun. Parolayı dosyadan ayrı tutun. Eski kopyayı silmeden önce yeni bilgisayarda geçmişinizi ve notlarınızı kontrol edin."],
       ] : [
-        ["Local history", "Clips and notes stay on this PC. Optional update checks contact GitHub without sending your clipboard content."],
+        ["Local history", "Clips and notes stay on this PC without an account. Optional update checks contact GitHub without sending your clipboard content."],
         ["Sensitive text", "Optional protection masks and encrypts only text detected as sensitive. Other text, images and notes are outside this protection."],
         ["Moving to another PC", "Create a password-protected backup and store the password separately. Verify your clips and notes on the new PC before removing the old copy."],
       ]).map(([title, body]) => (
