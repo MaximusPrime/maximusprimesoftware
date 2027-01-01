@@ -149,16 +149,16 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
   clipboardprime: {
     tr: {
       category: "Verimlilik",
-      tagline: "Kopyaladıklarınızı bulun, yeniden kullanın ve notlara dönüştürün.",
-      description: "Windows’ta pano geçmişinizi arayın, metinleri önceki pencereye yapıştırın ve sık kullandığınız yanıtları notlara dönüştürün. Pano izlemeyi istediğiniz an duraklatın.",
+      tagline: "Pano geçmişinizi tek tıkla önizleyin, metni yapıştırın veya not olarak kaydedin.",
+      description: "Windows’ta pano geçmişinizi arayın, notları ve pano kayıtlarını önizleyin, metni önceki pencereye yapıştırın. Kısayolları ve fare işlemlerini görmek için F1’e basın.",
       longDescription:
-        "ClipBoardPrime metinleri, bağlantıları, kod parçalarını ve görselleri bilgisayarınızda saklar. Pano izlemeyi sistem tepsisinden duraklatabilir, geçmişinizde arama yapabilir ve metinleri tam ekran önizlemede düzenleyebilirsiniz. Kompakt ve Geniş modlar pencere boyutunu ve konumunu ayrı ayrı hatırlar.",
+        "ClipBoardPrime metinleri, bağlantıları, kod parçalarını ve görselleri bilgisayarınızda saklar. Pano izlemeyi sistem tepsisinden duraklatabilir, geçmişinizde arama yapabilir ve tek tıkla açtığınız önizleme penceresini yeniden boyutlandırabilirsiniz. Kompakt ve Geniş modlar pencere boyutunu ve konumunu ayrı ayrı hatırlar.",
       features: [
         "Metin, zengin HTML, URL'ler, e-postalar, kod parçacıkları ve görselleri izler",
         "Tekrar kopyalanan içeriği geçmişin başına taşır",
         "Win32 SendInput API'sini kullanarak aktif pencereye yerel yapıştırma otomasyonu",
         "Özel renk kodlu kategorilere ve ikon atamalarına sahip entegre not çalışma alanı",
-        "Tam uzunluktaki metinleri ve görselleri seçmek, kopyalamak veya düzenlemek için Space tuşuyla hızlı önizleme",
+        "Tek tıkla önizleme ve kısayollarınıza göre güncellenen Kullanım Rehberi",
         "Uygulama bölümlerini ayıran ve yalnızca izin verilen işlemlere erişim sağlayan güvenli çalışma yapısı",
         "İsteğe bağlı hassas veri maskeleme: ödeme kartlarını, API anahtarlarını, JWT'leri ve TC Kimlik Numaralarını otomatik olarak algılar ve maskeler",
         "İsteğe bağlı koruma yalnızca hassas olarak algılanan metinleri şifreler",
@@ -191,7 +191,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "Sürüm 1.0.10 Kararlı",
+        "Sürüm 1.0.11 Kararlı",
         "GPL-3.0 Lisansı",
         "Sıfır Telemetri ve Bulut Bağımlılığı",
         "Sandboks Masaüstü Çalışma Zamanı",
@@ -219,7 +219,9 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         { label: "Görünüm Değiştir", value: "Ctrl + 1 (Pano) / Ctrl + 2 (Notlar) / Ctrl+Shift+M (Geçiş)" },
         { label: "Hızlı Arama", value: "Ctrl + F" },
         { label: "Navigasyon", value: "Yukarı / Aşağı / Home / End" },
-        { label: "Hızlı Önizleme", value: "Space" },
+        { label: "Kullanım Rehberi", value: "F1" },
+        { label: "Önizleme", value: "Karta veya göz simgesine tıklayın" },
+        { label: "Space", value: "Kopyalama, önizleme veya ekran değiştirme" },
         { label: "Eylemler", value: "C (Kopyala) / P (Sabitle) / F (Favori) / Delete (Sil) / N (Nota Kaydet)" },
         { label: "Metin Yapıştır", value: "Enter / Çift Tıklama" },
       ],

@@ -20,11 +20,11 @@ const samples = tr ? [
 const labels = tr ? {
   clips:'Pano', notes:'Notlar', search:'Örneklerde ara', pin:'Sabitle', unpin:'Sabitlemeyi kaldır',
   save:'Nota ekle', saved:'Notlara eklendi', paste:'Yapıştır', empty:'Eşleşme bulunamadı.',
-  hint:'Bir kayıt seçip Yapıştır’a basın.', result:'Örnek alan', reset:'Sıfırla', sample:'Yalnızca örnek veriler',
+  preview:'Önizleme', close:'Kapat', hint:'Önizlemek için tıklayın. Pano metnini örnek alana yapıştırmak için çift tıklayın.', result:'Örnek alan', reset:'Sıfırla', sample:'Yalnızca örnek veriler',
 } : {
   clips:'Clipboard', notes:'Notes', search:'Search sample items', pin:'Pin', unpin:'Unpin',
   save:'Save note', saved:'Saved to Notes', paste:'Paste', empty:'No matching items.',
-  hint:'Select an item and try Paste.', result:'Sample field', reset:'Reset', sample:'Sample data only',
+  preview:'Preview', close:'Close', hint:'Click to preview. Double-click clipboard text to paste it into the sample field.', result:'Sample field', reset:'Reset', sample:'Sample data only',
 };
 ---
 <section class="cp-demo" data-clipboard-demo data-lang={lang} aria-label={labels.sample}>
@@ -43,7 +43,7 @@ const labels = tr ? {
   <div class="cp-list">
     {samples.map(([icon,kind,value],i)=>(
       <div class="cp-row" data-row data-note={i>=4 ? 'yes':'no'} hidden={i>=4}>
-        <button type="button" class="cp-select" aria-pressed={i===0} title={value}>
+        <button type="button" class="cp-select" aria-pressed={i===0} aria-haspopup="dialog">
           <span class="cp-icon" aria-hidden="true">{icon}</span>
           <span class="cp-text"><strong>{value}</strong><small>{kind}</small></span>
         </button>
@@ -54,6 +54,14 @@ const labels = tr ? {
     ))}
     <p class="cp-empty" hidden>{labels.empty}</p>
   </div>
+  <dialog class="cp-preview" aria-label={labels.preview}>
+    <div class="cp-preview-head">
+      <strong>{labels.preview}</strong>
+      <button type="button" aria-label={labels.close} autofocus>×</button>
+    </div>
+    <p></p>
+    <small>{tr ? "Kapatmak için Esc, Space veya orta tuş" : "Close with Esc, Space or middle-click"}</small>
+  </dialog>
   <div class="cp-actions">
     <button type="button" data-reset>{labels.reset}</button>
     <button type="button" data-save data-label={labels.save} data-saved={labels.saved}>{labels.save}</button>
@@ -76,8 +84,34 @@ const labels = tr ? {
     const pins = new Set<HTMLElement>();
     let selected: HTMLElement | undefined = rows[0];
     let inNotes = false;
+    const preview = root.querySelector<HTMLDialogElement>('.cp-preview')!;
+    let timer: number | undefined;
+    function openPreview(row: HTMLElement) {
+      if (row.hidden || row !== selected || preview.open) return;
+      preview.querySelector('p')!.textContent = row.querySelector('strong')!.textContent;
+      preview.showModal();
+    }
+    preview.querySelector('button')!.addEventListener('click', () => preview.close());
+    preview.addEventListener('keydown', event => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        if (!event.repeat) preview.close();
+      }
+    });
+    preview.addEventListener('mousedown', event => {
+      if (event.button === 1) {
+        event.preventDefault();
+        preview.close();
+      }
+    });
+    preview.addEventListener('click', event => {
+      const rect = preview.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) preview.close();
+    });
     const normalize = (text:string) => text.toLocaleLowerCase(root.dataset.lang);
     function render() {
+      clearTimeout(timer);
       const query = normalize(input.value.trim());
       const visible = rows.filter(row => (inNotes ? notes.has(row) : row.dataset.note === 'no')
         && normalize(row.textContent || '').includes(query));
@@ -110,7 +144,26 @@ const labels = tr ? {
     }
     tabs.forEach(tab=>tab.addEventListener('click',()=>show(tab.dataset.view==='notes')));
     rows.forEach(row=>{
-      row.querySelector('.cp-select')!.addEventListener('click',()=>{selected=row;render()});
+      const card = row.querySelector<HTMLButtonElement>('.cp-select')!;
+      card.addEventListener('click', event => {
+        selected = row;
+        render();
+        if (inNotes || event.detail === 0) openPreview(row);
+        else if (event.detail === 1) timer = window.setTimeout(() => openPreview(row), 260);
+      });
+      card.addEventListener('dblclick', () => {
+        clearTimeout(timer);
+        if (!inNotes) paste.click();
+      });
+      card.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        if (event.repeat) return;
+        selected = row;
+        render();
+        if (event.key === 'Enter' && !inNotes) paste.click();
+        else openPreview(row);
+      });
       row.querySelector('.cp-pin')!.addEventListener('click',()=>{
         if(pins.has(row)) pins.delete(row); else pins.add(row);
         selected=row;
@@ -126,6 +179,7 @@ const labels = tr ? {
     });
     paste.addEventListener('click',()=>{
       if (!selected) return;
+      clearTimeout(timer);
       output.textContent=output.dataset.result+' · '+selected.querySelector('strong')!.textContent;
       output.classList.add('done');
     });
@@ -155,6 +209,12 @@ const labels = tr ? {
   .cp-search:focus-within{border-color:#80ceff}
   input{background:none;min-width:0;width:100%;color:white;outline:none!important;font:inherit}
   input::placeholder{color:#a2b6d1}
+  .cp-preview{margin:auto;width:min(420px,90vw);max-height:80vh;overflow:auto;padding:16px;border:1px solid #405677;border-radius:16px;color:#eaf3ff;background:#102037;box-shadow:0 24px 80px #02061599}
+  .cp-preview::backdrop{background:#030b19b8}
+  .cp-preview-head{display:flex;align-items:center;justify-content:space-between}
+  .cp-preview-head button{width:40px;height:40px;font-size:24px;border-radius:8px;line-height:1}
+  .cp-preview-head button:hover{background:#ffffff16}
+  .cp-preview p{margin:12px 0 20px;overflow-wrap:anywhere;user-select:text;line-height:1.65}
   .cp-list{display:flex;flex-direction:column;gap:7px;height:253px;overflow:auto;scrollbar-width:thin}
   .cp-row{flex:none;height:58px;border-radius:10px;border:1px solid #ffffff0f;background:#192a40}
   .cp-row:has(.cp-select[aria-pressed=true]){background:#1c3854;border-color:#609ad0}

@@ -35,6 +35,7 @@ const benefitIcons = [
 ];
 const sections = [
   ["features", tr ? "Özellikler" : "Features"],
+  ["user-guide", tr ? "Kullanım Rehberi" : "User Guide"],
   ["guide", copy.guideLabel],
   ["shortcuts", tr ? "Kısayollar" : "Shortcuts"],
   ["privacy", tr ? "Gizlilik" : "Privacy"],
@@ -81,7 +82,7 @@ const sections = [
           <a href={portable} class="hover:text-white">{tr ? "Taşınabilir sürüm" : "Portable edition"} ↓</a>
           <a href={project.github + "/releases/tag/v" + project.version} class="hover:text-white">{tr ? "Sürüm notları ve SHA-256" : "Release notes and SHA-256"} ↗</a>
           <a href="#gallery" class="hover:text-white">{tr ? "Galeri" : "Gallery"} →</a>
-          <a href="#guide" class="hover:text-white">{copy.guideLabel} →</a>
+          <a href="#user-guide" class="hover:text-white">{tr ? "Kullanım Rehberi" : "User Guide"} →</a>
         </div>
         <p class="mt-5 text-xs text-steel-400">Windows 10 / 11 · x64 <span class="mx-2 text-steel-500">/</span> {tr ? "Ücretsiz ve açık kaynak" : "Free and open source"}</p>
       </div>
@@ -109,7 +110,23 @@ const sections = [
       </ul>
     </div>
   </section>
-  <section id="guide">
+  <section id="user-guide" class="wrap grid items-center gap-8 md:grid-cols-[.85fr_1.15fr]">
+    <div>
+      <p class="eyebrow">{tr ? "Kullanım Rehberi" : "User Guide"} · F1</p>
+      <h2>{tr ? "Bir tuşun ne yaptığını hemen bulun" : "Find out what a key does"}</h2>
+      <p class="body mt-4">{tr
+        ? "ClipBoardPrime’da F1’e basın veya listenin altındaki Kullanım Rehberi’ni açın. Bir tuş ya da işlem aradığınızda Klavye, Fare, Pano ve Notlar sekmelerindeki sonuçları birlikte görürsünüz."
+        : "Press F1 in ClipBoardPrime or open User Guide below the list. Search for a key or an action across Keyboard, Mouse, Clipboard and Notes."}</p>
+      <p class="body mt-3">{tr
+        ? "Örneğin Space’i arayın. Rehber, seçili kartta bu tuşa atadığınız işlemi gösterir. Değiştirmek için satırdaki dişliye tıklayın."
+        : "Try searching for Space. The guide shows what you’ve assigned to that key on a selected card. Click the gear beside it to change the setting."}</p>
+      <a href="#shortcuts" class="mt-5 inline-block text-sm font-semibold text-sky-200 hover:text-white">{tr ? "Klavye ve fare kontrolleri" : "Keyboard and mouse controls"} ↓</a>
+    </div>
+    <a href={`${ASSET}/gallery-11.webp`} target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-2xl border border-sky-300/20 shadow-2xl">
+      <img src={`${ASSET}/gallery-11.webp`} width="1023" height="870" loading="lazy" class="block h-auto w-full" alt={tr ? "Ayarlar’da Kullanım Rehberi ve klavye kısayolları" : "User Guide in Settings showing keyboard shortcuts"} />
+    </a>
+  </section>
+  <section id="guide" class="panel">
     <div class="wrap">
       <p class="eyebrow">{copy.guideLabel}</p>
       <h2>{copy.guideTitle}</h2>
@@ -125,15 +142,36 @@ const sections = [
     </div>
   </section>
 
-  <section id="shortcuts" class="panel">
+  <section id="shortcuts">
     <div class="wrap grid items-start gap-8 md:grid-cols-2">
       <div>
-        <p class="eyebrow">{tr ? "Klavye kısayolları" : "Keyboard shortcuts"}</p>
-        <h2>{tr ? "Panodan notlara, klavyeden ayrılmadan" : "From clipboard to notes by keyboard"}</h2>
-        <p class="body mt-4">{tr ? "Ayarlar’dan Pano ve Notlar kısayollarını değiştirebilir, devre dışı bırakabilir veya sıfırlayabilirsiniz. Diğer tuşları liste açıkken kullanın." : "Change, disable or reset the global shortcuts for Clipboard and Notes in Settings. Use the remaining keys with the list open."}</p>
+        <p class="eyebrow">{tr ? "Kısayollar" : "Shortcuts"}</p>
+        <h2>{tr ? "Klavye ve fare kontrolleri" : "Keyboard and mouse controls"}</h2>
+        <p class="body mt-4">{tr ? "Varsayılan tuşlar ve fare işlemleri aşağıda. Ayarlar → Kısayollar bölümünde uygulamayı açan tuşları ve Space’in işlevini değiştirebilirsiniz." : "These are the default controls. In Settings → Shortcuts, you can change the global shortcuts and choose what Space does."}</p>
+        <dl class="mt-5 divide-y divide-white/10">
+          {(tr ? [
+            ["Tek tık", "Pano kartını veya notu önizleyin."],
+            ["Çift tık", "Pano metnini önceki pencereye yapıştırın."],
+            ["Orta tuş", "Önizlemeyi kapatmak için tekerleğe basın."],
+            ["Sağ tık", "Kartın işlem menüsünü açın."],
+          ] : [
+            ["Click", "Preview a clipboard item or note."],
+            ["Double-click", "Paste clipboard text into the previous window."],
+            ["Middle-click", "Press the mouse wheel to close a preview."],
+            ["Right-click", "Open the card menu."],
+          ]).map(([action, detail]) => (
+            <div class="grid grid-cols-[6.5rem_1fr] gap-3 py-3 text-sm leading-6">
+              <dt class="font-semibold text-sky-200">{action}</dt>
+              <dd class="text-steel-200">{detail}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
       <dl class="divide-y divide-white/10 rounded-2xl border border-sky-300/20 bg-sky-400/5 px-5">
         {[
+          ["F1", "Kullanım Rehberi’ni aç", "Open the User Guide"],
+          ["Space", "Seçili kartı kopyala", "Copy the selected card"],
+          ["Esc", "Önizlemeyi kapat", "Close the preview"],
           ["Ctrl Shift V", "Panoyu aç veya gizle", "Toggle clipboard"],
           ["Ctrl Shift N", "Notları aç veya gizle", "Toggle notes"],
           ["Ctrl Shift M", "Pano ve Notlar arasında geç", "Switch between Clipboard and Notes"],
