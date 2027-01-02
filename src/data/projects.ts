@@ -319,7 +319,7 @@ const rawProjects: Project[] = [
       },
     ],
     highlights: [
-      "Version 1.0.11 Stable",
+      "Version 1.0.12 Stable",
       "GPL-3.0 License",
       "Zero Telemetry & Cloud Dependency",
       "Sandboxed Desktop Runtime",
@@ -357,7 +357,7 @@ const rawProjects: Project[] = [
     ],
     category: "Productivity",
     status: "available",
-    version: "1.0.11",
+    version: "1.0.12",
     license: "GPL-3.0",
     platform: "Windows",
     publisher: "Maximus Prime Software",

@@ -191,7 +191,7 @@ const copy: Record<string, Record<Exclude<Lang, "en">, ProjectCopy>> = {
         },
       ],
       highlights: [
-        "Sürüm 1.0.11 Kararlı",
+        "Sürüm 1.0.12 Kararlı",
         "GPL-3.0 Lisansı",
         "Sıfır Telemetri ve Bulut Bağımlılığı",
         "Sandboks Masaüstü Çalışma Zamanı",
